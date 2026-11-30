@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Color Pages — Puzzle games for Game Boy Color</title>
+  <meta name="description" content="The weekend games section, in full color. Prism Sudoku and Inkspring are free puzzle games for Game Boy Color, ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs.">
+  <meta name="theme-color" content="#faf6ec">
+  <meta property="og:title" content="The Color Pages">
+  <meta property="og:description" content="The weekend games section, in full color. Sudoku and a five-letter word game for Game Boy Color.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/prism/numbers.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf6ec'/%3E%3Ccircle cx='12' cy='12' r='9' fill='%2300aeef' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='20' cy='12' r='9' fill='%23ec008c' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23ffe600' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#front">Skip to the games</a>
+
+  <div class="sheet">
+    <header class="top">
+      <div class="utility">
+        <p class="utility-left"><span id="today">Weekend Edition</span></p>
+        <p class="utility-mid">Weekend Edition</p>
+        <p class="utility-right">
+          <button type="button" class="edition-toggle" id="edition-toggle" aria-pressed="false">Black &amp; white edition</button>
+        </p>
+      </div>
+
+      <div class="masthead">
+        <aside class="ear ear-left" aria-label="Motto">
+          <p>“All the Games<br>That Fit<br>in Your Pocket”</p>
+        </aside>
+        <h1 class="nameplate"><a href="./" aria-label="The Color Pages">The <span class="ink-c">C</span><span class="ink-m">o</span><span class="ink-y">l</span><span class="ink-c">o</span><span class="ink-m">r</span> Pages</a></h1>
+        <aside class="ear ear-right" aria-label="Today’s forecast">
+          <p><strong>Forecast</strong><br>160 × 144 pixels.<br>Bright, with scattered tiles.</p>
+        </aside>
+      </div>
+
+      <div class="colorbar" aria-hidden="true">
+        <span class="reg"></span>
+        <i style="--s:#00aeef"></i><i style="--s:#ec008c"></i><i style="--s:#ffe600"></i><i style="--s:#161616"></i>
+        <i style="--s:#7fd6f7"></i><i style="--s:#f57fc5"></i><i style="--s:#fff27f"></i><i style="--s:#8a8a8a"></i>
+        <i style="--s:#ee2a24"></i><i style="--s:#00a651"></i><i style="--s:#2e3192"></i><i style="--s:#f7941d"></i>
+        <span class="reg"></span>
+      </div>
+
+      <nav class="sections" aria-label="Sections">
+        <a href="#prism">Sudoku</a>
+        <a href="#inkspring">Word Game</a>
+        <a href="#supplement">Mini Games</a>
+        <a href="#scores">Box Score</a>
+        <a href="#load">Play on Hardware</a>
+        <a href="https://github.com/gastevens">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="front">
+      <!-- FRONT PAGE -->
+      <section class="front">
+        <article class="lead" id="prism">
+          <p class="kicker k-c">Sudoku</p>
+          <h2 class="hed hed-xl">Sudoku, Printed in Nine&nbsp;Colors</h2>
+          <p class="deck">Prism Sudoku trades digits for panes of colored glass across 128 puzzles. Get one wrong in Insane mode and you’ll stack, sweep or ski your way back to the grid.</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color</p>
+          <div class="copy">
+            <p class="dropcap">The rules are the ones you learned at the breakfast table. Fill each row, column and outlined 3×3 box with all nine pieces, once each. The difference is what the pieces are. Play with nine colors, nine numbers or nine symbols, and switch whenever you like.</p>
+            <p><strong>Sane</strong> catches a duplicate the moment you try to place it. <strong>Insane</strong> lets you make the mistake and leaves it to you to press Select and find out. Every puzzle is open from the start, sorted into four shelves named Dawn, Tide, Ember and Nova.</p>
+            <p>Four profiles keep their own names, icons, settings and scores. Classic tracks your clears. Time Attack records your fastest solve for each puzzle and tile style.</p>
+          </div>
+          <p class="actions">
+            <a class="btn" href="https://gastevens.github.io/your-prism-sudoku/">Play in your browser</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-prism-sudoku/raw/main/PrismSudoku/build/Prism-Sudoku-v3.gbc">Download .gbc</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-prism-sudoku/raw/main/PrismSudoku/build/Prism-Sudoku-v3.pocket">.pocket</a>
+          </p>
+        </article>
+
+        <figure class="plate plate-lead">
+          <div class="plate-frame">
+            <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle.">
+          </div>
+          <figcaption><span class="cap-label">Plate 1.</span> Sane mode turns away a duplicate, then accepts the last pieces of the puzzle. <span class="credit">Captured from the cartridge</span></figcaption>
+          <div class="plate-pair">
+            <figure>
+              <img class="px" src="assets/prism/colors-board.png" width="160" height="144" alt="The same kind of board shown with colors alone and no digits." loading="lazy">
+              <figcaption>Colors alone.</figcaption>
+            </figure>
+            <figure>
+              <img class="px" src="assets/prism/numbers.png" width="160" height="144" alt="A board with a digit printed on every colored tile." loading="lazy">
+              <figcaption>Colors with digits.</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <aside class="rail" aria-label="Today’s games">
+          <h2 class="rail-hed">Today’s Games</h2>
+
+          <a class="game-card card-prism" href="https://gastevens.github.io/your-prism-sudoku/">
+            <span class="card-art" aria-hidden="true">
+              <span class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="card-body">
+              <strong>Prism Sudoku</strong>
+              <span>128 puzzles in color, numbers or symbols.</span>
+              <span class="pill">Play</span>
+            </span>
+          </a>
+
+          <a class="game-card card-ink" href="https://gastevens.github.io/your-inkspring/">
+            <span class="card-art" aria-hidden="true">
+              <span class="mini-word"><i>S</i><i>T</i><i>A</i><i>R</i><i>E</i></span>
+            </span>
+            <span class="card-body">
+              <strong>Inkspring</strong>
+              <span>Five letters, six guesses, one daily word.</span>
+              <span class="pill">Play</span>
+            </span>
+          </a>
+
+          <div class="index">
+            <h3>Inside</h3>
+            <ol>
+              <li><a href="#inkspring">A word game with an arcade scoreboard</a><span>A2</span></li>
+              <li><a href="#supplement">Three ways to earn another chance</a><span>B1</span></li>
+              <li><a href="#access">Five displays, one with no color at all</a><span>B4</span></li>
+              <li><a href="#scores">The box score</a><span>C1</span></li>
+              <li><a href="#load">Loading a cartridge</a><span>D1</span></li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+
+      <!-- INKSPRING -->
+      <section class="second" id="inkspring">
+        <figure class="plate plate-ink">
+          <div class="plate-frame frame-m">
+            <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy">
+          </div>
+          <figcaption><span class="cap-label">Plate 2.</span> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <span class="credit">Captured from the cartridge</span></figcaption>
+        </figure>
+
+        <article class="story">
+          <p class="kicker k-m">Word Game</p>
+          <h2 class="hed hed-lg">Five Letters, Six Guesses and a Very Loud Announcer</h2>
+          <p class="deck">Inkspring is a daily word puzzle that keeps score like an arcade cabinet.</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color</p>
+          <div class="copy cols-2">
+            <p class="dropcap">You get six guesses to find a five-letter word. Each clue has a shape as well as a color: mint for a letter in the right place, gold for a letter that belongs elsewhere and slate for one that’s spent.</p>
+            <p>The cartridge accepts 17,525 guesses and draws its answers from 2,668 words. All four profiles get the same Daily Puzzle for the date, and a cartridge with a real-time clock turns the page for you overnight.</p>
+            <p>Then the points start. New clues score, extra clues multiply the line and consecutive scoring lines multiply it again. Three in a row brings “He’s heating up!” and a flame around your key. Solve ten words running and the game has more to say.</p>
+            <p>Tap a direction twice to race the cursor across the keyboard on Turbo. Four original chiptune tracks follow the action, and when a Time Attack clock runs out, a horn sounds and a basketball bounces across the screen.</p>
+          </div>
+          <p class="actions">
+            <a class="btn" href="https://gastevens.github.io/your-inkspring/">Play in your browser</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.gbc">Download .gbc</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.pocket">.pocket</a>
+          </p>
+        </article>
+
+        <aside class="briefs">
+          <figure>
+            <img class="px" src="assets/inkspring/title.png" width="480" height="432" alt="The Inkspring title screen. A printing press flings lettered tiles across a night sky above the words 5 letters, 6 guesses." loading="lazy">
+            <figcaption>The title screen. Press A or Start.</figcaption>
+          </figure>
+          <div class="clue-key">
+            <h3>Reading the clues</h3>
+            <ul>
+              <li><span class="tile t-mint">A</span><span><strong>Correct.</strong> Right letter, right place.</span></li>
+              <li><span class="tile t-gold">R</span><span><strong>Misplaced.</strong> It belongs in another position.</span></li>
+              <li><span class="tile t-slate">E</span><span><strong>Absent.</strong> No copy remains to match this tile.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- SUPPLEMENT -->
+      <section class="supplement" id="supplement">
+        <header class="section-head">
+          <p class="section-label">The Sunday Supplement</p>
+          <h2 class="hed hed-lg">Miss a Box, Play for Another Chance</h2>
+          <p class="deck">Submit a bad grid in Insane, or run out the clock, and Prism Sudoku deals one of three challenges. Each has a one-in-three chance. Win and your Sudoku comes back with two minutes to fix it.</p>
+        </header>
+        <div class="trio">
+          <article class="mini">
+            <img class="px" src="assets/prism/block-round-one.png" width="160" height="144" alt="Block Run, a falling-block game. The opening straight piece hovers above a row with a four-cell gap." loading="lazy">
+            <p class="kicker k-c">Block Run</p>
+            <h3 class="hed hed-sm">Clear a Line for Every Box You Left Undone</h3>
+            <p>Move, rotate and drop. The goal is one line per unfinished or incorrect 3×3 box, plus one for each challenge you’ve already cleared this attempt. The opening straight piece fits the gap for 105 points.</p>
+          </article>
+          <article class="mini">
+            <img class="px" src="assets/prism/mines-open.png" width="160" height="144" alt="Minesweeper on a nine by nine field with four squares already open in one corner and ten mines to find." loading="lazy">
+            <p class="kicker k-m">Minesweeper</p>
+            <h3 class="hed hed-sm">Four Open Squares and a Field of Ten Mines</h3>
+            <p>One corner of the 9×9 field starts open, so your first move is a deduction and not a guess. Uncover three safe squares per unfinished box, plus two for each earlier win, up to 36.</p>
+          </article>
+          <article class="mini">
+            <img class="px" src="assets/prism/ski-slope.png" width="160" height="144" alt="Prism Ski. A skier in red heads downhill toward two pine trees with 450 meters to go." loading="lazy">
+            <p class="kicker k-y">Prism Ski</p>
+            <h3 class="hed hed-sm">Fifty Meters a Box, Mind the Trees</h3>
+            <p>Steer left and right to dodge the pines. Hold Down to tuck and ski at double speed. With all nine boxes unfinished the first run is 450 meters. Hit a tree and the attempt is over.</p>
+          </article>
+        </div>
+
+        <div class="feature-row">
+          <article class="access" id="access">
+            <p class="kicker k-k">Accessibility</p>
+            <h3 class="hed hed-md">Five Displays, Including One With No Color at All</h3>
+            <p>Prism Sudoku has a palette each for deuteranopia, protanopia and tritanopia, with your choice of color names or digits on every piece. Grayscale drops color entirely and plays with nine black-and-white symbols. Every display works in both modes and both difficulties, and each profile remembers its own.</p>
+            <p class="aside-note">This paper has a black-and-white edition too. The switch is at the top of the page.</p>
+          </article>
+          <figure class="access-fig">
+            <img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy">
+            <figcaption>Grayscale: nine symbols, no color needed.</figcaption>
+          </figure>
+          <figure class="access-fig">
+            <img class="px" src="assets/prism/insane-prism-ski.gif" width="320" height="288" alt="A full 450 meter Prism Ski run, weaving between trees to the finish." loading="lazy">
+            <figcaption>A clean 450-meter run.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- BOX SCORE -->
+      <section class="scores" id="scores">
+        <header class="section-head">
+          <p class="section-label">The Box Score</p>
+          <h2 class="hed hed-lg">Both Cartridges, by the Numbers</h2>
+        </header>
+        <div class="score-grid">
+          <table>
+            <caption>Prism Sudoku</caption>
+            <tbody>
+              <tr><th scope="row">Puzzles</th><td>128, all open from the start</td></tr>
+              <tr><th scope="row">Pieces</th><td>Colors, numbers or symbols</td></tr>
+              <tr><th scope="row">Difficulty</th><td>Sane and Insane</td></tr>
+              <tr><th scope="row">Modes</th><td>Classic and Time Attack</td></tr>
+              <tr><th scope="row">Challenges</th><td>Block Run, Minesweeper, Prism Ski</td></tr>
+              <tr><th scope="row">Displays</th><td>Five, including grayscale</td></tr>
+              <tr><th scope="row">Profiles</th><td>Four</td></tr>
+              <tr><th scope="row">Cartridge</th><td>MBC5, 32 KiB battery save</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Inkspring</caption>
+            <tbody>
+              <tr><th scope="row">Answers</th><td>2,668 words</td></tr>
+              <tr><th scope="row">Accepted guesses</th><td>17,525</td></tr>
+              <tr><th scope="row">Daily Puzzle</th><td>One word per date, shared by all profiles</td></tr>
+              <tr><th scope="row">Marathon</th><td>Solve until your first miss</td></tr>
+              <tr><th scope="row">Time Attack</th><td>3, 5 or 10 minutes</td></tr>
+              <tr><th scope="row">Secret mode</th><td>Solve ten Time Attack words to unlock it</td></tr>
+              <tr><th scope="row">Profiles</th><td>Four, with a Scorebook for every mode</td></tr>
+              <tr><th scope="row">Cartridge</th><td>MBC3 with clock, 32 KiB battery save</td></tr>
+            </tbody>
+          </table>
+          <figure class="score-fig">
+            <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="The secret mode. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals." loading="lazy">
+            <figcaption>The secret mode gives you four hit points. A guess with no matching letters costs one.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- LOAD -->
+      <section class="load" id="load">
+        <header class="section-head">
+          <p class="section-label">Service Journalism</p>
+          <h2 class="hed hed-lg">How to Get a Game Into Your Hands</h2>
+        </header>
+        <div class="load-grid">
+          <article>
+            <span class="num n-c">1</span>
+            <h3>In a browser</h3>
+            <p>Nothing to install. Press Enter to start, move with the arrow keys, choose with Z and go back with X. Touch controls appear on a phone. Progress saves in that browser.</p>
+            <p class="links"><a href="https://gastevens.github.io/your-prism-sudoku/">Prism Sudoku</a> · <a href="https://gastevens.github.io/your-inkspring/">Inkspring</a></p>
+          </article>
+          <article>
+            <span class="num n-m">2</span>
+            <h3>ModRetro Chromatic</h3>
+            <p>Put the <code>.gbc</code> file on a microSD flash cartridge, or write it to a rewritable homebrew cartridge over USB-C. Back up your saves first. Writing a ROM can erase them.</p>
+            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku#start-playing">Sudoku guide</a> · <a href="https://github.com/gastevens/your-inkspring#load-the-rom-on-a-chromatic">Inkspring guide</a></p>
+          </article>
+          <article>
+            <span class="num n-y">3</span>
+            <h3>Analogue Pocket</h3>
+            <p>Copy the <code>.pocket</code> file into a folder named <code>GB Studio</code> at the root of your microSD card. Then open Tools, GB Studio, Play Creations and pick the game.</p>
+            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/raw/main/PrismSudoku/build/Prism-Sudoku-v3.pocket">Sudoku .pocket</a> · <a href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.pocket">Inkspring .pocket</a></p>
+          </article>
+          <article>
+            <span class="num n-k">4</span>
+            <h3>An emulator</h3>
+            <p>Open the <code>.gbc</code> file and choose Game Boy Color if asked. Turn on battery saves to keep your profiles, and clock emulation if you want Inkspring’s daily word to change on its own.</p>
+            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/raw/main/PrismSudoku/build/Prism-Sudoku-v3.gbc">Sudoku .gbc</a> · <a href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.gbc">Inkspring .gbc</a></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div class="colorbar" aria-hidden="true">
+        <span class="reg"></span>
+        <i style="--s:#00aeef"></i><i style="--s:#ec008c"></i><i style="--s:#ffe600"></i><i style="--s:#161616"></i>
+        <span class="reg"></span>
+      </div>
+      <p class="colophon-name">The Color Pages</p>
+      <p>Both games are free and their source is public: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a> and <a href="https://github.com/gastevens/your-inkspring">Inkspring</a>. Each repository carries its own license and credits. Built with GB Studio.</p>
+      <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
