@@ -162,20 +162,22 @@
         <article class="story">
           <p class="kicker k-m">Word Game</p>
           <h2 class="hed hed-lg">Five Letters, Six Guesses and a Very Loud Announcer</h2>
-          <p class="deck">Inkspring is a daily word puzzle that keeps score like an arcade cabinet.</p>
+          <p class="deck">A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.</p>
           <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 1.10.0</p>
           <div class="copy cols-2">
-            <p class="dropcap">You get six guesses to find a five-letter word. Each clue has a shape as well as a color: mint for a letter in the right place, gold for a letter that belongs elsewhere and slate for one that’s spent.</p>
-            <p>The cartridge accepts 17,525 guesses and draws its answers from 2,668 words. All four profiles get the same Daily Puzzle for the date, and a cartridge with a real-time clock turns the page for you overnight.</p>
-            <p>Then the points start. New clues score, extra clues multiply the line and consecutive scoring lines multiply it again. Three in a row brings “He’s heating up!” and a flame around your key. Solve ten words running and the game has more to say.</p>
-            <p>Two louder modes wait behind the calm ones. <strong>Wordle Kombat</strong> is a timed climb up a mountain of enemies, unlocked by ten Time Attack solves or the Konami code. <strong>Deathmatch</strong> is a race to a word goal with rockets and keycards, against a friend over a link cable or a computer rival on Easy, Normal or Hard.</p>
-            <p>Version 1.10.0 lets you scroll back to any Daily Puzzle, so a cartridge without a clock never gets stuck, and puts the score on a backlit LCD strip. Find one of six secret characters, win a Deathmatch or open Wordle Kombat, and a badge is stamped across the title logo for good.</p>
-            <p>Tap a direction twice to race the cursor across the keyboard on Turbo. Four original chiptune tracks follow the action, and when a Time Attack clock runs out, a horn sounds and a basketball bounces across the screen.</p>
+            <p class="dropcap">Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color: a mint tile with a tick for the right letter in the right place, a gold tile with a slash for a letter that belongs elsewhere, a slate tile with a bar for one that isn’t in the word.</p>
+            <p>The game accepts 17,525 guesses and draws its answers from 2,668 everyday words. The <strong>Daily Puzzle</strong> gives one word a day, shared by four profiles on the cartridge, and you pick the day yourself with Left and Right, so a cartridge without a clock never gets stuck. <strong>Marathon</strong> keeps going until you miss, raising the multiplier with every solve. <strong>Time Attack</strong> runs 3, 5 or 10 minutes, and a horn and a bouncing basketball call time.</p>
+            <p>A new Misplaced letter scores 10 and a new Correct position scores 20, with extra finds on the same guess multiplying the line. Score on consecutive guesses and the chain multiplies it again, up to ×2. The third scoring guess in a row brings “He’s heating up!” and lights the key; the fourth brings “He’s on fire!” Solve words back to back for “BOOM SHAKALAKA!” at three, “CAN’T MISS!” at five, “OUT OF HIS MIND!” at seven and “FATALITY!” at ten.</p>
+            <p>Your score rolls up on an LCD strip in the mode’s color. When a run ends, the game counts your tally against par, and beating it turns the line gold. The <strong>Scorebook</strong> keeps one best per player per table, plus a stats page. Hold Select, or tap a direction twice and hold, for <strong>Turbo</strong>: a fast red cursor while the meter lasts.</p>
+            <p><strong>Wordle Kombat</strong> is hidden on a new cartridge. Solve ten words in Time Attack on one profile, or enter the Konami code on the title screen. You climb eight squares up a mountain of enemies with four health and a fast clock: a guess with no clues costs one, a new letter gives one back, and each square adds a handicap. Clues pay double, chains run to ×3, and THE EDITOR waits at the summit with a keyboard that shows no clues.</p>
+            <p><strong>Deathmatch</strong> races a rival through the same words on one clock, against the computer on Easy, Normal or Hard, or a friend over a link cable. Every scoring guess shoves a stray letter into your rival’s row. Pocket a colored keycard, then play the matching door to fire a laser, rocket or shotgun; a green orb heals. Five hits is fatal, and the winner gets five seconds on the bridge to find an ending.</p>
+            <p>Name a profile after one of six secret characters and that’s who you play as in Kombat and Deathmatch. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. Four original chiptune tracks round it out. The <a href="https://github.com/gastevens/your-inkspring#readme">Inkspring README</a> has the full guide, including the finishing moves.</p>
           </div>
           <p class="actions">
             <a class="btn" href="https://gastevens.github.io/your-inkspring/">Play in your browser</a>
             <a class="btn btn-ghost" href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.gbc">Download .gbc</a>
             <a class="btn btn-ghost" href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.pocket">.pocket</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-inkspring#readme">Read the README</a>
           </p>
         </article>
 
@@ -188,8 +190,8 @@
             <h3>Reading the clues</h3>
             <ul>
               <li><span class="tile t-mint">A</span><span><strong>Correct.</strong> Right letter, right place.</span></li>
-              <li><span class="tile t-gold">R</span><span><strong>Misplaced.</strong> It belongs in another position.</span></li>
-              <li><span class="tile t-slate">E</span><span><strong>Absent.</strong> No copy remains to match this tile.</span></li>
+              <li><span class="tile t-gold">R</span><span><strong>Misplaced.</strong> Right letter, wrong place.</span></li>
+              <li><span class="tile t-slate">E</span><span><strong>Absent.</strong> Not in the word.</span></li>
             </ul>
           </div>
         </aside>
@@ -311,14 +313,14 @@
               <tr><th scope="row">Version</th><td>1.10.0</td></tr>
               <tr><th scope="row">Answers</th><td>2,668 words</td></tr>
               <tr><th scope="row">Accepted guesses</th><td>17,525</td></tr>
-              <tr><th scope="row">Daily Puzzle</th><td>One word per date, shared by all profiles, with a day picker</td></tr>
-              <tr><th scope="row">Marathon</th><td>Solve until your first miss</td></tr>
+              <tr><th scope="row">Daily Puzzle</th><td>One word a day, shared by four profiles, with a day picker</td></tr>
+              <tr><th scope="row">Marathon</th><td>Solve until you miss; every solve raises the multiplier</td></tr>
               <tr><th scope="row">Time Attack</th><td>3, 5 or 10 minutes</td></tr>
-              <tr><th scope="row">Wordle Kombat</th><td>Unlock with ten Time Attack solves or the Konami code</td></tr>
-              <tr><th scope="row">Deathmatch</th><td>A computer rival or a friend over a link cable</td></tr>
+              <tr><th scope="row">Wordle Kombat</th><td>Eight squares and a boss. Unlock with ten Time Attack solves or the Konami code</td></tr>
+              <tr><th scope="row">Deathmatch</th><td>A computer rival or a friend over a link cable, with keycards and weapons</td></tr>
               <tr><th scope="row">Secrets</th><td>Six hidden characters and three edition badges</td></tr>
-              <tr><th scope="row">Profiles</th><td>Four, with a Scorebook for every mode</td></tr>
-              <tr><th scope="row">Cartridge</th><td>MBC3 with clock, 32 KiB battery save</td></tr>
+              <tr><th scope="row">Profiles</th><td>Four, with a Scorebook: one best per player per table, plus stats</td></tr>
+              <tr><th scope="row">Cartridge</th><td>256 KiB MBC3, 32 KiB battery save, clock optional</td></tr>
             </tbody>
           </table>
           <div class="score-col">
