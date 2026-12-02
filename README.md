@@ -7,7 +7,7 @@ The weekend games section, in full color. A one-page site for two free Game Boy 
 | Game | Version | Play | Source |
 | --- | --- | --- | --- |
 | Prism Sudoku | Current v3 build (newer than v3.0.1) | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
-| Inkspring | 1.8.0 | [In your browser](https://gastevens.github.io/your-inkspring/) | [your-inkspring](https://github.com/gastevens/your-inkspring) |
+| Inkspring | 1.10.0 | [In your browser](https://gastevens.github.io/your-inkspring/) | [your-inkspring](https://github.com/gastevens/your-inkspring) |
 
 The site is plain HTML, CSS and a few lines of JavaScript. To preview it, serve this folder:
 
