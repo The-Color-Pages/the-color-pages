@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ec">
+  <title>The Box Shelf · The Color Pages</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf6ec; color: #161616; font: 17px/1.45 Georgia, serif; }
+    main { max-width: 1100px; margin: clamp(1.2rem, 6vw, 5rem) auto; padding: 0 clamp(.8rem, 4vw, 2.5rem); }
+    .stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .stills figure { margin: 0; }
+    .stills img { width: 100%; height: auto; display: block; }
+    .stills figcaption { margin-top: .3rem; }
+  </style>
+  <script defer src="box-shelf.js"></script>
+</head>
+<body>
+  <main>
+    <color-pages-shelf id="box-shelf">
+      <section aria-label="The Box Shelf">
+        <h1>The Box Shelf</h1>
+        <div class="stills">
+          <figure><img src="assets/inkspring/poster.webp" loading="lazy" alt="Inkspring box with letterpress cover" width="540" height="648"><figcaption>Inkspring</figcaption></figure>
+          <figure><img src="assets/prism-sudoku/poster.webp" loading="lazy" alt="Prism Sudoku box with glass prism cover" width="540" height="648"><figcaption>Prism Sudoku</figcaption></figure>
+          <figure><img src="assets/honey-tilt/poster.webp" loading="lazy" alt="Honey Tilt box with pinball cover" width="540" height="648"><figcaption>Honey Tilt</figcaption></figure>
+          <figure><img src="assets/cypher-grid-zero/poster.webp" loading="lazy" alt="Cypher Grid Zero box with letter-stone cover" width="540" height="648"><figcaption>Cypher Grid Zero</figcaption></figure>
+        </div>
+      </section>
+    </color-pages-shelf>
+  </main>
+</body>
+</html>

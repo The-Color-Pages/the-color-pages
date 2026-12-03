@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Color Pages — Puzzle games for Game Boy Color</title>
-  <meta name="description" content="The weekend games section, in full color. Prism Sudoku, Inkspring and Honey Tilt are free puzzle games for Game Boy Color, ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs.">
+  <meta name="description" content="The weekend games section, in full color. Prism Sudoku, Inkspring and Honey Tilt are free puzzle games for Game Boy Color, ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs. A fourth, Cypher Grid Zero, is coming soon.">
   <meta name="theme-color" content="#faf6ec">
   <meta property="og:title" content="The Color Pages">
-  <meta property="og:description" content="The weekend games section, in full color. Sudoku, a five-letter word game and word pinball for Game Boy Color.">
+  <meta property="og:description" content="The weekend games section, in full color. Sudoku, a five-letter word game and word pinball for Game Boy Color, with a tactical crossword on the way.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/prism/numbers.png">
+  <meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/boxes/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The four game boxes from The Color Pages: Inkspring, Prism Sudoku, Honey Tilt and Cypher Grid Zero.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf6ec'/%3E%3Ccircle cx='12' cy='12' r='9' fill='%2300aeef' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='20' cy='12' r='9' fill='%23ec008c' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23ffe600' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,8 +57,10 @@
         <a href="#prism">Sudoku</a>
         <a href="#inkspring">Word Game</a>
         <a href="#honey-tilt">Word Pinball</a>
+        <a href="#cypher-grid-zero">Tactical Crossword</a>
         <a href="#supplement">Mini Games</a>
         <a href="#scores">Box Score</a>
+        <a href="#box-shelf">Box Shelf</a>
         <a href="#load">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
@@ -136,14 +141,27 @@
             </span>
           </a>
 
+          <a class="game-card card-cypher" href="#cypher-grid-zero">
+            <span class="card-art" aria-hidden="true">
+              <span class="mini-stones"><i>C</i><i>O</i><i class="lock">D</i><i>E</i></span>
+            </span>
+            <span class="card-body">
+              <strong>Cypher Grid Zero</strong>
+              <span>A tactical crossword. Push letter stones into the grid while the sentry looks away.</span>
+              <span class="pill pill-soon">Coming soon</span>
+            </span>
+          </a>
+
           <div class="index">
             <h3>Inside</h3>
             <ol>
               <li><a href="#inkspring">A word game with an arcade scoreboard</a><span>A2</span></li>
               <li><a href="#honey-tilt">A word hunt played on a pinball table</a><span>A3</span></li>
+              <li><a href="#cypher-grid-zero">A crossword under watch</a><span>A4</span></li>
               <li><a href="#supplement">Three ways to earn another chance</a><span>B1</span></li>
               <li><a href="#access">Five displays, one with no color at all</a><span>B4</span></li>
               <li><a href="#scores">The box score</a><span>C1</span></li>
+              <li><a href="#box-shelf">Four boxes to turn over</a><span>C2</span></li>
               <li><a href="#load">Loading a cartridge</a><span>D1</span></li>
             </ol>
           </div>
@@ -236,6 +254,44 @@
               <li><span class="tile t-gold">7</span><span><strong>Seven more</strong> for a pangram.</span></li>
             </ul>
           </div>
+        </aside>
+      </section>
+
+      <!-- CYPHER GRID ZERO -->
+      <section class="second third" id="cypher-grid-zero">
+        <figure class="plate plate-cypher">
+          <div class="plate-frame frame-k">
+            <img class="px" src="assets/cypher-grid-zero/basalt-quarry.png" width="320" height="288" alt="Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby." loading="lazy">
+          </div>
+          <figcaption><span class="cap-label">Plate 4.</span> A sentry on patrol in Basalt Quarry. The scout has a stone to push. <span class="credit">From the work in progress</span></figcaption>
+        </figure>
+
+        <article class="story">
+          <p class="kicker k-k">Tactical Crossword</p>
+          <h2 class="hed hed-lg">A Crossword Under Watch</h2>
+          <p class="deck">Cypher Grid Zero is a crossword you solve by pushing the letters into place.</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Coming soon</p>
+          <div class="copy cols-2">
+            <p class="dropcap">You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words, so one stone in the right square can finish two entries at once.</p>
+            <p>The grid isn’t empty ground. Sentries walk their routes through the quarry, and the last entry only locks into place while the sentry looks away.</p>
+            <p>Open <strong>Field Intel</strong> to pause the patrols, read the clues and check your crossings. When a stone is stuck against a wall, take a <strong>service hatch</strong> and come out on its far side.</p>
+            <p>The fourth game from the desk is still in the works. Watch this space for a browser build and a ROM.</p>
+          </div>
+          <p class="actions">
+            <a class="btn" href="#box-shelf">See the box</a>
+            <span class="btn btn-ghost btn-off" aria-disabled="true">Play in your browser, soon</span>
+          </p>
+        </article>
+
+        <aside class="briefs">
+          <figure>
+            <img class="px" src="assets/cypher-grid-zero/title.png" width="320" height="288" alt="The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action." loading="lazy">
+            <figcaption>The title screen. Tactical crossword action.</figcaption>
+          </figure>
+          <figure class="box-still">
+            <img src="assets/cypher-grid-zero/box.webp" width="720" height="864" alt="The Cypher Grid Zero box. A soldier pushes a stone marked R into a crossword laid across a quarry floor." loading="lazy">
+            <figcaption>Push the letters. Dodge the patrol.</figcaption>
+          </figure>
         </aside>
       </section>
 
@@ -345,6 +401,11 @@
         </div>
       </section>
 
+      <!-- BOX SHELF -->
+      <color-pages-shelf id="box-shelf">
+        <a href="./web-spin/index.html">Explore the game boxes</a>
+      </color-pages-shelf>
+
       <!-- LOAD -->
       <section class="load" id="load">
         <header class="section-head">
@@ -387,11 +448,12 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name">The Color Pages</p>
-      <p>All three games are free to play: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Each repository carries its own license and credits. Built with GB Studio.</p>
+      <p>All three games are free to play: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. A fourth, Cypher Grid Zero, is on the way. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>
 
   <script src="script.js" defer></script>
+  <script src="./web-spin/box-shelf.js" defer></script>
 </body>
 </html>
