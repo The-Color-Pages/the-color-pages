@@ -1,0 +1,287 @@
+{
+  "_about": "Every game on The Color Pages comes from this file. Edit it, then run `python3 build.py` to regenerate index.html. Text fields may hold inline HTML.",
+  "games": [
+    {
+      "slug": "prism",
+      "title": "Prism Sudoku",
+      "section": "Sudoku",
+      "ink": "c",
+      "page": "A1",
+      "status": "released",
+      "version": "3.1",
+      "released": "2026-12-02",
+      "repo": "your-prism-sudoku",
+      "play": "https://gastevens.github.io/your-prism-sudoku/",
+      "release_assets": { "gbc": "Prism-Sudoku-v3.gbc", "pocket": "Prism-Sudoku-v3.pocket" },
+      "guide": "https://github.com/gastevens/your-prism-sudoku#how-to-play",
+      "setup_guide": "https://github.com/gastevens/your-prism-sudoku#get-it-running",
+      "headline": "Sudoku, Printed in Nine&nbsp;Colors",
+      "deck": "Prism Sudoku trades digits for panes of colored glass across 160 puzzles. Get one wrong in Insane mode and you’ll stack, sweep or ski your way back to the grid.",
+      "copy": [
+        "The rules are the ones you learned at the breakfast table. Fill each row, column and outlined 3×3 box with all nine pieces, once each. The difference is what the pieces are. Play with nine colors, nine numbers or nine symbols, and switch whenever you like.",
+        "There are 160 puzzles in five books, every one open from the start. New profiles begin in <strong>Starter</strong>, thirty-two gentle grids, then move on to Dawn, Tide, Ember and Nova. Press Up from Starter for the <strong>Daily</strong> puzzle, a fresh remix every day with streaks and best times.",
+        "<strong>Sane</strong> catches a duplicate the moment you try to place it, and lets you undo your last 16 moves. <strong>Insane</strong> puts three to ten minutes on the clock and lets you make the mistake. Submit a bad grid and a minigame stands between you and a second chance.",
+        "<strong>Link Time Attack</strong> races two handhelds through the same puzzles for five minutes over a link cable. Finish a 3×3 box and a bomb lands on your rival’s board. Version 3.1 also makes the board easier to read, with corner tabs on matching pieces, margin arrows and bigger pencil notes."
+      ],
+      "plate": {
+        "src": "assets/prism/sane.gif", "width": 320, "height": 288,
+        "alt": "A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle.",
+        "caption": "Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.",
+        "credit": "Captured from the cartridge"
+      },
+      "figure": {
+        "src": "assets/prism/numbers.png", "width": 160, "height": 144,
+        "alt": "A board with a digit printed on every colored tile.",
+        "caption": "Colors with digits. Every display works both ways."
+      },
+      "keybox": {
+        "title": "The five books",
+        "rows": [
+          ["S", "slate", "<strong>Starter.</strong> Gentle. S01 to S32."],
+          ["1", "mint", "<strong>Dawn.</strong> Easy. 001 to 032."],
+          ["2", "gold", "<strong>Tide and Ember.</strong> Medium and hard."],
+          ["3", "ink", "<strong>Nova.</strong> Expert. 097 to 128."]
+        ]
+      },
+      "card": {
+        "blurb": "160 puzzles in color, numbers or symbols. Version 3.1 adds a Daily puzzle and a gentle Starter book.",
+        "art": "<span class=\"mini-grid\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>"
+      },
+      "index_line": "Sudoku in nine colors",
+      "box_score": {
+        "Modes": "Classic, Time Attack, Daily and Link Time Attack",
+        "Link cable": "Link Time Attack for two",
+        "Save": "32 KiB battery save, four profiles",
+        "Cartridge": "MBC5",
+        "Platforms": "Browser, Game Boy Color, Chromatic, Analogue Pocket",
+        "more": [
+          ["Puzzles", "160 in five books, all open from the start"],
+          ["Difficulty", "Sane, with undo, and Insane"],
+          ["Minigames", "Block Run, Minesweeper, Prism Ski"],
+          ["Displays", "Five, including grayscale"]
+        ]
+      }
+    },
+    {
+      "slug": "inkspring",
+      "title": "Inkspring",
+      "section": "Word Game",
+      "ink": "m",
+      "page": "A2",
+      "status": "released",
+      "version": "1.10.0",
+      "released": "2026-12-01",
+      "repo": "your-inkspring",
+      "play": "https://gastevens.github.io/your-inkspring/",
+      "release_assets": { "gbc": "Inkspring.gbc", "pocket": "Inkspring.pocket" },
+      "guide": "https://github.com/gastevens/your-inkspring#readme",
+      "setup_guide": "https://github.com/gastevens/your-inkspring#get-it-running",
+      "headline": "Five Letters, Six Guesses and a Very Loud Announcer",
+      "deck": "A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.",
+      "copy": [
+        "Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color, so the board reads in black and white too. The game accepts 17,525 guesses and draws its answers from 2,668 everyday words.",
+        "The <strong>Daily Puzzle</strong> gives one word a day, shared by four profiles, and you pick the day yourself, so a cartridge without a clock never gets stuck. <strong>Marathon</strong> keeps going until you miss, raising the multiplier with every solve. <strong>Time Attack</strong> runs 3, 5 or 10 minutes. Score on consecutive guesses and the keys heat up: “He’s heating up!”, then “He’s on fire!”",
+        "<strong>Wordle Kombat</strong> is hidden on a new cartridge. Solve ten words in Time Attack, or enter the Konami code on the title screen, to climb eight squares up a mountain of enemies with four health. <strong>Deathmatch</strong> races a rival through the same words, against the computer or a friend over a link cable, with keycards, lasers and rockets.",
+        "Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The README has the full guide, including the finishing moves."
+      ],
+      "plate": {
+        "src": "assets/inkspring/streak.gif", "width": 480, "height": 432,
+        "alt": "An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key.",
+        "caption": "CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire.",
+        "credit": "Captured from the cartridge"
+      },
+      "figure": {
+        "src": "assets/inkspring/kombat.gif", "width": 320, "height": 288,
+        "alt": "Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals.",
+        "caption": "Wordle Kombat. A guess with no matching letters costs a hit point."
+      },
+      "keybox": {
+        "title": "Reading the clues",
+        "rows": [
+          ["A", "mint", "<strong>Correct.</strong> Right letter, right place."],
+          ["R", "gold", "<strong>Misplaced.</strong> Right letter, wrong place."],
+          ["E", "slate", "<strong>Absent.</strong> Not in the word."]
+        ]
+      },
+      "card": {
+        "blurb": "Five letters, six guesses, one daily word. Version 1.10.0 adds a day picker and edition badges.",
+        "art": "<span class=\"mini-word\"><i>S</i><i>T</i><i>A</i><i>R</i><i>E</i></span>"
+      },
+      "index_line": "A word game with an arcade scoreboard",
+      "box_score": {
+        "Modes": "Daily Puzzle, Marathon, Time Attack, Wordle Kombat, Deathmatch",
+        "Link cable": "Deathmatch against a friend",
+        "Save": "32 KiB battery save, four profiles with a Scorebook",
+        "Cartridge": "256 KiB MBC3, clock optional",
+        "Platforms": "Browser, Game Boy Color, Chromatic, Analogue Pocket",
+        "more": [
+          ["Answers", "2,668 words"],
+          ["Accepted guesses", "17,525"],
+          ["Secrets", "Six hidden characters and three edition badges"]
+        ]
+      }
+    },
+    {
+      "slug": "honey-tilt",
+      "title": "Honey Tilt",
+      "section": "Word Pinball",
+      "ink": "y",
+      "page": "A3",
+      "status": "released",
+      "version": "First release",
+      "released": "2026-12-01",
+      "repo": "your-honey-tilt",
+      "play": "https://gastevens.github.io/your-honey-tilt/",
+      "release_assets": { "gbc": "HoneyTilt.gbc", "pocket": null },
+      "has_releases": false,
+      "main_assets": { "gbc": "HoneyTilt/build/HoneyTilt.gbc" },
+      "guide": "https://github.com/gastevens/your-honey-tilt#first-ball",
+      "setup_guide": "https://github.com/gastevens/your-honey-tilt#get-it-running",
+      "headline": "Seven Letters, Two Flippers and a Cup Marked BANK",
+      "deck": "Honey Tilt is a word hunt you play by shooting a pinball.",
+      "copy": [
+        "Each hive puts seven letters on seven bumpers. The gold one in the middle belongs in every word. Light a letter, then hit its bumper with the ball to add it to your word. Letters can repeat, and eight hives hold 928 words between them.",
+        "Pull the spring plunger back with A and let go to launch. Left on the D-pad works the left flipper and A works the right. Prefer to aim? Switch to <strong>auto-catch</strong>, and a returning ball settles on a flipper while you line up one letter at a time.",
+        "A word isn’t yours until it’s banked. Once you have four letters, shoot the red BANK cup. Four-letter words score a point, longer words a point a letter, and a pangram that uses all seven letters adds seven more. Eight words earn the hive’s medal.",
+        "Stuck? Hold Select to nudge the cabinet. The ball takes a sideways kick and the six outer letters trade places. Your word, your score and the gold center stay put, and the cartridge saves after every bank."
+      ],
+      "plate": {
+        "src": "assets/honey-tilt/bank-shot.gif", "width": 480, "height": 432,
+        "alt": "A Honey Tilt table. The ball hits the B, A and L bumpers, then L again, and a shot into the red BANK cup scores the word BALL.",
+        "caption": "B, A, L, L, then into the cup. BALL is banked.",
+        "credit": "Captured from the cartridge"
+      },
+      "figure": {
+        "src": "assets/honey-tilt/shuffle.gif", "width": 480, "height": 432,
+        "alt": "The player holds Select. The cabinet shakes, the six outer letters move to new bumpers and the next shot hits a letter in its new spot.",
+        "caption": "Hold Select to nudge. The outer six letters shuffle."
+      },
+      "keybox": {
+        "title": "On the scorecard",
+        "rows": [
+          ["4", "slate", "<strong>One point</strong> for a four-letter word."],
+          ["5+", "mint", "<strong>A point a letter</strong> for anything longer."],
+          ["7", "gold", "<strong>Seven more</strong> for a pangram."]
+        ]
+      },
+      "card": {
+        "blurb": "Word pinball. Shoot the letters, then bank the word. Live flippers or auto-catch.",
+        "art": "<span class=\"mini-hive\"><i>B</i><i>L</i><i>I</i><i class=\"gold\">A</i><i>P</i><i>N</i><i>S</i></span>"
+      },
+      "index_line": "A word hunt played on a pinball table",
+      "box_score": {
+        "Modes": "Live pinball and auto-catch",
+        "Link cable": "Not used",
+        "Save": "Battery save after every bank",
+        "Cartridge": "MBC5",
+        "Platforms": "Browser, Game Boy Color, Chromatic",
+        "more": [
+          ["Hives", "Eight, seven letters each"],
+          ["Accepted words", "928"],
+          ["Bonuses", "+7 pangram, +2 gold bank shot in auto-catch"],
+          ["Nudge", "Hold Select to shuffle the outer letters"]
+        ]
+      }
+    },
+    {
+      "slug": "cypher-grid-zero",
+      "title": "Cypher Grid Zero",
+      "section": "Tactical Crossword",
+      "ink": "k",
+      "page": "A4",
+      "status": "coming",
+      "version": null,
+      "released": null,
+      "repo": null,
+      "play": null,
+      "release_assets": { "gbc": null, "pocket": null },
+      "guide": null,
+      "setup_guide": null,
+      "headline": "A Crossword Under Watch",
+      "deck": "Cypher Grid Zero is a crossword you solve by pushing the letters into place.",
+      "copy": [
+        "You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words, so one stone in the right square can finish two entries at once.",
+        "The grid isn’t empty ground. Sentries walk their routes through the quarry, and the last entry only locks into place while the sentry looks away.",
+        "Open <strong>Field Intel</strong> to pause the patrols, read the clues and check your crossings. When a stone is stuck against a wall, take a <strong>service hatch</strong> and come out on its far side.",
+        "The fourth game from the desk is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Box Shelf below."
+      ],
+      "plate": {
+        "src": "assets/cypher-grid-zero/basalt-quarry.png", "width": 320, "height": 288,
+        "alt": "Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby.",
+        "caption": "A sentry on patrol in Basalt Quarry. The scout has a stone to push.",
+        "credit": "From the work in progress"
+      },
+      "figure": {
+        "src": "assets/cypher-grid-zero/title.png", "width": 320, "height": 288,
+        "alt": "The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action.",
+        "caption": "The title screen. Tactical crossword action."
+      },
+      "keybox": {
+        "title": "In the field",
+        "rows": [
+          ["R", "stone", "<strong>Letter stone.</strong> Push it into the grid."],
+          ["+", "gold", "<strong>Crossing.</strong> One stone, two words."],
+          ["?", "slate", "<strong>Sentry.</strong> Lock the last entry while he looks away."]
+        ]
+      },
+      "card": {
+        "blurb": "A tactical crossword. Push letter stones into the grid while the sentry looks away.",
+        "art": "<span class=\"mini-stones\"><i>C</i><i>O</i><i class=\"lock\">D</i><i>E</i></span>"
+      },
+      "index_line": "A crossword under watch",
+      "box_score": {
+        "Modes": "To come",
+        "Link cable": "To come",
+        "Save": "To come",
+        "Cartridge": "To come",
+        "Platforms": "To come",
+        "more": []
+      }
+    }
+  ],
+  "feature": {
+    "game": "prism",
+    "page": "B1",
+    "label": "The Weekend Feature",
+    "headline": "Miss a Box, Play for Another Chance",
+    "deck": "Submit a bad grid in Insane, or run out the clock, and Prism Sudoku deals one of three minigames. Win and your Sudoku comes back with time to fix it.",
+    "index_line": "Three ways to earn another chance",
+    "items": [
+      {
+        "kicker": "Block Run", "ink": "c",
+        "src": "assets/prism/block-round-one.png", "width": 160, "height": 144,
+        "alt": "Block Run, a falling-block game. The opening straight piece hovers above a row with a four-cell gap.",
+        "headline": "Clear a Line for Every Box You Left Undone",
+        "text": "Move, rotate and drop. The goal is one line per unfinished or incorrect 3×3 box, plus one for each challenge you’ve already cleared this attempt. The opening straight piece fits the gap for 105 points."
+      },
+      {
+        "kicker": "Minesweeper", "ink": "m",
+        "src": "assets/prism/mines-open.png", "width": 160, "height": 144,
+        "alt": "Minesweeper on a nine by nine field with four squares already open in one corner and ten mines to find.",
+        "headline": "Four Open Squares and a Field of Ten Mines",
+        "text": "One corner of the 9×9 field starts open, so your first move is a deduction and not a guess. Uncover three safe squares per unfinished box, plus two for each earlier win, up to 36."
+      },
+      {
+        "kicker": "Prism Ski", "ink": "y",
+        "src": "assets/prism/ski-slope.png", "width": 160, "height": 144,
+        "alt": "Prism Ski. A skier in red heads downhill toward two pine trees with 450 meters to go.",
+        "headline": "Fifty Meters a Box, Mind the Trees",
+        "text": "Steer left and right to dodge the pines. Hold Down to tuck and ski at double speed. With all nine boxes unfinished the first run is 450 meters. Hit a tree and the attempt is over."
+      }
+    ],
+    "sidebar": {
+      "page": "B2",
+      "index_line": "Five displays, one with no color at all",
+      "kicker": "Accessibility",
+      "headline": "Five Displays, Including One With No Color at All",
+      "text": [
+        "Prism Sudoku has a palette each for deuteranopia, protanopia and tritanopia, with short color names or digits on every piece. Grayscale drops color entirely and plays with nine black-and-white symbols. Every display works in both modes and both difficulties, and each profile remembers its own.",
+        "<span class=\"aside-note\">This paper has a black-and-white edition too. The switch is at the top of the page.</span>"
+      ],
+      "figures": [
+        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Grayscale: nine symbols, no color needed." },
+        { "src": "assets/prism/insane-prism-ski.gif", "width": 320, "height": 288, "alt": "A full 450 meter Prism Ski run, weaving between trees to the finish.", "caption": "A clean 450-meter run." }
+      ]
+    }
+  }
+}

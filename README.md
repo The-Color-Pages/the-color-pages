@@ -6,12 +6,24 @@ The weekend games section, in full color. A one-page site for free Game Boy Colo
 
 | Game | Version | Play | Source |
 | --- | --- | --- | --- |
-| Prism Sudoku | Current v3 build (newer than v3.0.1) | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
+| Prism Sudoku | 3.1 | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
 | Inkspring | 1.10.0 | [In your browser](https://gastevens.github.io/your-inkspring/) | [your-inkspring](https://github.com/gastevens/your-inkspring) |
 | Honey Tilt | First release | [In your browser](https://gastevens.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/gastevens/your-honey-tilt) |
 | Cypher Grid Zero | Coming soon | Not yet | Not public yet |
 
-The site is plain HTML, CSS and a few lines of JavaScript. To preview it, serve this folder:
+The site is plain HTML, CSS and a few lines of JavaScript.
+
+## Editing a game listing
+
+Every game's story, card, byline, download buttons, Box Score table and hardware links come from [`data/games.json`](data/games.json). The page layout lives in [`src/index.template.html`](src/index.template.html). After editing either one, rebuild the page:
+
+```sh
+python3 build.py
+```
+
+Commit the regenerated `index.html` with your change. A pull request check runs `python3 build.py --check` and fails if `index.html` is out of date. Download buttons point to each repository's latest release. A game with `"has_releases": false` links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it.
+
+To preview the site, serve this folder:
 
 ```sh
 python3 -m http.server 4173
