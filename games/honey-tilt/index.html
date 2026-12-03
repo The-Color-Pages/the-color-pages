@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=84b7d606e3">
+  <link rel="stylesheet" href="../../styles.css?v=1fc3b90507">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -62,12 +62,18 @@
 
     <main id="page">
       <section class="story-row game-lead sec-y" aria-labelledby="hed">
-        <figure class="plate">
-          <div class="plate-frame frame-y">
-            <img class="px" src="../../assets/honey-tilt/bank-shot.gif" width="480" height="432" alt="A Honey Tilt table. The ball hits the B, A and L bumpers, then L again, and a shot into the red BANK cup scores the word BALL.">
-          </div>
-          <figcaption><span class="cap-label">Plate 1.</span> B, A, L, L, then into the cup. BALL is banked. <span class="credit">Captured from the cartridge</span></figcaption>
-        </figure>
+        <div class="plates">
+          <figure class="cover">
+            <img class="art" src="../../assets/honey-tilt/cover-art.jpg" width="960" height="720" alt="The Honey Tilt box illustration. A silver pinball rolls past a gold A bumper on a honeycomb table ringed by B, L, I, P, S and N bumpers.">
+            <figcaption><span class="cap-label">Plate 1.</span> The box art. The ball rolls past the gold center letter. <span class="credit">From the box</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-frame frame-y">
+              <img class="px" src="../../assets/honey-tilt/bank-shot.gif" width="480" height="432" alt="A Honey Tilt table. The ball hits the B, A and L bumpers, then L again, and a shot into the red BANK cup scores the word BALL." loading="lazy">
+            </div>
+            <figcaption><span class="cap-label">Plate 2.</span> B, A, L, L, then into the cup. BALL is banked. <span class="credit">Captured from the cartridge</span></figcaption>
+          </figure>
+        </div>
 
         <article class="story">
           <p class="story-top"><span class="kickers"><span class="kicker k-y">Word Pinball</span></span><span class="folio">Page A3</span></p>
@@ -157,7 +163,7 @@
 <li><strong>Auto-catch</strong> for lining up one letter at a time. The cartridge remembers your preferred mode.</li>
 <li><strong>A cabinet nudge.</strong> Hold Select to bump the ball and reshuffle the six outer letters.</li>
 <li><strong>A ledger</strong> for each hive, a medal for eight words and an automatic save after every bank.
-Four-letter words score 1 point, longer words 1 point a letter, and a pangram adds 7. See the <a href="https://github.com/gastevens/your-honey-tilt#readme">README</a> for the full controls.</li>
+Four-letter words score 1 point, longer words 1 point a letter, and a pangram adds 7. See the <a href="../../manuals/honey-tilt/">manual</a> for the full controls.</li>
 </ul>
 <p>An Analogue Pocket build isn't in this release yet.</p>
             </div>
@@ -180,7 +186,7 @@ Four-letter words score 1 point, longer words 1 point a letter, and a pangram ad
         <span class="reg"></span>
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
-      <p>Three games are free to play now: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Honey Tilt’s source, ROM and release history are in <a href="https://github.com/gastevens/your-honey-tilt">your-honey-tilt</a> on GitHub. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>

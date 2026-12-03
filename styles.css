@@ -431,6 +431,10 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 
 .game-lead { border-top: 0; padding-top: 26px; }
 .game-lead .hed-xl { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.game-lead .cover { margin: 0 0 30px; }
+.game-lead .cover img { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--sec); }
+.game-lead .cover figcaption { margin-top: .7em; }
+.game-lead .plate figcaption { margin-top: 0; }
 .game-more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0; padding: 34px 0; border-top: 3px double var(--rule); }
 .game-more > * { padding: 0 26px; }
 .game-more > :first-child { padding-left: 0; }

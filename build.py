@@ -294,16 +294,27 @@ def fill(template, values):
     return out
 
 
-def colophon(games):
+def repo_url(game):
+    return f"https://github.com/gastevens/{game['repo']}"
+
+
+def colophon(games, repos=False, game=None):
+    """The footer. Repository links live only here and in release notes: every released game's on the
+    front page (`repos`), and just the game's own on its page (`game`). Elsewhere names stay plain."""
     released = [g for g in games if playable(g)]
     coming = [g for g in games if not playable(g)]
     beta = [g["title"] for g in games if status(g) == "beta"]
     text = (f"{number(len(released)).capitalize()} games are free to play now: "
-            + words(f'<a href="https://github.com/gastevens/{g["repo"]}">{g["title"]}</a>' for g in released) + ".")
+            + words(f'<a href="{repo_url(g)}">{g["title"]}</a>' if repos else g["title"] for g in released) + ".")
     if beta:
         text += f" {words(beta)} {'is' if len(beta) == 1 else 'are'} in beta."
     if coming:
         text += f" {words(g['title'] for g in coming)} {'is' if len(coming) == 1 else 'are'} in pre-release."
+    if game and game.get("repo"):
+        text += (f' {game["title"]}’s source, ROM and release history are in '
+                 f'<a href="{repo_url(game)}">{game["repo"]}</a> on GitHub.')
+    elif game:
+        text += f" {game['title']} doesn’t have a public repository yet."
     return text
 
 
@@ -346,7 +357,7 @@ def nav(games, root, here=None):
     return "\n".join(out)
 
 
-def page(games, root, path, title, description, section, main, scripts=""):
+def page(games, root, path, title, description, section, main, scripts="", game=None):
     return fill(PAGE_TEMPLATE.read_text(encoding="utf-8"), {
         "title": attr(title),
         "description": attr(description),
@@ -354,7 +365,7 @@ def page(games, root, path, title, description, section, main, scripts=""):
         "section": section,
         "nav": nav(games, root, path),
         "main": main,
-        "colophon": colophon(games),
+        "colophon": colophon(games, game=game),
         "scripts": scripts,
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
@@ -377,6 +388,30 @@ def changelog(game):
         return f'''{head}
           <p class="cl-empty">No releases yet. The desk will print {attr(game["title"])}’s release notes here {when}.</p>'''
     items = []
+    ids = {i for i, _ in manual_toc(manual_body(game))} if has_manual(game) else set()
+    readme = re.compile(r'href="https://github\.com/gastevens/' + re.escape(game["repo"])
+                        + r'(/blob/[^/"]+/README\.md)?(?:#([^"]*))?"')
+
+    def to_manual(m):
+        """Release notes point at the README as the game's guide; on the site that's the manual."""
+        blob, frag = m.group(1), m.group(2)
+        if not (blob or frag) or not has_manual(game):
+            return m.group(0)
+        return f'href="{manual_url(game, "../../")}{"#" + frag if frag in ids else ""}"'
+
+    def relabel(notes):
+        """…and the link says so: "the README" or "the v1.8.0 player guide" becomes "the manual"."""
+        def label(m):
+            text = m.group(2)
+            if re.match(r"read\s", text, re.I):
+                text = text.split()[0] + " the manual"
+            elif re.search(r"readme", text, re.I):
+                text = re.sub(r"readme", "manual", text, flags=re.I)
+            elif re.search(r"guide", text, re.I):
+                text = "the manual"
+            return m.group(1) + text + m.group(3)
+        return re.sub(r'(<a href="' + re.escape(manual_url(game, "../../")) + r'[^"]*">)([^<]*)(</a>)', label, notes)
+
     for i, r in enumerate(rel):
         stamp = ' <b class="stamp">Pre-release</b>' if r["prerelease"] else ""
         name = r["name"] if r["name"] != r["tag"] else ""
@@ -384,7 +419,7 @@ def changelog(game):
         items.append(f'''          <details class="release"{" open" if i < 2 else ""}>
             <summary><span class="rel-tag">{title}</span>{stamp}<span class="rel-date">{long_date(r["date"])}</span></summary>
             <div class="rel-notes">
-{r["notes"].strip()}
+{relabel(readme.sub(to_manual, r["notes"].strip()))}
             </div>
             <p class="links"><a href="{attr(r["url"])}">{attr(r["tag"])} on GitHub</a></p>
           </details>''')
@@ -399,7 +434,13 @@ def game_page(game, games):
     ink = game["ink"]
     i = games.index(game)
     prev_g, next_g = games[i - 1] if i else None, games[i + 1] if i + 1 < len(games) else None
-    p, f = game["plate"], game["figure"]
+    p, f, cover = game["plate"], game["figure"], game["cover"]
+    # The box art leads the page. A game whose sidebar figure is that same art drops it from the sidebar.
+    side = "" if f["src"] == cover["src"] else f'''
+          <figure>
+            {img(f, root=root)}
+            <figcaption>{f["caption"]}</figcaption>
+          </figure>'''
     keys = "\n".join(
         f'              <li><span class="tile t-{tone}">{mark}</span><span>{text}</span></li>'
         for mark, tone, text in game["keybox"]["rows"])
@@ -409,12 +450,18 @@ def game_page(game, games):
     if next_g:
         turn.append(f'<a class="turn-next" href="{game_url(next_g, root)}">{next_g["title"]} <span class="folio">{next_g["page"]}</span></a>')
     main = f'''      <section class="story-row game-lead sec-{ink}" aria-labelledby="hed">
-        <figure class="plate">
-          <div class="plate-frame{FRAME[ink]}">
-            {img(p, lazy=False, root=root)}
-          </div>
-          <figcaption><span class="cap-label">Plate 1.</span> {p["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
-        </figure>
+        <div class="plates">
+          <figure class="cover">
+            {img(cover, lazy=False, root=root, cls="art")}
+            <figcaption><span class="cap-label">Plate 1.</span> {cover["caption"]} <span class="credit">From the box</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-frame{FRAME[ink]}">
+              {img(p, root=root)}
+            </div>
+            <figcaption><span class="cap-label">Plate 2.</span> {p["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
+          </figure>
+        </div>
 
         <article class="story">
           <p class="story-top"><span class="kickers">{line_mark(game)}<span class="kicker k-{ink}">{game["section"]}</span></span><span class="folio">Page {game["page"]}</span></p>
@@ -429,11 +476,7 @@ def game_page(game, games):
           </p>
         </article>
 
-        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
-          <figure>
-            {img(f, root=root)}
-            <figcaption>{f["caption"]}</figcaption>
-          </figure>
+        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">{side}
           <div class="clue-key">
             <h3>{game["keybox"]["title"]}</h3>
             <ul>
@@ -458,7 +501,7 @@ def game_page(game, games):
       </nav>'''
     desc = re.sub(r"<[^>]+>", "", game["deck"])
     return page(games, root, f"games/{game['slug']}/", f'{game["title"]}: {re.sub(r"<[^>]+>|&nbsp;", " ", game["headline"])}',
-                desc, f'Section A <span>·</span> Page {game["page"]}', main)
+                desc, f'Section A <span>·</span> Page {game["page"]}', main, game=game)
 
 
 def manual_toc(body):
@@ -492,8 +535,6 @@ def manual_page(game, games):
         more = [f'<a href="{game_url(game, root)}">The story, page {game["page"]}</a>']
         if game.get("play"):
             more.append(f'<a href="{attr(game["play"])}">Play in your browser</a>')
-        if game.get("guide"):
-            more.append(f'<a href="{attr(game["guide"])}">The full README on GitHub</a>')
         main = f'''{head}
       <div class="manual-layout sec-{ink}">
         <nav class="index manual-toc" aria-label="In this manual">
@@ -505,7 +546,7 @@ def manual_page(game, games):
         </nav>
         <article class="manual">
 {body.strip()}
-          <p class="manual-source">Reprinted from the <a href="https://github.com/gastevens/{game["repo"]}">{game["repo"]}</a> README, which carries its own license.</p>
+          <p class="manual-source">Reprinted from the game’s README, which carries its own license. Source and release notes are on <a href="{game_url(game, root)}#changelog">page {game["page"]}</a>.</p>
         </article>
       </div>'''
     return page(games, root, f"manuals/{game['slug']}/", f'{game["title"]} manual',
@@ -644,11 +685,11 @@ def build_front(data):
         "sf_deck": sf["deck"],
         "sf_boxes": teaser_boxes,
         "links_play": link_list((g["title"], g.get("play")) for g in released),
-        "links_setup": link_list((f'{g["title"]} guide', g.get("setup_guide")) for g in released),
+        "links_setup": link_list((f'{g["title"]} manual', manual_url(g) if has_manual(g) else None) for g in released),
         "links_pocket": link_list((f'{g["title"]} .pocket', downloads(g)["pocket"]) for g in released),
         "pocket_missing": pocket_missing,
         "links_gbc": link_list((f'{g["title"]} .gbc', downloads(g)["gbc"]) for g in released),
-        "colophon": colophon(games),
+        "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
         "v_shelf": version_of("web-spin/box-shelf.js", "web-spin/box-shelf.css"),

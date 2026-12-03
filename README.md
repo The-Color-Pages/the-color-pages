@@ -25,7 +25,9 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 
-The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page carries the full story, the Box Score and the game's GitHub release notes. Games in beta are listed in the **Around Town** box under the cards.
+The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
+
+Every guide link on the site goes to the game's manual, including README links inside release notes. Links to a game's repository appear only in its release notes, in its game page's footer and in the front page's footer. Games in beta are listed in the **Around Town** box under the cards.
 
 ## Manuals and release notes
 

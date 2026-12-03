@@ -14,8 +14,6 @@
       "repo": "your-prism-sudoku",
       "play": "https://gastevens.github.io/your-prism-sudoku/",
       "release_assets": { "gbc": "Prism-Sudoku-v3.gbc", "pocket": "Prism-Sudoku-v3.pocket" },
-      "guide": "https://github.com/gastevens/your-prism-sudoku#how-to-play",
-      "setup_guide": "https://github.com/gastevens/your-prism-sudoku#get-it-running",
       "headline": "Sudoku, Printed in Nine&nbsp;Colors",
       "deck": "Prism Sudoku trades digits for panes of colored glass across 160 puzzles. Get one wrong in Insane mode and you’ll stack, sweep or ski your way back to the grid.",
       "copy": [
@@ -29,6 +27,11 @@
         "alt": "A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle.",
         "caption": "Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.",
         "credit": "Captured from the cartridge"
+      },
+      "cover": {
+        "src": "assets/prism/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+        "alt": "The Prism Sudoku box illustration. A shaft of white light strikes a tall glass prism and fans out into a rainbow that lands on a board of nine colored glass panes.",
+        "caption": "The box art. One beam of light, nine panes of glass."
       },
       "figure": {
         "src": "assets/prism/numbers.png", "width": 160, "height": 144,
@@ -76,21 +79,24 @@
       "repo": "your-inkspring",
       "play": "https://gastevens.github.io/your-inkspring/",
       "release_assets": { "gbc": "Inkspring.gbc", "pocket": "Inkspring.pocket" },
-      "guide": "https://github.com/gastevens/your-inkspring#readme",
-      "setup_guide": "https://github.com/gastevens/your-inkspring#get-it-running",
       "headline": "Five Letters, Six Guesses and a Very Loud Announcer",
       "deck": "A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.",
       "copy": [
         "Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color, so the board reads in black and white too. The game accepts 17,525 guesses and draws its answers from 2,668 everyday words.",
         "The <strong>Daily Puzzle</strong> gives one word a day, shared by four profiles, and you pick the day yourself, so a cartridge without a clock never gets stuck. <strong>Marathon</strong> keeps going until you miss, raising the multiplier with every solve. <strong>Time Attack</strong> runs 3, 5 or 10 minutes. Score on consecutive guesses and the keys heat up: “He’s heating up!”, then “He’s on fire!”",
         "<strong>Wordle Kombat</strong> is hidden on a new cartridge. Solve ten words in Time Attack, or enter the Konami code on the title screen, to climb eight squares up a mountain of enemies with four health. <strong>Deathmatch</strong> races a rival through the same words, against the computer or a friend over a link cable, with keycards, lasers and rockets.",
-        "Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The README has the full guide, including the finishing moves."
+        "Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The manual on page M2 has the rest, including the finishing moves."
       ],
       "plate": {
         "src": "assets/inkspring/streak.gif", "width": 480, "height": 432,
         "alt": "An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key.",
         "caption": "CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire.",
         "credit": "Captured from the cartridge"
+      },
+      "cover": {
+        "src": "assets/inkspring/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+        "alt": "The Inkspring box illustration. An old cast-iron printing press snaps shut and flings five pieces of type, S, T, A, R and E, up a magenta streak of ink.",
+        "caption": "The box art. The press throws STARE into the air."
       },
       "figure": {
         "src": "assets/inkspring/kombat.gif", "width": 320, "height": 288,
@@ -136,8 +142,6 @@
       "repo": "your-honey-tilt",
       "play": "https://gastevens.github.io/your-honey-tilt/",
       "release_assets": { "gbc": "HoneyTilt.gbc", "pocket": null },
-      "guide": "https://github.com/gastevens/your-honey-tilt#first-ball",
-      "setup_guide": "https://github.com/gastevens/your-honey-tilt#get-it-running",
       "headline": "Seven Letters, Two Flippers and a Cup Marked BANK",
       "deck": "Honey Tilt is a word hunt you play by shooting a pinball.",
       "copy": [
@@ -151,6 +155,11 @@
         "alt": "A Honey Tilt table. The ball hits the B, A and L bumpers, then L again, and a shot into the red BANK cup scores the word BALL.",
         "caption": "B, A, L, L, then into the cup. BALL is banked.",
         "credit": "Captured from the cartridge"
+      },
+      "cover": {
+        "src": "assets/honey-tilt/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+        "alt": "The Honey Tilt box illustration. A silver pinball rolls past a gold A bumper on a honeycomb table ringed by B, L, I, P, S and N bumpers.",
+        "caption": "The box art. The ball rolls past the gold center letter."
       },
       "figure": {
         "src": "assets/honey-tilt/shuffle.gif", "width": 480, "height": 432,
@@ -196,8 +205,6 @@
       "repo": null,
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
-      "guide": null,
-      "setup_guide": null,
       "headline": "A Crossword Under Watch",
       "deck": "Cypher Grid Zero is a crossword you solve by pushing the letters into place.",
       "copy": [
@@ -211,6 +218,11 @@
         "alt": "Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby.",
         "caption": "A sentry on patrol in Basalt Quarry. The scout has a stone to push.",
         "credit": "From the work in progress"
+      },
+      "cover": {
+        "src": "assets/cypher-grid-zero/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+        "alt": "The Cypher Grid Zero box illustration. A helmeted soldier pushes a stone block marked R into a crossword laid out in a quarry floor, with a watchtower and searchlight behind him.",
+        "caption": "The box art. A scout pushes a letter stone into place."
       },
       "figure": {
         "src": "assets/cypher-grid-zero/title.png", "width": 320, "height": 288,
@@ -252,8 +264,6 @@
       "repo": null,
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
-      "guide": null,
-      "setup_guide": null,
       "headline": "Two Tires on the Ceiling",
       "deck": "Excitebird is featherweight motocross. Ride the loops, fly the ramps and land your flips.",
       "copy": [
@@ -267,6 +277,11 @@
         "alt": "Excitebird. The bird rides its motocross bike upside down at the top of a copper loop, with mountains behind. The status bar reads On the rail.",
         "caption": "On the rail at the top of the loop.",
         "credit": "From the work in progress"
+      },
+      "cover": {
+        "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
+        "alt": "The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains.",
+        "caption": "The box art. Upside down at the crown of the loop."
       },
       "figure": {
         "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640,
@@ -309,8 +324,6 @@
       "repo": null,
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
-      "guide": null,
-      "setup_guide": null,
       "headline": "Next Left for the Diner",
       "deck": "Lefty Taxi is a one-button driving game. Hold to go straight. Lift to turn left.",
       "copy": [
@@ -324,6 +337,11 @@
         "alt": "Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board.",
         "caption": "Jo rides to the pier.",
         "credit": "From the work in progress"
+      },
+      "cover": {
+        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
+        "alt": "The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down.",
+        "caption": "The box art. Kit hails a cab by the record shop."
       },
       "figure": {
         "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640,
