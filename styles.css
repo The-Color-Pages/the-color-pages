@@ -107,8 +107,36 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
   border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule);
   font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .03em;
 }
-.sections a { text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent; }
-.sections a:hover { border-bottom-color: var(--m); }
+.sections { position: relative; align-items: center; }
+.sections > a, .menu > summary { text-decoration: none; padding: 2px 0; border-bottom: 2px solid transparent; }
+.sections > a:hover, .menu > summary:hover, .menu[open] > summary { border-bottom-color: var(--m); }
+
+/* Section menus: a details element per menu, so tap, click and keyboard all work without script. */
+.menu { position: relative; }
+.menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after {
+  content: ""; width: .42em; height: .42em; margin-top: -.25em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+  transition: transform .12s ease;
+}
+.menu[open] > summary::after { transform: rotate(-135deg); margin-top: .2em; }
+.menu.is-here > summary { border-bottom-color: var(--ink); }
+.menu-panel {
+  position: absolute; z-index: 30; top: calc(100% + 13px); left: 50%; transform: translateX(-50%);
+  min-width: 250px; padding: 6px 0; text-align: left;
+  background: var(--paper); border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--c), 8px 8px 0 var(--m);
+}
+.menu-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-panel a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+  padding: .62em 16px; text-decoration: none; font-size: .84rem; font-weight: 600; letter-spacing: .01em;
+}
+.menu-panel li + li a { border-top: 1px dotted var(--hair); }
+.menu-panel a:hover, .menu-panel a:focus-visible { background: var(--y); }
+.menu-panel a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ink); }
+.menu-panel .folio { font-size: .62rem; }
 
 /* ---------- Type ---------- */
 .kicker {
@@ -422,7 +450,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .masthead-inside { grid-template-columns: 1fr; padding: 2px 0 10px; }
 .masthead-inside .nameplate { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0; }
 .colophon-name a { text-decoration: none; }
-.sections a[aria-current="page"] { border-bottom-color: var(--ink); }
+.sections > a[aria-current="page"] { border-bottom-color: var(--ink); }
 .btn .folio-in { color: inherit; }
 .n-o { background: var(--o); } .n-i { background: var(--i); color: #fff; }
 .num { font-size: .95rem; font-variant-numeric: lining-nums; }
@@ -551,7 +579,10 @@ color-pages-special-shelf { padding-top: 10px; }
   .masthead { grid-template-columns: 1fr; gap: 0; padding-top: 10px; }
   .ear { display: none; }
   .nameplate { text-shadow: -2px 1px 0 rgba(0, 174, 239, .85), 2px -1px 0 rgba(236, 0, 140, .8), 1px 2px 0 rgba(255, 230, 0, .95); }
-  .sections { gap: 4px 18px; font-size: .74rem; }
+  .sections { gap: 6px 18px; font-size: .74rem; }
+  /* On a phone the open menu spans the width of the bar instead of hanging off one item. */
+  .menu { position: static; }
+  .menu-panel { left: 0; right: 0; transform: none; min-width: 0; top: 100%; box-shadow: 4px 4px 0 var(--c); }
   .front, .story-row, .trio, .score-grid, .load-grid, .feature-row { grid-template-columns: minmax(0, 1fr); }
   .front > *, .story-row > *, .mini, .load-grid article { padding: 0 !important; border-left: 0 !important; }
   .front .plate, .story-row .story, .mini + .mini, .load-grid article + article { padding-top: 26px !important; border-top: 1px solid var(--hair); }
@@ -581,10 +612,11 @@ color-pages-special-shelf { padding-top: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .game-card, .sf-boxes img { transition: none; }
+  .btn, .game-card, .sf-boxes img, .menu > summary::after { transition: none; }
 }
 
 @media print {
   body { background: #fff; }
+  .menu-panel { display: none; }
   .edition-toggle, .skip { display: none; }
 }

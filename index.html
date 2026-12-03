@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1fc3b90507">
+  <link rel="stylesheet" href="styles.css?v=0207fa9e2e">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -55,18 +55,45 @@
       </div>
 
       <nav class="sections" aria-label="Sections">
-        <a href="#prism">Sudoku</a>
-        <a href="#inkspring">Word Game</a>
-        <a href="#honey-tilt">Word Pinball</a>
-        <a href="#cypher-grid-zero">Tactical Crossword</a>
-        <a href="#excitebird">Motocross</a>
-        <a href="#lefty-taxi">Arcade Driving</a>
+        <details class="menu">
+          <summary>Games</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
+              <li><a href="games/inkspring/">Inkspring <span class="folio">A2</span></a></li>
+              <li><a href="games/honey-tilt/">Honey Tilt <span class="folio">A3</span></a></li>
+              <li><a href="games/cypher-grid-zero/">Cypher Grid Zero <span class="folio">A4</span></a></li>
+              <li><a href="games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
         <a href="#feature">Weekend Feature</a>
-        <a href="#scores">Box Score</a>
-        <a href="#box-shelf">Box Shelf</a>
-        <a href="manuals/">Manuals</a>
-        <a href="special-features/">Special Features</a>
-        <a href="#load">Play on Hardware</a>
+        <a href="#scores">Box Scores</a>
+        <details class="menu">
+          <summary>Box Shelf</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="#box-shelf">Turn the boxes <span class="folio">C2</span></a></li>
+              <li><a href="manuals/">All the manuals <span class="folio">M</span></a></li>
+              <li><a href="manuals/prism/">Prism Sudoku manual <span class="folio">M1</span></a></li>
+              <li><a href="manuals/inkspring/">Inkspring manual <span class="folio">M2</span></a></li>
+              <li><a href="manuals/honey-tilt/">Honey Tilt manual <span class="folio">M3</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="menu">
+          <summary>Special Features</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="special-features/">The section <span class="folio">S1</span></a></li>
+              <li><a href="special-features/#special-features">Turn the boxes <span class="folio">S1</span></a></li>
+              <li><a href="games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="play-on-hardware/">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
     </header>
@@ -171,9 +198,9 @@
             <li><a href="games/lefty-taxi/">A cab that only turns left</a><span>A6</span></li>
             <li><a href="#feature">Three ways to earn another chance</a><span>B1</span></li>
             <li><a href="#access">Five displays, one with no color at all</a><span>B2</span></li>
-            <li><a href="#scores">The box score</a><span>C1</span></li>
+            <li><a href="#scores">The box scores</a><span>C1</span></li>
             <li><a href="#box-shelf">Every box, ready to turn over</a><span>C2</span></li>
-            <li><a href="#load">Loading a cartridge</a><span>D1</span></li>
+            <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
             <li><a href="manuals/">How to play every game</a><span>M1</span></li>
             <li><a href="special-features/">Special Features, a new line on the shelf</a><span>S1</span></li>
             </ol>
@@ -490,7 +517,7 @@
       <!-- BOX SCORE -->
       <section class="scores" id="scores">
         <header class="section-head">
-          <p class="section-label">The Box Score</p>
+          <p class="section-label">The Box Scores</p>
           <h2 class="hed hed-lg">Every Cartridge, by the Numbers</h2>
         </header>
         <div class="score-grid">
@@ -605,39 +632,6 @@
         <p class="jump jump-c"><a href="special-features/">Turn the boxes over in Special Features, S1</a></p>
       </section>
 
-      <!-- LOAD -->
-      <section class="load" id="load">
-        <header class="section-head">
-          <p class="section-label">Service Journalism</p>
-          <h2 class="hed hed-lg">How to Get a Game Into Your Hands</h2>
-        </header>
-        <div class="load-grid">
-          <article>
-            <span class="num n-c">1</span>
-            <h3>In a browser</h3>
-            <p>Nothing to install. Press Enter to start, move with the arrow keys, choose with Z and go back with X. Touch controls appear on a phone. Progress saves in that browser.</p>
-            <p class="links"><a href="https://gastevens.github.io/your-prism-sudoku/">Prism Sudoku</a> · <a href="https://gastevens.github.io/your-inkspring/">Inkspring</a> · <a href="https://gastevens.github.io/your-honey-tilt/">Honey Tilt</a></p>
-          </article>
-          <article>
-            <span class="num n-m">2</span>
-            <h3>ModRetro Chromatic</h3>
-            <p>Put the <code>.gbc</code> file on a microSD flash cartridge, or write it to a rewritable homebrew cartridge over USB-C. Back up your saves first. Writing a ROM can erase them.</p>
-            <p class="links"><a href="manuals/prism/">Prism Sudoku manual</a> · <a href="manuals/inkspring/">Inkspring manual</a> · <a href="manuals/honey-tilt/">Honey Tilt manual</a></p>
-          </article>
-          <article>
-            <span class="num n-y">3</span>
-            <h3>Analogue Pocket</h3>
-            <p>Copy the <code>.pocket</code> file into a folder named <code>GB Studio</code> at the root of your microSD card. Then open Tools, GB Studio, Play Creations and pick the game. Honey Tilt doesn’t have a Pocket build yet.</p>
-            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/releases/latest/download/Prism-Sudoku-v3.pocket">Prism Sudoku .pocket</a> · <a href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.pocket">Inkspring .pocket</a></p>
-          </article>
-          <article>
-            <span class="num n-k">4</span>
-            <h3>An emulator</h3>
-            <p>Open the <code>.gbc</code> file and choose Game Boy Color if asked. Turn on battery saves to keep your profiles, and clock emulation if you want Inkspring’s daily word to change on its own.</p>
-            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/releases/latest/download/Prism-Sudoku-v3.gbc">Prism Sudoku .gbc</a> · <a href="https://github.com/gastevens/your-inkspring/releases/latest/download/Inkspring.gbc">Inkspring .gbc</a> · <a href="https://github.com/gastevens/your-honey-tilt/releases/latest/download/HoneyTilt.gbc">Honey Tilt .gbc</a></p>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer class="colophon">
@@ -652,7 +646,7 @@
     </footer>
   </div>
 
-  <script src="script.js?v=6ec85bbadd" defer></script>
+  <script src="script.js?v=e35668f94b" defer></script>
   <script src="./web-spin/box-shelf.js?v=bacb33592f" defer></script>
 </body>
 </html>

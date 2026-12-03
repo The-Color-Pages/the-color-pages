@@ -345,16 +345,66 @@ def around_town(games, root=""):
         </aside>'''
 
 
-def nav(games, root, here=None):
-    """Section links for inside pages. `here` marks the current one."""
-    items = [("", "Front Page")] + [(f"games/{g['slug']}/", g["section"]) for g in games]
-    items += [("manuals/", "Manuals"), ("special-features/", "Special Features"), ("#load", "Play on Hardware")]
-    out = []
-    for path, label in items:
+def nav(games, root, here=None, front=False):
+    """The section bar under the press strip. Games, Box Shelf and Special Features open as menus
+    (details/summary, so they work by tap and keyboard without script); the rest are plain links.
+    `here` is the current page's path, marked with aria-current."""
+    def link(path, label, folio=""):
         current = ' aria-current="page"' if path == here else ""
-        out.append(f'        <a href="{attr(root + path or "./")}"{current}>{label}</a>')
+        tail = f' <span class="folio">{folio}</span>' if folio else ""
+        return f'<a href="{attr(root + path or "./")}"{current}>{label}{tail}</a>'
+
+    def menu(name, items):
+        active = " is-here" if any(path == here for path, *_ in items) else ""
+        rows = "\n".join(f"              <li>{link(*item)}</li>" for item in items)
+        return f'''        <details class="menu{active}">
+          <summary>{name}</summary>
+          <div class="menu-panel">
+            <ul>
+{rows}
+            </ul>
+          </div>
+        </details>'''
+
+    special = [g for g in games if g.get("line") == "special"]
+    out = [] if front else [f"        {link('', 'Front Page')}"]
+    out.append(menu("Games", [(f"games/{g['slug']}/", g["title"], g["page"]) for g in games]))
+    out.append(f"        {link('#feature', 'Weekend Feature')}")
+    out.append(f"        {link('#scores', 'Box Scores')}")
+    out.append(menu("Box Shelf", [("#box-shelf", "Turn the boxes", "C2"), ("manuals/", "All the manuals", "M")]
+                    + [(f"manuals/{g['slug']}/", f"{g['title']} manual", manual_page_no(g)) for g in games if has_manual(g)]))
+    out.append(menu("Special Features", [("special-features/", "The section", "S1"),
+                                         ("special-features/#special-features", "Turn the boxes", "S1")]
+                    + [(f"games/{g['slug']}/", g["title"], g["page"]) for g in special]))
+    out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
     out.append('        <a href="https://github.com/gastevens">GitHub</a>')
     return "\n".join(out)
+
+
+def hardware_page(games):
+    root = "../"
+    released = [g for g in games if playable(g)]
+
+    def link_list(pairs):
+        return " · ".join(f'<a href="{attr(u)}">{t}</a>' for t, u in pairs if u)
+
+    no_pocket = [g["title"] for g in released if not downloads(g)["pocket"]]
+    pocket_missing = ""
+    if no_pocket:
+        verb = "doesn’t" if len(no_pocket) == 1 else "don’t"
+        noun = "a Pocket build" if len(no_pocket) == 1 else "Pocket builds"
+        pocket_missing = f" {words(no_pocket)} {verb} have {noun} yet."
+    values = {
+        "links_play": link_list((g["title"], g.get("play")) for g in released),
+        "links_setup": link_list((f'{g["title"]} manual', manual_url(g, root) if has_manual(g) else None) for g in released),
+        "links_pocket": link_list((f'{g["title"]} .pocket', downloads(g)["pocket"]) for g in released),
+        "pocket_missing": pocket_missing,
+        "links_gbc": link_list((f'{g["title"]} .gbc', downloads(g)["gbc"]) for g in released),
+    }
+    main = fill((ROOT / "src" / "hardware.template.html").read_text(encoding="utf-8"), values)
+    return page(games, root, "play-on-hardware/", "Play on Hardware",
+                "How to play the games from The Color Pages in a browser, on ModRetro Chromatic, on Analogue Pocket or in an emulator.",
+                "Service Journalism <span>·</span> Page D1", main)
 
 
 def page(games, root, path, title, description, section, main, scripts="", game=None):
@@ -640,19 +690,9 @@ def build_front(data):
     f = data["feature"]
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
     index += [("#feature", f["index_line"], f["page"]), ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
-              ("#scores", "The box score", "C1"), ("#box-shelf", "Every box, ready to turn over", "C2"),
-              ("#load", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
+              ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box, ready to turn over", "C2"),
+              ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
               ("special-features/", data["special_features"]["index_line"], "S1")]
-
-    def link_list(pairs):
-        return " · ".join(f'<a href="{attr(u)}">{t}</a>' for t, u in pairs if u)
-
-    no_pocket = [g["title"] for g in released if not downloads(g)["pocket"]]
-    pocket_missing = ""
-    if no_pocket:
-        verb = "doesn’t" if len(no_pocket) == 1 else "don’t"
-        noun = "a Pocket build" if len(no_pocket) == 1 else "Pocket builds"
-        pocket_missing = f" {words(no_pocket)} {verb} have {noun} yet."
 
     titles = [g["title"] for g in released]
     meta = (f"The weekend games section, in full color. {words(titles)} are free games for Game Boy Color, "
@@ -673,7 +713,7 @@ def build_front(data):
         "og_description": attr(og),
         # The share image shows the main shelf's boxes only.
         "all_titles": attr(", ".join(g["title"] for g in games if g.get("line") != "special")),
-        "nav": "\n".join(f'        <a href="#{g["slug"]}">{g["section"]}</a>' for g in games),
+        "nav": nav(games, "", None, front=True),
         "cards": "\n\n".join(card(g) for g in games),
         "index": "\n".join(f'            <li><a href="{attr(u)}">{t}</a><span>{p}</span></li>' for u, t, p in index),
         "around_town": around_town(games),
@@ -684,11 +724,6 @@ def build_front(data):
         "sf_headline": sf["headline"],
         "sf_deck": sf["deck"],
         "sf_boxes": teaser_boxes,
-        "links_play": link_list((g["title"], g.get("play")) for g in released),
-        "links_setup": link_list((f'{g["title"]} manual', manual_url(g) if has_manual(g) else None) for g in released),
-        "links_pocket": link_list((f'{g["title"]} .pocket', downloads(g)["pocket"]) for g in released),
-        "pocket_missing": pocket_missing,
-        "links_gbc": link_list((f'{g["title"]} .gbc', downloads(g)["gbc"]) for g in released),
         "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
@@ -706,6 +741,7 @@ def build():
         pages[f"manuals/{g['slug']}/index.html"] = manual_page(g, games)
     pages["manuals/index.html"] = manuals_index(games)
     pages["special-features/index.html"] = special_features(data, games)
+    pages["play-on-hardware/index.html"] = hardware_page(games)
     return pages
 
 
