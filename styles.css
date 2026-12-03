@@ -395,6 +395,20 @@ td { font-weight: 500; }
 .load-grid article + article { border-left: 1px solid var(--hair); }
 .load-grid h3 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; margin: .5em 0 .35em; }
 .load-grid p { font-size: .96rem; }
+.howto { list-style: none; margin: .2em 0 0; padding: 0; font-size: .9rem; line-height: 1.42; }
+.howto li { padding: .5em 0; border-top: 1px dotted var(--ink-3); }
+.howto b { font-family: var(--sans); font-size: .78rem; font-weight: 800; }
+.listings { padding: 34px 0; border-top: 3px double var(--rule); }
+.dl-wrap { max-width: 900px; margin: 0 auto; }
+.dl-table { font-size: .9rem; }
+.dl-table thead th { width: auto; border-bottom: 2px solid var(--ink); }
+.dl-table tbody th { width: auto; text-transform: none; letter-spacing: 0; font-size: 1rem; font-family: var(--display); font-weight: 800; }
+.dl-table td, .dl-table th { padding-right: 14px; }
+.dl-table td:last-child, .dl-table th:last-child { padding-right: 0; }
+.dl-meta { display: block; font-family: var(--sans); font-size: .7rem; font-weight: 600; color: var(--ink-3); margin-top: .2em; }
+.dl-table td a { font-weight: 700; }
+.dl-soon { color: var(--ink-3); font-style: italic; }
+.emu-table td:nth-child(2) { width: 30%; }
 .num {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink);
   font-family: var(--display); font-weight: 900; font-size: 1.15rem;
@@ -619,4 +633,10 @@ color-pages-special-shelf { padding-top: 10px; }
   body { background: #fff; }
   .menu-panel { display: none; }
   .edition-toggle, .skip { display: none; }
+}
+
+@media (max-width: 420px) {
+  .dl-table { font-size: .82rem; }
+  .dl-table td, .dl-table th { padding-right: 8px; }
+  .dl-table tbody th { font-size: .92rem; }
 }

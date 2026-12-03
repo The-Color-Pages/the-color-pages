@@ -381,6 +381,30 @@ def nav(games, root, here=None, front=False):
     return "\n".join(out)
 
 
+def download_rows(games, root):
+    """One row per game for the Play on Hardware listings: browser, .gbc and .pocket, or "Coming"."""
+    coming = '<span class="dl-soon">Coming</span>'
+    rows = []
+    for g in games:
+        files = downloads(g)
+        if not playable(g):
+            edition = "Pre-release"
+        else:
+            v = g["version"]
+            edition = ("Beta, " if status(g) == "beta" else "") + (v if not v[0].isdigit() else f"Version {v}")
+
+        def cell(url, label):
+            return f'<a href="{attr(url)}">{label}</a>' if url else coming
+
+        rows.append(f'''              <tr>
+                <th scope="row"><a href="{game_url(g, root)}">{attr(g["title"])}</a><span class="dl-meta">{edition} · Page {g["page"]}</span></th>
+                <td>{cell(g.get("play") if playable(g) else None, "Play")}</td>
+                <td>{cell(files["gbc"], ".gbc")}</td>
+                <td>{cell(files["pocket"], ".pocket")}</td>
+              </tr>''')
+    return "\n".join(rows)
+
+
 def hardware_page(games):
     root = "../"
     released = [g for g in games if playable(g)]
@@ -396,10 +420,8 @@ def hardware_page(games):
         pocket_missing = f" {words(no_pocket)} {verb} have {noun} yet."
     values = {
         "links_play": link_list((g["title"], g.get("play")) for g in released),
-        "links_setup": link_list((f'{g["title"]} manual', manual_url(g, root) if has_manual(g) else None) for g in released),
-        "links_pocket": link_list((f'{g["title"]} .pocket', downloads(g)["pocket"]) for g in released),
         "pocket_missing": pocket_missing,
-        "links_gbc": link_list((f'{g["title"]} .gbc', downloads(g)["gbc"]) for g in released),
+        "downloads": download_rows(games, root),
     }
     main = fill((ROOT / "src" / "hardware.template.html").read_text(encoding="utf-8"), values)
     return page(games, root, "play-on-hardware/", "Play on Hardware",
