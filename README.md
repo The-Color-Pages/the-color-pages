@@ -1,6 +1,6 @@
 # The Color Pages
 
-The weekend games section, in full color. A one-page site for free Game Boy Color games: three to play now and three more on the way.
+The weekend games section, in full color. A small newspaper of free Game Boy Color games: three to play now and three more on the way.
 
 **[Read The Color Pages](https://gastevens.github.io/the-color-pages/)**
 
@@ -15,15 +15,39 @@ The weekend games section, in full color. A one-page site for free Game Boy Colo
 
 The site is plain HTML, CSS and a few lines of JavaScript.
 
+## How the paper is laid out
+
+| Page | Path | Made from |
+| --- | --- | --- |
+| Front page | `index.html` | `src/index.template.html` and `data/games.json` |
+| A1–A6, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
+| The Manuals, section front | `manuals/` | every game's manual |
+| M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
+| Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
+
+The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page carries the full story, the Box Score and the game's GitHub release notes. Games in beta are listed in the **Around Town** box under the cards.
+
+## Manuals and release notes
+
+Each manual is the gameplay part of the game's public README: everything from the `manual.from` heading up to, not including, the `manual.to` heading (usually "Get it running"), so build, install and flashing steps stay out. Pull fresh copies of every manual and every release's notes with:
+
+```sh
+pip install markdown-it-py==3.0.0
+python3 tools/sync_games.py
+python3 build.py
+```
+
+The sync writes `data/manuals/` and `data/releases/`; `build.py` reads them, so the site still builds with no network. A game without a `repo` or `manual` block (Cypher Grid Zero, Excitebird and Lefty Taxi for now) gets a "Manual coming" page and an empty changelog until it has a public repository. To add one, give the game a `repo` and `"manual": { "from": "How to play", "to": "Get it running" }` with its README's headings, then sync.
+
 ## Editing a game listing
 
-Every game's story, card, byline, download buttons, Box Score table and hardware links come from [`data/games.json`](data/games.json). The page layout lives in [`src/index.template.html`](src/index.template.html). After editing either one, rebuild the page:
+Every game's story, card, byline, download buttons, Box Score table and hardware links come from [`data/games.json`](data/games.json). The page layout lives in [`src/index.template.html`](src/index.template.html). After editing either one, rebuild the paper:
 
 ```sh
 python3 build.py
 ```
 
-Commit the regenerated `index.html` with your change. A pull request check runs `python3 build.py --check` and fails if `index.html` is out of date. Each game's `status` is `released`, `beta` or `pre-release`. It sets the badge in the byline, the card's button and the Status row of the Box Score. Released and beta games get Play and download buttons; a pre-release game gets dashed "coming" buttons. Download buttons point to each repository's latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it.
+Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta` or `pre-release`. It sets the badge in the byline, the card's button and the Status row of the Box Score. Released and beta games get Play and download buttons; a pre-release game gets dashed "coming" buttons. Download buttons point to each repository's latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it.
 
 To preview the site, serve this folder:
 
@@ -35,7 +59,7 @@ python3 -m http.server 4173
 
 `web-spin/` holds the Box Shelf, a small web component that lets visitors turn each game's box in 3D. It loads its own stylesheet and WebP faces relative to `box-shelf.js`, picks up the page's fonts and colors, and falls back to a link to `web-spin/index.html` (still images) when it can't run. To add a box, drop six faces and a poster into `web-spin/assets/<slug>/` and add the game to the list at the top of `box-shelf.js`.
 
-`special-features/` is a second shelf for the Special Features line (Excitebird and Lefty Taxi), with its own element, `<color-pages-special-shelf>`. Games in that line have `"line": "special"` in `games.json`, which prints the line's black star banner over their stories. Its source files, print wraps and build scripts are in the Special Features box set, not in this repository.
+`special-features/` is a second shelf for the Special Features line (Excitebird and Lefty Taxi), with its own element, `<color-pages-special-shelf>`. It sits on the Special Features section page, `special-features/index.html`, which `build.py` now generates; the front page carries a teaser for it. Games in that line have `"line": "special"` in `games.json`, which prints the line's black star banner over their stories. Its source files, print wraps and build scripts are in the Special Features box set, not in this repository.
 
 The box artwork, renders and the social preview image in `assets/boxes/` come from The Color Pages print set. The fourth game is **Cypher Grid Zero**. Its title screen still reads Cipher until the game is rebuilt.
 

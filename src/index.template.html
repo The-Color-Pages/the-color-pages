@@ -59,7 +59,8 @@
         <a href="#feature">Weekend Feature</a>
         <a href="#scores">Box Score</a>
         <a href="#box-shelf">Box Shelf</a>
-        <a href="#special-features">Special Features</a>
+        <a href="manuals/">Manuals</a>
+        <a href="special-features/">Special Features</a>
         <a href="#load">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
@@ -72,12 +73,15 @@
         <div class="cards">
 {{cards}}
         </div>
-        <nav class="index" aria-label="Inside">
-          <h3>Inside</h3>
-          <ol>
+{{around_town}}
+        <div class="rail-side">
+          <nav class="index" aria-label="Inside">
+            <h3>Inside</h3>
+            <ol>
 {{index}}
-          </ol>
-        </nav>
+            </ol>
+          </nav>
+        </div>
       </section>
 
 {{stories}}
@@ -100,10 +104,18 @@
         <a href="./web-spin/index.html">Explore the game boxes</a>
       </color-pages-shelf>
 
-      <!-- SPECIAL FEATURES -->
-      <color-pages-special-shelf id="special-features">
-        <a href="./special-features/index.html">Explore the Special Features boxes</a>
-      </color-pages-special-shelf>
+      <!-- SPECIAL FEATURES: a teaser for its own section -->
+      <section class="sf-teaser" id="special-features" aria-labelledby="sf-teaser-hed">
+        <header class="section-head">
+          <p class="section-label"><span class="kicker k-k line-sf">Special Features</span> <span class="folio">Section S</span></p>
+          <h2 class="hed hed-lg" id="sf-teaser-hed"><a href="special-features/">{{sf_headline}}</a></h2>
+          <p class="deck">{{sf_deck}}</p>
+        </header>
+        <div class="sf-boxes">
+{{sf_boxes}}
+        </div>
+        <p class="jump jump-c"><a href="special-features/">Turn the boxes over in Special Features, S1</a></p>
+      </section>
 
       <!-- LOAD -->
       <section class="load" id="load">
@@ -154,6 +166,5 @@
 
   <script src="script.js?v={{v_script}}" defer></script>
   <script src="./web-spin/box-shelf.js?v={{v_shelf}}" defer></script>
-  <script src="./special-features/box-shelf.js?v={{v_special}}" defer></script>
 </body>
 </html>
