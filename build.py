@@ -5,6 +5,7 @@ Run `python3 build.py` after editing either file. `python3 build.py --check`
 exits non-zero when index.html is out of date, without writing it.
 """
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -18,6 +19,11 @@ OUT = ROOT / "index.html"
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
 FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k"}
+
+
+def version_of(path):
+    """Short content hash, so a deploy never pairs new HTML with a cached old file."""
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
 
 
 def attr(text):
@@ -267,6 +273,9 @@ def build():
         "pocket_missing": pocket_missing,
         "links_gbc": link_list((f'{g["title"]} .gbc', downloads(g)["gbc"]) for g in released),
         "colophon": colophon,
+        "v_styles": version_of("styles.css"),
+        "v_script": version_of("script.js"),
+        "v_shelf": version_of("web-spin/box-shelf.js"),
     }
     out = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
