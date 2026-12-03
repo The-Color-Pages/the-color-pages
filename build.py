@@ -17,13 +17,27 @@ TEMPLATE = ROOT / "src" / "index.template.html"
 OUT = ROOT / "index.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-ORDINALS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
-FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k"}
+FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i"}
+# Every game is released, in beta or in pre-release. Released and beta games can be played and downloaded.
+STATUS = {"released": "Released", "beta": "Beta", "pre-release": "Pre-release"}
 
 
-def version_of(path):
+def status(game):
+    if game["status"] not in STATUS:
+        raise SystemExit(f"{game['slug']}: status must be one of {', '.join(STATUS)}, not {game['status']!r}")
+    return game["status"]
+
+
+def playable(game):
+    return status(game) != "pre-release"
+
+
+def version_of(*paths):
     """Short content hash, so a deploy never pairs new HTML with a cached old file."""
-    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    h = hashlib.sha256()
+    for path in paths:
+        h.update((ROOT / path).read_bytes())
+    return h.hexdigest()[:10]
 
 
 def attr(text):
@@ -64,9 +78,11 @@ def downloads(game):
 
 def byline(game):
     parts = ["From the Games Desk", "Game Boy Color"]
-    if game["status"] == "coming":
-        parts.append("Coming soon")
+    if not playable(game):
+        parts.append('<b class="stamp">Pre-release</b>')
     else:
+        if status(game) == "beta":
+            parts.append('<b class="stamp">Beta</b>')
         v = game["version"]
         parts.append(v if not v[0].isdigit() else f"Version {v}")
         parts.append(f"Released {long_date(game['released'])}")
@@ -92,10 +108,16 @@ def actions(game):
     return "\n".join("            " + r for r in row)
 
 
-def img(f, cls="px", lazy=True):
+def img(f, cls=None, lazy=True):
+    cls = cls or ("art" if f.get("smooth") else "px")
     loading = ' loading="lazy"' if lazy else ""
     return (f'<img class="{cls}" src="{attr(f["src"])}" width="{f["width"]}" height="{f["height"]}" '
             f'alt="{attr(f["alt"])}"{loading}>')
+
+
+def line_mark(game):
+    """The Special Features banner, printed on that line's boxes, goes over its stories and cards too."""
+    return '<span class="kicker k-k line-sf">Special Features</span>' if game.get("line") == "special" else ""
 
 
 def story(game, plate_no):
@@ -116,7 +138,7 @@ def story(game, plate_no):
         </figure>
 
         <article class="story">
-          <p class="story-top"><span class="kicker k-{ink}">{game["section"]}</span><span class="folio">Page {game["page"]}</span></p>
+          <p class="story-top"><span class="kickers">{line_mark(game)}<span class="kicker k-{ink}">{game["section"]}</span></span><span class="folio">Page {game["page"]}</span></p>
           <h2 class="hed hed-lg" id="{game["slug"]}-hed">{game["headline"]}</h2>
           <p class="deck">{game["deck"]}</p>
           <p class="byline">{byline(game)}</p>
@@ -145,9 +167,10 @@ def story(game, plate_no):
 
 def card(game):
     ink = game["ink"]
-    released = game["status"] != "coming"
-    href = game["play"] if released and game.get("play") else f"#{game['slug']}"
-    pill = '<span class="pill">Play</span>' if released else '<span class="pill pill-soon">Coming soon</span>'
+    href = game["play"] if playable(game) and game.get("play") else f"#{game['slug']}"
+    pill = {"released": '<span class="pill">Play</span>',
+            "beta": '<span class="pill">Play the beta</span>',
+            "pre-release": '<span class="pill pill-soon">Pre-release</span>'}[status(game)]
     return f'''          <a class="game-card card-{ink}" href="{attr(href)}">
             <span class="card-art" aria-hidden="true">
               {game["card"]["art"]}
@@ -163,12 +186,12 @@ def card(game):
 
 def box_score(game):
     b = game["box_score"]
-    if game["status"] == "coming":
-        version, released = "In development", "Coming soon"
+    if not playable(game):
+        version, released = "In development", "Not yet"
     else:
         version = game["version"]
         released = long_date(game["released"])
-    rows = [("Version", version), ("Released", released)]
+    rows = [("Status", STATUS[status(game)]), ("Version", version), ("Released", released)]
     rows += [(k, b[k]) for k in ("Modes", "Link cable", "Save", "Cartridge", "Platforms")]
     rows += [tuple(r) for r in b.get("more", [])]
     body = "\n".join(f'              <tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
@@ -224,14 +247,15 @@ def build():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     games = data["games"]
     by_slug = {g["slug"]: g for g in games}
-    released = [g for g in games if g["status"] != "coming"]
-    coming = [g for g in games if g["status"] == "coming"]
+    released = [g for g in games if playable(g)]
+    coming = [g for g in games if not playable(g)]
+    beta = [g["title"] for g in games if status(g) == "beta"]
 
     index = [(g["slug"], g["index_line"], g["page"]) for g in games]
     f = data["feature"]
     index += [("feature", f["index_line"], f["page"]), ("access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("scores", "The box score", "C1"), ("box-shelf", "Every box, ready to turn over", "C2"),
-              ("load", "Loading a cartridge", "D1")]
+              ("special-features", "Special Features on the shelf", "C3"), ("load", "Loading a cartridge", "D1")]
 
     def link_list(pairs):
         return " · ".join(f'<a href="{attr(u)}">{t}</a>' for t, u in pairs if u)
@@ -244,22 +268,25 @@ def build():
         pocket_missing = f" {words(no_pocket)} {verb} have {noun} yet."
 
     titles = [g["title"] for g in released]
-    colophon = (f"All {number(len(released))} games are free to play: "
+    colophon = (f"{number(len(released)).capitalize()} games are free to play now: "
                 + words(f'<a href="https://github.com/gastevens/{g["repo"]}">{g["title"]}</a>' for g in released) + ".")
-    for i, g in enumerate(coming):
-        colophon += f" A {ORDINALS[len(released) + i + 1]}, {g['title']}, is on the way."
+    if beta:
+        colophon += f" {words(beta)} {'is' if len(beta) == 1 else 'are'} in beta."
+    if coming:
+        colophon += f" {words(g['title'] for g in coming)} {'is' if len(coming) == 1 else 'are'} in pre-release."
 
-    meta = (f"The weekend games section, in full color. {words(titles)} are free puzzle games for Game Boy Color, "
+    meta = (f"The weekend games section, in full color. {words(titles)} are free games for Game Boy Color, "
             f"ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs.")
-    for g in coming:
-        meta += f" {g['title']} is coming soon."
+    if coming:
+        meta += f" {words(g['title'] for g in coming)} {'is' if len(coming) == 1 else 'are'} on the way."
     og = "The weekend games section, in full color: " + words(
         f"{g['section'].lower()}" for g in games) + ", for Game Boy Color."
 
     values = {
         "meta_description": attr(meta),
         "og_description": attr(og),
-        "all_titles": attr(", ".join(g["title"] for g in games)),
+        # The share image shows the main shelf's boxes only.
+        "all_titles": attr(", ".join(g["title"] for g in games if g.get("line") != "special")),
         "nav": "\n".join(f'        <a href="#{g["slug"]}">{g["section"]}</a>' for g in games),
         "cards": "\n\n".join(card(g) for g in games),
         "index": "\n".join(f'            <li><a href="#{s}">{t}</a><span>{p}</span></li>' for s, t, p in index),
@@ -275,7 +302,8 @@ def build():
         "colophon": colophon,
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
-        "v_shelf": version_of("web-spin/box-shelf.js"),
+        "v_shelf": version_of("web-spin/box-shelf.js", "web-spin/box-shelf.css"),
+        "v_special": version_of("special-features/box-shelf.js", "special-features/box-shelf.css"),
     }
     out = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():

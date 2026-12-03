@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Color Pages — Puzzle games for Game Boy Color</title>
-  <meta name="description" content="The weekend games section, in full color. Prism Sudoku, Inkspring and Honey Tilt are free puzzle games for Game Boy Color, ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs. Cypher Grid Zero is coming soon.">
+  <title>The Color Pages — Games for Game Boy Color</title>
+  <meta name="description" content="The weekend games section, in full color. Prism Sudoku, Inkspring and Honey Tilt are free games for Game Boy Color, ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs. Cypher Grid Zero, Excitebird and Lefty Taxi are on the way.">
   <meta name="theme-color" content="#faf6ec">
   <meta property="og:title" content="The Color Pages">
-  <meta property="og:description" content="The weekend games section, in full color: sudoku, word game, word pinball and tactical crossword, for Game Boy Color.">
+  <meta property="og:description" content="The weekend games section, in full color: sudoku, word game, word pinball, tactical crossword, motocross and arcade driving, for Game Boy Color.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/boxes/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=b2c6fe22fe">
+  <link rel="stylesheet" href="styles.css?v=0d0d7ec483">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -59,9 +59,12 @@
         <a href="#inkspring">Word Game</a>
         <a href="#honey-tilt">Word Pinball</a>
         <a href="#cypher-grid-zero">Tactical Crossword</a>
+        <a href="#excitebird">Motocross</a>
+        <a href="#lefty-taxi">Arcade Driving</a>
         <a href="#feature">Weekend Feature</a>
         <a href="#scores">Box Score</a>
         <a href="#box-shelf">Box Shelf</a>
+        <a href="#special-features">Special Features</a>
         <a href="#load">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
@@ -104,7 +107,7 @@
               <span class="card-folio">A3 · Word Pinball</span>
               <strong>Honey Tilt</strong>
               <span>Word pinball. Shoot the letters, then bank the word. Live flippers or auto-catch.</span>
-              <span class="pill">Play</span>
+              <span class="pill">Play the beta</span>
             </span>
           </a>
 
@@ -116,7 +119,31 @@
               <span class="card-folio">A4 · Tactical Crossword</span>
               <strong>Cypher Grid Zero</strong>
               <span>A tactical crossword. Push letter stones into the grid while the sentry looks away.</span>
-              <span class="pill pill-soon">Coming soon</span>
+              <span class="pill pill-soon">Pre-release</span>
+            </span>
+          </a>
+
+          <a class="game-card card-i" href="#excitebird">
+            <span class="card-art" aria-hidden="true">
+              <span class="mini-loop"><i></i></span>
+            </span>
+            <span class="card-body">
+              <span class="card-folio">A5 · Motocross</span>
+              <strong>Excitebird</strong>
+              <span>Featherweight motocross. Ride the loops, fly the ramps and land your flips.</span>
+              <span class="pill pill-soon">Pre-release</span>
+            </span>
+          </a>
+
+          <a class="game-card card-o" href="#lefty-taxi">
+            <span class="card-art" aria-hidden="true">
+              <span class="mini-fare"><i>TAXI</i><b>$58</b></span>
+            </span>
+            <span class="card-body">
+              <span class="card-folio">A6 · Arcade Driving</span>
+              <strong>Lefty Taxi</strong>
+              <span>One-button driving. Hold to go straight, lift to turn left, and get every fare there in time.</span>
+              <span class="pill pill-soon">Pre-release</span>
             </span>
           </a>
         </div>
@@ -127,10 +154,13 @@
             <li><a href="#inkspring">A word game with an arcade scoreboard</a><span>A2</span></li>
             <li><a href="#honey-tilt">A word hunt played on a pinball table</a><span>A3</span></li>
             <li><a href="#cypher-grid-zero">A crossword under watch</a><span>A4</span></li>
+            <li><a href="#excitebird">Motocross, upside down</a><span>A5</span></li>
+            <li><a href="#lefty-taxi">A cab that only turns left</a><span>A6</span></li>
             <li><a href="#feature">Three ways to earn another chance</a><span>B1</span></li>
             <li><a href="#access">Five displays, one with no color at all</a><span>B2</span></li>
             <li><a href="#scores">The box score</a><span>C1</span></li>
             <li><a href="#box-shelf">Every box, ready to turn over</a><span>C2</span></li>
+            <li><a href="#special-features">Special Features on the shelf</a><span>C3</span></li>
             <li><a href="#load">Loading a cartridge</a><span>D1</span></li>
           </ol>
         </nav>
@@ -146,7 +176,7 @@
         </figure>
 
         <article class="story">
-          <p class="story-top"><span class="kicker k-c">Sudoku</span><span class="folio">Page A1</span></p>
+          <p class="story-top"><span class="kickers"><span class="kicker k-c">Sudoku</span></span><span class="folio">Page A1</span></p>
           <h2 class="hed hed-lg" id="prism-hed">Sudoku, Printed in Nine&nbsp;Colors</h2>
           <p class="deck">Prism Sudoku trades digits for panes of colored glass across 160 puzzles. Get one wrong in Insane mode and you’ll stack, sweep or ski your way back to the grid.</p>
           <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 3.1 <span>·</span> Released December 2, 2026</p>
@@ -191,7 +221,7 @@
         </figure>
 
         <article class="story">
-          <p class="story-top"><span class="kicker k-m">Word Game</span><span class="folio">Page A2</span></p>
+          <p class="story-top"><span class="kickers"><span class="kicker k-m">Word Game</span></span><span class="folio">Page A2</span></p>
           <h2 class="hed hed-lg" id="inkspring-hed">Five Letters, Six Guesses and a Very Loud Announcer</h2>
           <p class="deck">A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.</p>
           <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 1.10.0 <span>·</span> Released December 1, 2026</p>
@@ -235,10 +265,10 @@
         </figure>
 
         <article class="story">
-          <p class="story-top"><span class="kicker k-y">Word Pinball</span><span class="folio">Page A3</span></p>
+          <p class="story-top"><span class="kickers"><span class="kicker k-y">Word Pinball</span></span><span class="folio">Page A3</span></p>
           <h2 class="hed hed-lg" id="honey-tilt-hed">Seven Letters, Two Flippers and a Cup Marked BANK</h2>
           <p class="deck">Honey Tilt is a word hunt you play by shooting a pinball.</p>
-          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 1.0.0 <span>·</span> Released December 2, 2026</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> <b class="stamp">Beta</b> <span>·</span> Version 1.0.0 <span>·</span> Released December 2, 2026</p>
           <div class="copy cols-2">
             <p class="dropcap">Each hive puts seven letters on seven bumpers. The gold one in the middle belongs in every word. Light a letter, then hit its bumper with the ball to add it to your word. Letters can repeat, and eight hives hold 928 words between them.</p>
             <p>Pull the spring plunger back with A and let go to launch. Left on the D-pad works the left flipper and A works the right. Prefer to aim? Switch to <strong>auto-catch</strong>, and a returning ball settles on a flipper while you line up one letter at a time.</p>
@@ -279,10 +309,10 @@
         </figure>
 
         <article class="story">
-          <p class="story-top"><span class="kicker k-k">Tactical Crossword</span><span class="folio">Page A4</span></p>
+          <p class="story-top"><span class="kickers"><span class="kicker k-k">Tactical Crossword</span></span><span class="folio">Page A4</span></p>
           <h2 class="hed hed-lg" id="cypher-grid-zero-hed">A Crossword Under Watch</h2>
           <p class="deck">Cypher Grid Zero is a crossword you solve by pushing the letters into place.</p>
-          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Coming soon</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> <b class="stamp">Pre-release</b></p>
           <div class="copy cols-2">
             <p class="dropcap">You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words, so one stone in the right square can finish two entries at once.</p>
             <p>The grid isn’t empty ground. Sentries walk their routes through the quarry, and the last entry only locks into place while the sentry looks away.</p>
@@ -308,6 +338,94 @@
               <li><span class="tile t-stone">R</span><span><strong>Letter stone.</strong> Push it into the grid.</span></li>
               <li><span class="tile t-gold">+</span><span><strong>Crossing.</strong> One stone, two words.</span></li>
               <li><span class="tile t-slate">?</span><span><strong>Sentry.</strong> Lock the last entry while he looks away.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- A5 EXCITEBIRD -->
+      <section class="story-row sec-i" id="excitebird" aria-labelledby="excitebird-hed">
+        <figure class="plate">
+          <div class="plate-frame frame-i">
+            <img class="px" src="assets/excitebird/screen.png" width="320" height="288" alt="Excitebird. The bird rides its motocross bike upside down at the top of a copper loop, with mountains behind. The status bar reads On the rail." loading="lazy">
+          </div>
+          <figcaption><span class="cap-label">Plate 5.</span> On the rail at the top of the loop. <span class="credit">From the work in progress</span></figcaption>
+        </figure>
+
+        <article class="story">
+          <p class="story-top"><span class="kickers"><span class="kicker k-k line-sf">Special Features</span><span class="kicker k-i">Motocross</span></span><span class="folio">Page A5</span></p>
+          <h2 class="hed hed-lg" id="excitebird-hed">Two Tires on the Ceiling</h2>
+          <p class="deck">Excitebird is featherweight motocross. Ride the loops, fly the ramps and land your flips.</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> <b class="stamp">Pre-release</b></p>
+          <div class="copy cols-2">
+            <p class="dropcap">Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.</p>
+            <p>The <strong>Stage Tour</strong> sets the goals. Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.</p>
+            <p>Catch a <strong>wing token</strong> to glide. Each tap of A gives you another wingbeat.</p>
+            <p>Excitebird is the first of the desk’s Special Features and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below.</p>
+          </div>
+          <p class="actions">
+            <span class="btn btn-off">Play coming</span>
+            <span class="btn btn-off">.gbc coming</span>
+            <span class="btn btn-off">.pocket coming</span>
+            <span class="btn btn-off">Guide coming</span>
+          </p>
+        </article>
+
+        <aside class="briefs" aria-label="Excitebird at a glance">
+          <figure>
+            <img class="art" src="assets/excitebird/cover-art.jpg" width="960" height="640" alt="The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains." loading="lazy">
+            <figcaption>The box art. Upside down at the crown of the loop.</figcaption>
+          </figure>
+          <div class="clue-key">
+            <h3>On the course</h3>
+            <ul>
+              <li><span class="tile t-slate">O</span><span><strong>Loop.</strong> Carry speed and ride the inside rail.</span></li>
+              <li><span class="tile t-gold">↻</span><span><strong>Flip.</strong> Land with both wheels lined up.</span></li>
+              <li><span class="tile t-mint">A</span><span><strong>Wing token.</strong> Tap A for another wingbeat.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- A6 LEFTY TAXI -->
+      <section class="story-row sec-o" id="lefty-taxi" aria-labelledby="lefty-taxi-hed">
+        <figure class="plate">
+          <div class="plate-frame frame-o">
+            <img class="px" src="assets/lefty-taxi/screen.png" width="160" height="144" alt="Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board." loading="lazy">
+          </div>
+          <figcaption><span class="cap-label">Plate 6.</span> Jo rides to the pier. <span class="credit">From the work in progress</span></figcaption>
+        </figure>
+
+        <article class="story">
+          <p class="story-top"><span class="kickers"><span class="kicker k-k line-sf">Special Features</span><span class="kicker k-o">Arcade Driving</span></span><span class="folio">Page A6</span></p>
+          <h2 class="hed hed-lg" id="lefty-taxi-hed">Next Left for the Diner</h2>
+          <p class="deck">Lefty Taxi is a one-button driving game. Hold to go straight. Lift to turn left.</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> <b class="stamp">Pre-release</b></p>
+          <div class="copy cols-2">
+            <p class="dropcap">Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.</p>
+            <p>You clock in with <strong>75 seconds on the meter</strong>, and every delivery buys you more time.</p>
+            <p>Slip past oncoming traffic for a <strong>close call</strong>. It’s worth a three-dollar bonus.</p>
+            <p>Lefty Taxi is a Special Feature and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below.</p>
+          </div>
+          <p class="actions">
+            <span class="btn btn-off">Play coming</span>
+            <span class="btn btn-off">.gbc coming</span>
+            <span class="btn btn-off">.pocket coming</span>
+            <span class="btn btn-off">Guide coming</span>
+          </p>
+        </article>
+
+        <aside class="briefs" aria-label="Lefty Taxi at a glance">
+          <figure>
+            <img class="art" src="assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down." loading="lazy">
+            <figcaption>The box art. Kit hails a cab by the record shop.</figcaption>
+          </figure>
+          <div class="clue-key">
+            <h3>At the wheel</h3>
+            <ul>
+              <li><span class="tile t-slate">↑</span><span><strong>Hold</strong> to go straight.</span></li>
+              <li><span class="tile t-gold">←</span><span><strong>Lift</strong> to turn left.</span></li>
+              <li><span class="tile t-mint">$3</span><span><strong>Close call.</strong> Slip past oncoming traffic.</span></li>
             </ul>
           </div>
         </aside>
@@ -370,6 +488,7 @@
           <table class="score-c">
             <caption><span class="folio">A1</span> Prism Sudoku</caption>
             <tbody>
+              <tr><th scope="row">Status</th><td>Released</td></tr>
               <tr><th scope="row">Version</th><td>3.1</td></tr>
               <tr><th scope="row">Released</th><td>December 2, 2026</td></tr>
               <tr><th scope="row">Modes</th><td>Classic, Time Attack, Daily and Link Time Attack</td></tr>
@@ -386,6 +505,7 @@
           <table class="score-m">
             <caption><span class="folio">A2</span> Inkspring</caption>
             <tbody>
+              <tr><th scope="row">Status</th><td>Released</td></tr>
               <tr><th scope="row">Version</th><td>1.10.0</td></tr>
               <tr><th scope="row">Released</th><td>December 1, 2026</td></tr>
               <tr><th scope="row">Modes</th><td>Daily Puzzle, Marathon, Time Attack, Wordle Kombat, Deathmatch</td></tr>
@@ -401,6 +521,7 @@
           <table class="score-y">
             <caption><span class="folio">A3</span> Honey Tilt</caption>
             <tbody>
+              <tr><th scope="row">Status</th><td>Beta</td></tr>
               <tr><th scope="row">Version</th><td>1.0.0</td></tr>
               <tr><th scope="row">Released</th><td>December 2, 2026</td></tr>
               <tr><th scope="row">Modes</th><td>Live pinball and auto-catch</td></tr>
@@ -417,8 +538,35 @@
           <table class="score-k">
             <caption><span class="folio">A4</span> Cypher Grid Zero</caption>
             <tbody>
+              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
               <tr><th scope="row">Version</th><td>In development</td></tr>
-              <tr><th scope="row">Released</th><td>Coming soon</td></tr>
+              <tr><th scope="row">Released</th><td>Not yet</td></tr>
+              <tr><th scope="row">Modes</th><td>To come</td></tr>
+              <tr><th scope="row">Link cable</th><td>To come</td></tr>
+              <tr><th scope="row">Save</th><td>To come</td></tr>
+              <tr><th scope="row">Cartridge</th><td>To come</td></tr>
+              <tr><th scope="row">Platforms</th><td>To come</td></tr>
+            </tbody>
+          </table>
+          <table class="score-i">
+            <caption><span class="folio">A5</span> Excitebird</caption>
+            <tbody>
+              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
+              <tr><th scope="row">Version</th><td>In development</td></tr>
+              <tr><th scope="row">Released</th><td>Not yet</td></tr>
+              <tr><th scope="row">Modes</th><td>To come</td></tr>
+              <tr><th scope="row">Link cable</th><td>To come</td></tr>
+              <tr><th scope="row">Save</th><td>To come</td></tr>
+              <tr><th scope="row">Cartridge</th><td>To come</td></tr>
+              <tr><th scope="row">Platforms</th><td>To come</td></tr>
+            </tbody>
+          </table>
+          <table class="score-o">
+            <caption><span class="folio">A6</span> Lefty Taxi</caption>
+            <tbody>
+              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
+              <tr><th scope="row">Version</th><td>In development</td></tr>
+              <tr><th scope="row">Released</th><td>Not yet</td></tr>
               <tr><th scope="row">Modes</th><td>To come</td></tr>
               <tr><th scope="row">Link cable</th><td>To come</td></tr>
               <tr><th scope="row">Save</th><td>To come</td></tr>
@@ -433,6 +581,11 @@
       <color-pages-shelf id="box-shelf">
         <a href="./web-spin/index.html">Explore the game boxes</a>
       </color-pages-shelf>
+
+      <!-- SPECIAL FEATURES -->
+      <color-pages-special-shelf id="special-features">
+        <a href="./special-features/index.html">Explore the Special Features boxes</a>
+      </color-pages-special-shelf>
 
       <!-- LOAD -->
       <section class="load" id="load">
@@ -476,12 +629,13 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name">The Color Pages</p>
-      <p>All three games are free to play: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. A fourth, Cypher Grid Zero, is on the way. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>
 
   <script src="script.js?v=6ec85bbadd" defer></script>
-  <script src="./web-spin/box-shelf.js?v=65067b464a" defer></script>
+  <script src="./web-spin/box-shelf.js?v=bacb33592f" defer></script>
+  <script src="./special-features/box-shelf.js?v=de96ad1fdf" defer></script>
 </body>
 </html>

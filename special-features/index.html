@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ec">
+  <meta name="description" content="Turn the Lefty Taxi and Excitebird game boxes from The Color Pages Special Features and read their printed backs.">
+  <title>Special Features · The Color Pages</title>
+  <link rel="stylesheet" href="type.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root { --display: 'Pages Headline', Georgia, serif; }
+    body { margin: 0; background: #faf6ec; color: #161616; font: 17px/1.45 Georgia, serif; }
+    main { max-width: 1100px; margin: clamp(1.15rem, 4.5vw, 3.25rem) auto; padding: 0 clamp(.8rem, 4vw, 2.5rem); }
+    .masthead { text-align: center; margin: 0 0 clamp(.9rem, 2vw, 1.5rem); font: 700 clamp(2.7rem, 7.8vw, 5.6rem)/1 'Pages Masthead', Georgia, serif; text-shadow: -2px 1px #00aeef, 2px -1px #ec008c, 1px 2px #ffe600; }
+    .masthead span { text-shadow: 1.4px 1.4px #161616; }
+    .cyan { color: #00aeef; } .magenta { color: #ec008c; } .gold { color: #f6c900; }
+    .stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .stills figure { margin: 0; } .stills img { width: 100%; height: auto; display: block; }
+  </style>
+  <script defer src="box-shelf.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead" aria-label="The Color Pages">The <span class="cyan">C</span><span class="magenta">o</span><span class="gold">l</span><span class="cyan">o</span><span class="magenta">r</span> Pages</header>
+    <color-pages-special-shelf>
+      <section aria-label="Special Features">
+        <h1>Special Features</h1>
+        <div class="stills">
+          <figure><img src="assets/lefty-taxi/poster.webp" alt="Lefty Taxi box from the front, spine and top" width="540" height="648"><figcaption>Lefty Taxi</figcaption></figure>
+          <figure><img src="assets/excitebird/poster.webp" alt="Excitebird box from the front, spine and top" width="540" height="648"><figcaption>Excitebird</figcaption></figure>
+        </div>
+      </section>
+    </color-pages-special-shelf>
+  </main>
+</body>
+</html>
