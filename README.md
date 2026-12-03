@@ -24,7 +24,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | The Manuals, section front | `manuals/` | every game's manual |
 | M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
-| Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` and each game's downloads |
+| Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
 
 The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
 

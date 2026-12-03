@@ -13,21 +13,66 @@
           </article>
           <article>
             <span class="num n-m">2</span>
-            <h3>ModRetro Chromatic</h3>
-            <p>Put the <code>.gbc</code> file on a microSD flash cartridge, or write it to a rewritable homebrew cartridge over USB-C. Back up your saves first. Writing a ROM can erase them.</p>
-            <p class="links">{{links_setup}}</p>
+            <h3>On a cartridge</h3>
+            <p>Write the <code>.gbc</code> file to a rewritable cartridge, then play it on a ModRetro Chromatic or any Game Boy Color. Back up your saves first. Writing a ROM can erase them.</p>
+            <ul class="howto">
+              <li><b>Chromatic and Codex.</b> <a href="https://support.modretro.com/en_us/chromatic-codex-edition-quickstart-guide-By1iOlcMg">ModRetro’s Codex Edition guide</a> covers developer mode, the Codex app and flashing. <a href="https://developers.openai.com/blog/build-a-game-with-modretro-chromatic">OpenAI’s walkthrough</a> has more.</li>
+              <li><b>GB Operator and Playback.</b> Epilogue’s <a href="https://www.epilogue.co/support/hardware/flashcart-support">flashcart guide</a>: in <a href="https://www.epilogue.co/software/playback">Playback</a>, open the Data tab and choose Upload Homebrew.</li>
+              <li><b>GBxCart RW.</b> The <a href="https://shop.insidegadgets.com/product/gbxcart-rw/">insideGadgets page</a> links the software. <a href="https://github.com/lesserkuma/FlashGBX">FlashGBX</a> writes the ROM.</li>
+            </ul>
           </article>
           <article>
             <span class="num n-y">3</span>
             <h3>Analogue Pocket</h3>
             <p>Copy the <code>.pocket</code> file into a folder named <code>GB Studio</code> at the root of your microSD card. Then open Tools, GB Studio, Play Creations and pick the game.{{pocket_missing}}</p>
-            <p class="links">{{links_pocket}}</p>
+            <p class="links"><a href="https://www.gbstudio.dev/docs/build/#build-for-pocket">GB Studio: Build for Pocket</a> · <a href="https://assets.analogue.co/pdf/6421225055c460521878fed3d0db953c/Analogue+Pocket+User+Manual+v1.3.pdf">Analogue Pocket user guide (PDF)</a></p>
           </article>
           <article>
             <span class="num n-k">4</span>
             <h3>An emulator</h3>
             <p>Open the <code>.gbc</code> file and choose Game Boy Color if asked. Turn on battery saves to keep your profiles, and clock emulation if you want Inkspring’s daily word to change on its own.</p>
-            <p class="links">{{links_gbc}}</p>
+            <p class="links"><a href="#emulators">The emulator listings, below</a></p>
           </article>
+        </div>
+      </section>
+
+      <section class="listings" id="downloads" aria-labelledby="downloads-hed">
+        <header class="section-head">
+          <p class="section-label">The Listings</p>
+          <h2 class="hed hed-lg" id="downloads-hed">Downloads</h2>
+          <p class="deck">Every game in the paper, with its browser edition and the files for steps 2 through 4. Files come from each game’s latest GitHub release.</p>
+        </header>
+        <div class="dl-wrap">
+          <table class="dl-table">
+            <thead>
+              <tr><th scope="col">Game</th><th scope="col">Browser</th><th scope="col">Cartridge or emulator</th><th scope="col">Pocket</th></tr>
+            </thead>
+            <tbody>
+{{downloads}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="listings" id="emulators" aria-labelledby="emulators-hed">
+        <header class="section-head">
+          <p class="section-label">The Listings</p>
+          <h2 class="hed hed-lg" id="emulators-hed">Emulators</h2>
+          <p class="deck">Any accurate Game Boy Color emulator with battery saves will run these games. The desk playtests in SameBoy and PyBoy.</p>
+        </header>
+        <div class="dl-wrap">
+          <table class="dl-table emu-table">
+            <thead>
+              <tr><th scope="col">Emulator</th><th scope="col">Runs on</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://sameboy.github.io/">SameBoy</a></th><td>macOS, iOS, Windows, Linux</td><td>Playtested with Inkspring. Very accurate.</td></tr>
+              <tr><th scope="row"><a href="https://mgba.io/">mGBA</a></th><td>Windows, macOS, Linux</td><td>Plays Game Boy Color as well as Advance.</td></tr>
+              <tr><th scope="row"><a href="https://emulicious.net/">Emulicious</a></th><td>Windows, macOS, Linux (Java)</td><td>Has a debugger, if you like to look inside.</td></tr>
+              <tr><th scope="row"><a href="https://bgb.bircd.org/">BGB</a></th><td>Windows, or Wine</td><td>Accurate and fast, with a debugger.</td></tr>
+              <tr><th scope="row"><a href="https://www.retroarch.com/">RetroArch</a></th><td>Android, iOS, Windows, macOS, Linux, consoles</td><td>Use the <a href="https://docs.libretro.com/library/sameboy/">SameBoy core</a>, which has a two-player link mode.</td></tr>
+              <tr><th scope="row"><a href="https://openemu.org/">OpenEmu</a></th><td>macOS</td><td>The emulator GB Studio’s own docs suggest.</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
