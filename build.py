@@ -6,6 +6,9 @@
   manuals/index.html             the Manuals section front
   manuals/<slug>/index.html      each game's manual (M1, M2, ...), from data/manuals/<slug>.html
   special-features/index.html    the Special Features section, with its box shelf
+  minis/index.html               the Minis section front (N), from `minis` in data/games.json
+  minis/<slug>/index.html        a browser player for each mini, from src/mini.template.html
+  minis/<slug>/gbstudio.json     that player's settings; the ROM beside it is checked in as game.gbc
 
 Game listings come from data/games.json. Manuals and release notes come from data/manuals/ and
 data/releases/, which tools/sync_games.py pulls from each game's public repository.
@@ -25,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 DATA = ROOT / "data" / "games.json"
 TEMPLATE = ROOT / "src" / "index.template.html"
 PAGE_TEMPLATE = ROOT / "src" / "page.template.html"
+MINI_TEMPLATE = ROOT / "src" / "mini.template.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i"}
@@ -384,6 +388,7 @@ def nav(games, root, here=None, front=False):
     out.append(menu("Special Features", [("special-features/", "The section", "S1"),
                                          ("special-features/#special-features", "Turn the boxes", "S1")]
                     + [(f"games/{g['slug']}/", g["title"], g["page"]) for g in special]))
+    out.append(f"        {link('minis/', 'Minis')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
     out.append('        <a href="https://github.com/gastevens">GitHub</a>')
     return "\n".join(out)
@@ -720,6 +725,80 @@ def special_features(data, games):
                 "Special Features", main, f'  <script src="box-shelf.js?v={v}" defer></script>')
 
 
+def minis_index(data, games):
+    """The Minis section front. Each mini plays in the browser only, so there are no download links."""
+    root = "../"
+    m = data["minis"]
+    source = next(g for g in games if g["slug"] == m["from"])
+    entries = []
+    for item in m["items"]:
+        entries.append(f'''          <article class="m-entry mini-entry sec-{item["ink"]}">
+            <a class="mini-still" href="{item["slug"]}/"><img class="px" src="../assets/minis/{item["slug"]}.png" width="160" height="144" alt="{attr(item["alt"])}" loading="lazy"></a>
+            <span class="num n-{item["ink"]}">{item["folio"]}</span>
+            <p class="kickers"><span class="kicker k-{item["ink"]}">Minis</span></p>
+            <h2 class="hed hed-sm"><a href="{item["slug"]}/">{item["title"]}</a></h2>
+            <p class="mini-hed">{item["headline"]}</p>
+            <p>{item["text"]}</p>
+            <p class="actions"><a class="btn" href="{item["slug"]}/">Play {item["title"]}</a></p>
+          </article>''')
+    text = "\n".join(f"        <p>{t}</p>" for t in m["text"])
+    main = f'''      <header class="section-head">
+        <p class="section-label">Minis <span class="folio">Section N</span></p>
+        <h1 class="hed hed-xl">{m["headline"]}</h1>
+        <p class="deck">{m["deck"]}</p>
+      </header>
+      <div class="sf-intro">
+{text}
+        <p>They come from <a href="{game_url(source, root)}">{source["title"]}</a>, page {source["page"]}.</p>
+      </div>
+      <section class="m-grid" aria-label="Minis">
+{chr(10).join(entries)}
+      </section>'''
+    return page(games, root, "minis/", "Minis", re.sub(r"<[^>]+>", "", m["deck"]), "Minis", main)
+
+
+def mini_page(data, games, item):
+    m = data["minis"]
+    source = next(g for g in games if g["slug"] == m["from"])
+    controls = "\n".join(f'          <div><dt>{attr(action)}</dt><dd><kbd>{attr(keys)}</kbd></dd></div>'
+                         for action, keys in item["controls"])
+    return fill(MINI_TEMPLATE.read_text(encoding="utf-8"), {
+        "ink": item["ink"],
+        "title": attr(item["title"]),
+        "description": attr(f"Play {item['title']}, a Prism Sudoku mini, in your browser. {re.sub(r'<[^>]+>', '', item['text'])}"),
+        "headline": item["headline"],
+        "folio": item["folio"],
+        "text": item["text"],
+        "ending": item["ending"],
+        "controls": controls,
+        "from": source["slug"],
+        "from_title": attr(source["title"]),
+        "from_page": source["page"],
+        "v_css": version_of("minis/player/player.css"),
+        "v_ui": version_of("minis/player/player-ui.js"),
+        "v_binjgb": version_of("minis/player/binjgb.js", "minis/player/binjgb.wasm"),
+        "v_script": version_of("minis/player/script.js"),
+    })
+
+
+def mini_config(item):
+    keys = {"up": ["ArrowUp", "w"], "down": ["ArrowDown", "s"], "left": ["ArrowLeft", "a"],
+            "right": ["ArrowRight", "d"], "a": ["Alt", "z", "j"], "b": ["Control", "k", "x"],
+            "start": ["Enter"], "select": ["Shift"]}
+    rom = ROOT / "minis" / item["slug"] / "game.gbc"
+    if not rom.exists():
+        raise SystemExit(f"minis/{item['slug']}/game.gbc is missing. Build it with tools/build_minis.py in prism-sudoku.")
+    return json.dumps({
+        "version": 1,
+        # The hash keeps a browser from pairing a new page with a cached old ROM.
+        "rom": f"game.gbc?v={version_of(rom.relative_to(ROOT))}",
+        "saveKey": f"the-color-pages.mini.{item['slug']}.sram.v1",
+        "project": {"name": item["title"], "author": "The Color Pages"},
+        "colorCorrection": "default",
+        "customControls": keys,
+    }, indent=2) + "\n"
+
+
 def build_front(data):
     games = data["games"]
     by_slug = {g["slug"]: g for g in games}
@@ -731,7 +810,8 @@ def build_front(data):
     index += [("#feature", f["index_line"], f["page"]), ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box, ready to turn over", "C2"),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
-              ("special-features/", data["special_features"]["index_line"], "S1")]
+              ("special-features/", data["special_features"]["index_line"], "S1"),
+              ("minis/", data["minis"]["index_line"], "N1")]
 
     titles = [g["title"] for g in released]
     meta = (f"The weekend games section, in full color. {words(titles)} are free games for Game Boy Color, "
@@ -781,6 +861,10 @@ def build():
     pages["manuals/index.html"] = manuals_index(games)
     pages["special-features/index.html"] = special_features(data, games)
     pages["play-on-hardware/index.html"] = hardware_page(games)
+    pages["minis/index.html"] = minis_index(data, games)
+    for item in data["minis"]["items"]:
+        pages[f"minis/{item['slug']}/index.html"] = mini_page(data, games, item)
+        pages[f"minis/{item['slug']}/gbstudio.json"] = mini_config(item)
     return pages
 
 

@@ -25,6 +25,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
+| Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
 
 The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
 
@@ -61,6 +62,12 @@ To preview the site, serve this folder:
 ```sh
 python3 -m http.server 4173
 ```
+
+## Minis
+
+The Minis section plays five minigames pulled out of Prism Sudoku: Minesweeper, Block Run, Prism Ski, Free Cell and Mahjong. They are played on the site only. No page links their ROMs, and they stay out of the Downloads table and Play on Hardware.
+
+Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.json` that `build.py` writes, and a checked-in ROM, `minis/<slug>/game.gbc`. The ROMs are built in the private prism-sudoku repository with `tools/build_minis.py`; copy each one in as `game.gbc` and rebuild. The player in `minis/player/` is the GB Studio web player (binjgb, MIT, see `minis/player/LICENSE.txt`), changed so every mini keeps its own browser save. The stills in `assets/minis/` are screenshots of each mini's first round.
 
 ## The Box Shelf
 

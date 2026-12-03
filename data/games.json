@@ -420,5 +420,145 @@
         { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Prism Sudoku in grayscale: nine symbols, no color needed." }
       ]
     }
+  },
+  "minis": {
+    "headline": "Five Minis, One Round at a Time",
+    "deck": "The win-back games from Prism Sudoku, pulled out to play on their own. Each round raises the goal. Lose once and the run is over.",
+    "index_line": "Five minigames to play right here",
+    "text": [
+      "Prism Sudoku hands out a minigame when an Insane grid goes wrong. Here they stand alone, with no Sudoku at stake.",
+      "Every mini opens at the goal three unfinished boxes would set and adds to it after each round you win. Your best run stays in this browser. The minis are played on this page only and aren’t offered as downloads."
+    ],
+    "from": "prism",
+    "items": [
+      {
+        "slug": "minesweeper",
+        "title": "Minesweeper",
+        "ink": "m",
+        "folio": "N1",
+        "headline": "Four Open Squares and a Field of Ten Mines",
+        "text": "One corner of the 9×9 field starts open, so the first move is a deduction. Round one asks for 9 safe squares. Each round you win adds 2, up to 36.",
+        "alt": "Minesweeper on a nine by nine field with four squares open in one corner and ten mines to find.",
+        "controls": [
+          [
+            "Move",
+            "↑ ↓ ← →"
+          ],
+          [
+            "Dig",
+            "Z"
+          ],
+          [
+            "Flag",
+            "X"
+          ]
+        ],
+        "ending": "Dig up a mine and the run ends."
+      },
+      {
+        "slug": "block-run",
+        "title": "Block Run",
+        "ink": "c",
+        "folio": "N2",
+        "headline": "Clear the Lines Before the Stack Tops Out",
+        "text": "Move, turn and drop. Round one asks for 3 lines, and each round you win adds one more. The opening straight piece drops into a four-wide gap.",
+        "alt": "Block Run. A straight piece hovers over an empty well with a three-line goal.",
+        "controls": [
+          [
+            "Move",
+            "← →"
+          ],
+          [
+            "Turn",
+            "Z / X"
+          ],
+          [
+            "Soft drop",
+            "↓"
+          ],
+          [
+            "Hard drop",
+            "↑"
+          ]
+        ],
+        "ending": "Let the stack reach the top and the run ends."
+      },
+      {
+        "slug": "prism-ski",
+        "title": "Prism Ski",
+        "ink": "y",
+        "folio": "N3",
+        "headline": "Fifty Meters a Box, Mind the Trees",
+        "text": "Steer past pines and other skiers, thread the gates and hit the ramps for tricks. Round one is 150 meters. Each round you win adds 25, up to 600.",
+        "alt": "Prism Ski. A skier in red heads downhill toward three pine trees with a 150 meter goal.",
+        "controls": [
+          [
+            "Steer",
+            "← →"
+          ],
+          [
+            "Tuck",
+            "↓"
+          ],
+          [
+            "Hop",
+            "Z"
+          ],
+          [
+            "Tricks on a ramp",
+            "↑ ↓ ← →"
+          ]
+        ],
+        "ending": "Hit a tree or another skier and the run ends."
+      },
+      {
+        "slug": "free-cell",
+        "title": "Free Cell",
+        "ink": "c",
+        "folio": "N4",
+        "headline": "Thirty-Two Cards, Four Cells, One Clock",
+        "text": "Ace to 8 in four suits. Build down in alternating colors and send cards home before time runs out. Round one asks for 9 cards. Each round you win adds 2, up to all 32.",
+        "alt": "Free Cell. Eight columns of cards from Ace to 8 under four empty cells and four homes.",
+        "controls": [
+          [
+            "Move",
+            "↑ ↓ ← →"
+          ],
+          [
+            "Take, then place",
+            "Z"
+          ],
+          [
+            "Send home",
+            "X"
+          ]
+        ],
+        "ending": "Run out the clock and the run ends."
+      },
+      {
+        "slug": "mahjong",
+        "title": "Mahjong",
+        "ink": "m",
+        "folio": "N5",
+        "headline": "Match the Free Tiles Before Time Runs Out",
+        "text": "Thirty-six tiles of Prism Sudoku’s nine pieces. A tile is free with nothing on top and an open side. Round one asks for 6 pairs. Each round you win adds one, up to 18.",
+        "alt": "Mahjong. Four rows of colored, numbered tiles with a six-pair goal.",
+        "controls": [
+          [
+            "Move",
+            "↑ ↓ ← →"
+          ],
+          [
+            "Match",
+            "Z"
+          ],
+          [
+            "Drop the pick",
+            "X"
+          ]
+        ],
+        "ending": "Run out the clock and the run ends."
+      }
+    ]
   }
 }

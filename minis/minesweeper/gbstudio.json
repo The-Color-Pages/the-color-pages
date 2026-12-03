@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "rom": "game.gbc?v=f34f93973e",
+  "saveKey": "the-color-pages.mini.minesweeper.sram.v1",
+  "project": {
+    "name": "Minesweeper",
+    "author": "The Color Pages"
+  },
+  "colorCorrection": "default",
+  "customControls": {
+    "up": [
+      "ArrowUp",
+      "w"
+    ],
+    "down": [
+      "ArrowDown",
+      "s"
+    ],
+    "left": [
+      "ArrowLeft",
+      "a"
+    ],
+    "right": [
+      "ArrowRight",
+      "d"
+    ],
+    "a": [
+      "Alt",
+      "z",
+      "j"
+    ],
+    "b": [
+      "Control",
+      "k",
+      "x"
+    ],
+    "start": [
+      "Enter"
+    ],
+    "select": [
+      "Shift"
+    ]
+  }
+}
