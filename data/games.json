@@ -1,8 +1,9 @@
 {
-  "_about": "Every game on The Color Pages comes from this file. Edit it, then run `python3 build.py` to regenerate index.html. Text fields may hold inline HTML.",
+  "_about": "Every game on The Color Pages comes from this file. Edit it, then run `python3 build.py` to regenerate the front page, the game pages, the Manuals and Special Features. Text fields may hold inline HTML.",
   "games": [
     {
       "slug": "prism",
+      "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Prism Sudoku",
       "section": "Sudoku",
       "ink": "c",
@@ -64,6 +65,7 @@
     },
     {
       "slug": "inkspring",
+      "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Inkspring",
       "section": "Word Game",
       "ink": "m",
@@ -123,6 +125,7 @@
     },
     {
       "slug": "honey-tilt",
+      "manual": { "from": "First ball", "to": "Get it running" },
       "title": "Honey Tilt",
       "section": "Word Pinball",
       "ink": "y",
@@ -351,6 +354,15 @@
       }
     }
   ],
+  "special_features": {
+    "index_line": "Special Features, a new line on the shelf",
+    "headline": "A New Line on the Shelf",
+    "deck": "Lefty Taxi and Excitebird are the first pair of boxes in the Special Features line. Both are still in the works.",
+    "text": [
+      "Special Features is a second line of boxes for games that don’t fit the puzzle shelf. A black banner and an eight-point printer’s star mark the line. Lefty Taxi prints in the paper’s orange ink and Excitebird in its indigo.",
+      "Turn each box over below to read its printed back. Each game’s story, box score and, once it ships, its manual are in the main paper."
+    ]
+  },
   "feature": {
     "game": "prism",
     "page": "B1",
