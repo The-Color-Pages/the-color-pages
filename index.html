@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=178e408653">
+  <link rel="stylesheet" href="styles.css?v=051855d82f">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -197,7 +197,7 @@
             <li><a href="games/excitebird/">Motocross, upside down</a><span>A5</span></li>
             <li><a href="games/lefty-taxi/">A cab that only turns left</a><span>A6</span></li>
             <li><a href="#feature">Three ways to earn another chance</a><span>B1</span></li>
-            <li><a href="#access">Five displays, one with no color at all</a><span>B2</span></li>
+            <li><a href="#access">Color-blind modes and grayscale</a><span>B2</span></li>
             <li><a href="#scores">The box scores</a><span>C1</span></li>
             <li><a href="#box-shelf">Every box, ready to turn over</a><span>C2</span></li>
             <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
@@ -410,8 +410,8 @@
 
         <aside class="briefs" aria-label="Excitebird at a glance">
           <figure>
-            <img class="art" src="assets/excitebird/cover-art.jpg" width="960" height="640" alt="The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains." loading="lazy">
-            <figcaption>The box art. Upside down at the crown of the loop.</figcaption>
+            <img class="art" src="assets/excitebird/cover-art.jpg" width="960" height="640" alt="Excitebird cover art" loading="lazy">
+            <figcaption>Excitebird cover art</figcaption>
           </figure>
           <div class="clue-key">
             <h3>On the course</h3>
@@ -453,8 +453,8 @@
 
         <aside class="briefs" aria-label="Lefty Taxi at a glance">
           <figure>
-            <img class="art" src="assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down." loading="lazy">
-            <figcaption>The box art. Kit hails a cab by the record shop.</figcaption>
+            <img class="art" src="assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="Lefty Taxi cover art" loading="lazy">
+            <figcaption>Lefty Taxi cover art</figcaption>
           </figure>
           <div class="clue-key">
             <h3>At the wheel</h3>
@@ -499,17 +499,21 @@
         <div class="feature-row">
           <article class="access" id="access">
             <p class="kicker k-k">Accessibility</p>
-            <h3 class="hed hed-md">Five Displays, Including One With No Color at All</h3>
-            <p>Prism Sudoku has a palette each for deuteranopia, protanopia and tritanopia, with short color names or digits on every piece. Grayscale drops color entirely and plays with nine black-and-white symbols. Every display works in both modes and both difficulties, and each profile remembers its own.</p>
-            <p><span class="aside-note">This paper has a black-and-white edition too. The switch is at the top of the page.</span></p>
+            <h3 class="hed hed-md">Color-Blind Modes and Grayscale</h3>
+            <p>These games don’t depend on color alone. Grayscale suits the paper too.</p>
+            <ul class="access-list">
+              <li><a href="games/prism/">Prism Sudoku</a>
+                <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span>
+                <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span></li>
+              <li><a href="games/inkspring/">Inkspring</a>
+                <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span>
+                <span><b>Grayscale.</b> The shapes let the board read in black and white.</span></li>
+            </ul>
+            <p><span class="aside-note">This paper has a black-and-white edition. The switch is at the top of the page.</span></p>
           </article>
           <figure class="access-fig">
             <img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy">
-            <figcaption>Grayscale: nine symbols, no color needed.</figcaption>
-          </figure>
-          <figure class="access-fig">
-            <img class="px" src="assets/prism/insane-prism-ski.gif" width="320" height="288" alt="A full 450 meter Prism Ski run, weaving between trees to the finish." loading="lazy">
-            <figcaption>A clean 450-meter run.</figcaption>
+            <figcaption>Prism Sudoku in grayscale: nine symbols, no color needed.</figcaption>
           </figure>
         </div>
       </section>
@@ -626,8 +630,8 @@
           <p class="deck">Lefty Taxi and Excitebird are the first pair of boxes in the Special Features line. Both are still in the works.</p>
         </header>
         <div class="sf-boxes">
-          <a href="games/excitebird/"><img src="special-features/assets/excitebird/poster.webp" alt="Excitebird box from the front, spine and top" width="540" height="648" loading="lazy"><span>Excitebird <span class="folio">A5</span></span></a>
-          <a href="games/lefty-taxi/"><img src="special-features/assets/lefty-taxi/poster.webp" alt="Lefty Taxi box from the front, spine and top" width="540" height="648" loading="lazy"><span>Lefty Taxi <span class="folio">A6</span></span></a>
+          <a href="games/excitebird/"><img src="special-features/assets/excitebird/poster.webp" alt="Excitebird box art" width="540" height="648" loading="lazy"><span>Excitebird <span class="folio">A5</span></span></a>
+          <a href="games/lefty-taxi/"><img src="special-features/assets/lefty-taxi/poster.webp" alt="Lefty Taxi box art" width="540" height="648" loading="lazy"><span>Lefty Taxi <span class="folio">A6</span></span></a>
         </div>
         <p class="jump jump-c"><a href="special-features/">Turn the boxes over in Special Features, S1</a></p>
       </section>
@@ -647,6 +651,6 @@
   </div>
 
   <script src="script.js?v=e35668f94b" defer></script>
-  <script src="./web-spin/box-shelf.js?v=bacb33592f" defer></script>
+  <script src="./web-spin/box-shelf.js?v=aef2dd0cf7" defer></script>
 </body>
 </html>

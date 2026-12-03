@@ -132,8 +132,8 @@
       this.updatePose(false);
       this.ready(false);
       const $ = this.$;
-      this.stage.setAttribute("aria-label", game.title + " box");
-      $(".poster").alt = `${game.title} box, viewed from the front, spine and top`;
+      this.stage.setAttribute("aria-label", game.title + " box art");
+      $(".poster").alt = `${game.title} box art`;
       $(".poster").src = imageURL(game, "poster");
       $(".feedback").hidden = true;
       $(".sr").textContent = "";

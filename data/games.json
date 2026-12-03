@@ -28,10 +28,12 @@
         "caption": "Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.",
         "credit": "Captured from the cartridge"
       },
+      "access": {
+        "colorblind": "Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.",
+        "grayscale": "Nine black-and-white symbols. Every display works in both modes and difficulties."
+      },
       "cover": {
-        "src": "assets/prism/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
-        "alt": "The Prism Sudoku box illustration. A shaft of white light strikes a tall glass prism and fans out into a rainbow that lands on a board of nine colored glass panes.",
-        "caption": "The box art. One beam of light, nine panes of glass."
+        "src": "assets/prism/cover-art.jpg", "width": 960, "height": 720, "smooth": true
       },
       "figure": {
         "src": "assets/prism/numbers.png", "width": 160, "height": 144,
@@ -93,10 +95,12 @@
         "caption": "CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire.",
         "credit": "Captured from the cartridge"
       },
+      "access": {
+        "colorblind": "Every clue has its own shape as well as its color.",
+        "grayscale": "The shapes let the board read in black and white."
+      },
       "cover": {
-        "src": "assets/inkspring/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
-        "alt": "The Inkspring box illustration. An old cast-iron printing press snaps shut and flings five pieces of type, S, T, A, R and E, up a magenta streak of ink.",
-        "caption": "The box art. The press throws STARE into the air."
+        "src": "assets/inkspring/cover-art.jpg", "width": 960, "height": 720, "smooth": true
       },
       "figure": {
         "src": "assets/inkspring/kombat.gif", "width": 320, "height": 288,
@@ -157,9 +161,7 @@
         "credit": "Captured from the cartridge"
       },
       "cover": {
-        "src": "assets/honey-tilt/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
-        "alt": "The Honey Tilt box illustration. A silver pinball rolls past a gold A bumper on a honeycomb table ringed by B, L, I, P, S and N bumpers.",
-        "caption": "The box art. The ball rolls past the gold center letter."
+        "src": "assets/honey-tilt/cover-art.jpg", "width": 960, "height": 720, "smooth": true
       },
       "figure": {
         "src": "assets/honey-tilt/shuffle.gif", "width": 480, "height": 432,
@@ -220,9 +222,7 @@
         "credit": "From the work in progress"
       },
       "cover": {
-        "src": "assets/cypher-grid-zero/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
-        "alt": "The Cypher Grid Zero box illustration. A helmeted soldier pushes a stone block marked R into a crossword laid out in a quarry floor, with a watchtower and searchlight behind him.",
-        "caption": "The box art. A scout pushes a letter stone into place."
+        "src": "assets/cypher-grid-zero/cover-art.jpg", "width": 960, "height": 720, "smooth": true
       },
       "figure": {
         "src": "assets/cypher-grid-zero/title.png", "width": 320, "height": 288,
@@ -279,15 +279,13 @@
         "credit": "From the work in progress"
       },
       "cover": {
-        "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
-        "alt": "The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains.",
-        "caption": "The box art. Upside down at the crown of the loop."
+        "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640, "smooth": true
       },
       "figure": {
         "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640,
         "smooth": true,
-        "alt": "The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains.",
-        "caption": "The box art. Upside down at the crown of the loop."
+        "alt": "Excitebird cover art",
+        "caption": "Excitebird cover art"
       },
       "keybox": {
         "title": "On the course",
@@ -339,15 +337,13 @@
         "credit": "From the work in progress"
       },
       "cover": {
-        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
-        "alt": "The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down.",
-        "caption": "The box art. Kit hails a cab by the record shop."
+        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640, "smooth": true
       },
       "figure": {
         "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640,
         "smooth": true,
-        "alt": "The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down.",
-        "caption": "The box art. Kit hails a cab by the record shop."
+        "alt": "Lefty Taxi cover art",
+        "caption": "Lefty Taxi cover art"
       },
       "keybox": {
         "title": "At the wheel",
@@ -413,16 +409,15 @@
     ],
     "sidebar": {
       "page": "B2",
-      "index_line": "Five displays, one with no color at all",
+      "index_line": "Color-blind modes and grayscale",
       "kicker": "Accessibility",
-      "headline": "Five Displays, Including One With No Color at All",
+      "headline": "Color-Blind Modes and Grayscale",
       "text": [
-        "Prism Sudoku has a palette each for deuteranopia, protanopia and tritanopia, with short color names or digits on every piece. Grayscale drops color entirely and plays with nine black-and-white symbols. Every display works in both modes and both difficulties, and each profile remembers its own.",
-        "<span class=\"aside-note\">This paper has a black-and-white edition too. The switch is at the top of the page.</span>"
+        "These games don’t depend on color alone. Grayscale suits the paper too.",
+        "<span class=\"aside-note\">This paper has a black-and-white edition. The switch is at the top of the page.</span>"
       ],
       "figures": [
-        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Grayscale: nine symbols, no color needed." },
-        { "src": "assets/prism/insane-prism-ski.gif", "width": 320, "height": 288, "alt": "A full 450 meter Prism Ski run, weaving between trees to the finish.", "caption": "A clean 450-meter run." }
+        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Prism Sudoku in grayscale: nine symbols, no color needed." }
       ]
     }
   }
