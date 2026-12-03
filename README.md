@@ -24,8 +24,13 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | The Manuals, section front | `manuals/` | every game's manual |
 | M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
+| Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` and each game's downloads |
 
-The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page carries the full story, the Box Score and the game's GitHub release notes. Games in beta are listed in the **Around Town** box under the cards.
+The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
+
+Every guide link on the site goes to the game's manual, including README links inside release notes. Links to a game's repository appear only in its release notes, in its game page's footer and in the front page's footer. Games in beta are listed in the **Around Town** box under the cards.
+
+The section bar under the press strip is built by `nav()` in `build.py`, the same on every page. Games, Box Shelf (box renders and manuals) and Special Features open as menus. Each is a `<details>` element, so it works by tap and keyboard without script; `script.js` only closes the others, and closes menus on Escape or an outside click.
 
 ## Manuals and release notes
 

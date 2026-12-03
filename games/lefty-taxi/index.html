@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=84b7d606e3">
+  <link rel="stylesheet" href="../../styles.css?v=0207fa9e2e">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -47,27 +47,63 @@
 
       <nav class="sections" aria-label="Sections">
         <a href="../../">Front Page</a>
-        <a href="../../games/prism/">Sudoku</a>
-        <a href="../../games/inkspring/">Word Game</a>
-        <a href="../../games/honey-tilt/">Word Pinball</a>
-        <a href="../../games/cypher-grid-zero/">Tactical Crossword</a>
-        <a href="../../games/excitebird/">Motocross</a>
-        <a href="../../games/lefty-taxi/" aria-current="page">Arcade Driving</a>
-        <a href="../../manuals/">Manuals</a>
-        <a href="../../special-features/">Special Features</a>
-        <a href="../../#load">Play on Hardware</a>
+        <details class="menu is-here">
+          <summary>Games</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
+              <li><a href="../../games/inkspring/">Inkspring <span class="folio">A2</span></a></li>
+              <li><a href="../../games/honey-tilt/">Honey Tilt <span class="folio">A3</span></a></li>
+              <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="folio">A4</span></a></li>
+              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="../../games/lefty-taxi/" aria-current="page">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="../../#feature">Weekend Feature</a>
+        <a href="../../#scores">Box Scores</a>
+        <details class="menu">
+          <summary>Box Shelf</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../#box-shelf">Turn the boxes <span class="folio">C2</span></a></li>
+              <li><a href="../../manuals/">All the manuals <span class="folio">M</span></a></li>
+              <li><a href="../../manuals/prism/">Prism Sudoku manual <span class="folio">M1</span></a></li>
+              <li><a href="../../manuals/inkspring/">Inkspring manual <span class="folio">M2</span></a></li>
+              <li><a href="../../manuals/honey-tilt/">Honey Tilt manual <span class="folio">M3</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="menu is-here">
+          <summary>Special Features</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../special-features/">The section <span class="folio">S1</span></a></li>
+              <li><a href="../../special-features/#special-features">Turn the boxes <span class="folio">S1</span></a></li>
+              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="../../games/lefty-taxi/" aria-current="page">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="../../play-on-hardware/">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
     </header>
 
     <main id="page">
       <section class="story-row game-lead sec-o" aria-labelledby="hed">
-        <figure class="plate">
-          <div class="plate-frame frame-o">
-            <img class="px" src="../../assets/lefty-taxi/screen.png" width="160" height="144" alt="Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board.">
-          </div>
-          <figcaption><span class="cap-label">Plate 1.</span> Jo rides to the pier. <span class="credit">From the work in progress</span></figcaption>
-        </figure>
+        <div class="plates">
+          <figure class="cover">
+            <img class="art" src="../../assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down.">
+            <figcaption><span class="cap-label">Plate 1.</span> The box art. Kit hails a cab by the record shop. <span class="credit">From the box</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-frame frame-o">
+              <img class="px" src="../../assets/lefty-taxi/screen.png" width="160" height="144" alt="Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board." loading="lazy">
+            </div>
+            <figcaption><span class="cap-label">Plate 2.</span> Jo rides to the pier. <span class="credit">From the work in progress</span></figcaption>
+          </figure>
+        </div>
 
         <article class="story">
           <p class="story-top"><span class="kickers"><span class="kicker k-k line-sf">Special Features</span><span class="kicker k-o">Arcade Driving</span></span><span class="folio">Page A6</span></p>
@@ -89,10 +125,6 @@
         </article>
 
         <aside class="briefs" aria-label="Lefty Taxi at a glance">
-          <figure>
-            <img class="art" src="../../assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down." loading="lazy">
-            <figcaption>The box art. Kit hails a cab by the record shop.</figcaption>
-          </figure>
           <div class="clue-key">
             <h3>At the wheel</h3>
             <ul>
@@ -142,12 +174,12 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
-      <p>Three games are free to play now: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Lefty Taxi doesn’t have a public repository yet. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>
 
-  <script src="../../script.js?v=6ec85bbadd" defer></script>
+  <script src="../../script.js?v=e35668f94b" defer></script>
 
 </body>
 </html>

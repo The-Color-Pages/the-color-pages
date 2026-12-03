@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=84b7d606e3">
+  <link rel="stylesheet" href="../../styles.css?v=0207fa9e2e">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -47,27 +47,63 @@
 
       <nav class="sections" aria-label="Sections">
         <a href="../../">Front Page</a>
-        <a href="../../games/prism/">Sudoku</a>
-        <a href="../../games/inkspring/" aria-current="page">Word Game</a>
-        <a href="../../games/honey-tilt/">Word Pinball</a>
-        <a href="../../games/cypher-grid-zero/">Tactical Crossword</a>
-        <a href="../../games/excitebird/">Motocross</a>
-        <a href="../../games/lefty-taxi/">Arcade Driving</a>
-        <a href="../../manuals/">Manuals</a>
-        <a href="../../special-features/">Special Features</a>
-        <a href="../../#load">Play on Hardware</a>
+        <details class="menu is-here">
+          <summary>Games</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
+              <li><a href="../../games/inkspring/" aria-current="page">Inkspring <span class="folio">A2</span></a></li>
+              <li><a href="../../games/honey-tilt/">Honey Tilt <span class="folio">A3</span></a></li>
+              <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="folio">A4</span></a></li>
+              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="../../#feature">Weekend Feature</a>
+        <a href="../../#scores">Box Scores</a>
+        <details class="menu">
+          <summary>Box Shelf</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../#box-shelf">Turn the boxes <span class="folio">C2</span></a></li>
+              <li><a href="../../manuals/">All the manuals <span class="folio">M</span></a></li>
+              <li><a href="../../manuals/prism/">Prism Sudoku manual <span class="folio">M1</span></a></li>
+              <li><a href="../../manuals/inkspring/">Inkspring manual <span class="folio">M2</span></a></li>
+              <li><a href="../../manuals/honey-tilt/">Honey Tilt manual <span class="folio">M3</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="menu">
+          <summary>Special Features</summary>
+          <div class="menu-panel">
+            <ul>
+              <li><a href="../../special-features/">The section <span class="folio">S1</span></a></li>
+              <li><a href="../../special-features/#special-features">Turn the boxes <span class="folio">S1</span></a></li>
+              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
+              <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="../../play-on-hardware/">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>
     </header>
 
     <main id="page">
       <section class="story-row game-lead sec-m" aria-labelledby="hed">
-        <figure class="plate">
-          <div class="plate-frame frame-m">
-            <img class="px" src="../../assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key.">
-          </div>
-          <figcaption><span class="cap-label">Plate 1.</span> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <span class="credit">Captured from the cartridge</span></figcaption>
-        </figure>
+        <div class="plates">
+          <figure class="cover">
+            <img class="art" src="../../assets/inkspring/cover-art.jpg" width="960" height="720" alt="The Inkspring box illustration. An old cast-iron printing press snaps shut and flings five pieces of type, S, T, A, R and E, up a magenta streak of ink.">
+            <figcaption><span class="cap-label">Plate 1.</span> The box art. The press throws STARE into the air. <span class="credit">From the box</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-frame frame-m">
+              <img class="px" src="../../assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy">
+            </div>
+            <figcaption><span class="cap-label">Plate 2.</span> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <span class="credit">Captured from the cartridge</span></figcaption>
+          </figure>
+        </div>
 
         <article class="story">
           <p class="story-top"><span class="kickers"><span class="kicker k-m">Word Game</span></span><span class="folio">Page A2</span></p>
@@ -78,7 +114,7 @@
             <p class="dropcap">Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color, so the board reads in black and white too. The game accepts 17,525 guesses and draws its answers from 2,668 everyday words.</p>
             <p>The <strong>Daily Puzzle</strong> gives one word a day, shared by four profiles, and you pick the day yourself, so a cartridge without a clock never gets stuck. <strong>Marathon</strong> keeps going until you miss, raising the multiplier with every solve. <strong>Time Attack</strong> runs 3, 5 or 10 minutes. Score on consecutive guesses and the keys heat up: “He’s heating up!”, then “He’s on fire!”</p>
             <p><strong>Wordle Kombat</strong> is hidden on a new cartridge. Solve ten words in Time Attack, or enter the Konami code on the title screen, to climb eight squares up a mountain of enemies with four health. <strong>Deathmatch</strong> races a rival through the same words, against the computer or a friend over a link cable, with keycards, lasers and rockets.</p>
-            <p>Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The README has the full guide, including the finishing moves.</p>
+            <p>Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The manual on page M2 has the rest, including the finishing moves.</p>
           </div>
           <p class="actions">
             <a class="btn" href="https://gastevens.github.io/your-inkspring/">Play in your browser</a>
@@ -184,7 +220,7 @@
 </ul>
 <h4>Downloads</h4>
 <p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and open <strong>Tools → GB Studio → Play Creations</strong>. Existing saves carry over. Link-cable Deathmatch needs this version on both consoles.</p>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/v1.9.0/README.md">Read the v1.9.0 player guide</a></p>
+<p><a href="../../manuals/inkspring/">Read the manual</a></p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.9.0">v1.9.0 on GitHub</a></p>
           </details>
@@ -198,7 +234,7 @@
 <li><strong>See how you played.</strong> The end-of-run tally counts out your result. Your profile’s stats page in the Scorebook tracks your longest word streak, solves, misses, and which guess solved each word.</li>
 <li><strong>Choose your sound.</strong> Settings lets you keep music, effects, both, or neither.</li>
 </ul>
-<p><a href="https://gastevens.github.io/your-inkspring/">Play in the browser</a> · <a href="https://github.com/gastevens/your-inkspring/blob/v1.8.0/README.md">Read the v1.8.0 player guide</a></p>
+<p><a href="https://gastevens.github.io/your-inkspring/">Play in the browser</a> · <a href="../../manuals/inkspring/">Read the manual</a></p>
 <p>Download <strong>Inkspring.gbc</strong> for a ModRetro Chromatic or Game Boy Color emulator. Use <strong>Inkspring.pocket</strong> for the Analogue Pocket’s GB Studio menu. For two-player Deathmatch, use the same game version on both ends of the link.</p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.8.0">v1.8.0 on GitHub</a></p>
@@ -212,7 +248,7 @@
 <li><strong>Wordle Kombat.</strong> Climb an eight-square mountain, with a new opponent and tougher rules as you go. Solve ten Time Attack puzzles on one profile to unlock Kombat, or unlock it for all four profiles by entering ↑ ↑ ↓ ↓ ← → ← → B A on the title screen and pressing Start.</li>
 <li><strong>Player guide.</strong> The updated README covers scoring, the climb, Deathmatch weapons, and controls for handheld and browser play.</li>
 </ul>
-<p><a href="https://gastevens.github.io/your-inkspring/">Play solo in your browser</a> or <a href="https://github.com/gastevens/your-inkspring/blob/v1.7.0/README.md">read the illustrated guide</a>.</p>
+<p><a href="https://gastevens.github.io/your-inkspring/">Play solo in your browser</a> or <a href="../../manuals/inkspring/">read the manual</a>.</p>
 <p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. Use <strong>Inkspring.pocket</strong> for the Analogue Pocket’s GB Studio menu. Deathmatch has been tested with two linked emulators. Physical link-cable play still needs testing.</p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.7.0">v1.7.0 on GitHub</a></p>
@@ -223,7 +259,7 @@
 <p>Hold <strong>Select</strong> and press <strong>Start</strong> to open the in-game menu. The menu keeps your current guess, even with an empty Turbo meter. Choose <strong>How to play</strong> there or from the game-mode menu.</p>
 <p><strong>Select</strong> engages Turbo immediately. <strong>Start</strong> submits a solo guess on press. In a head-to-head match, press <strong>Start</strong> twice to submit.</p>
 <p>In the browser, hold <strong>Shift</strong> and press <strong>Enter</strong> for the menu. On touchscreens, hold <strong>Select</strong> and tap <strong>Start</strong>. <a href="https://gastevens.github.io/your-inkspring/">Play Inkspring in your browser</a>.</p>
-<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and choose <strong>Tools → GB Studio → Play Creations</strong>. Existing profiles and scores carry over. <a href="https://github.com/gastevens/your-inkspring/blob/v1.6.1/README.md">Read the v1.6.1 player guide</a>.</p>
+<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and choose <strong>Tools → GB Studio → Play Creations</strong>. Existing profiles and scores carry over. <a href="../../manuals/inkspring/">Read the manual</a>.</p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.6.1">v1.6.1 on GitHub</a></p>
           </details>
@@ -233,7 +269,7 @@
 <p>The Scorebook now opens on the mode and time limit the player last played. After a restart, it opens a table with a saved score when available. Press <strong>Left / Right</strong> to browse the other tables.</p>
 <p>The Daily Puzzle table shows the date and <strong>No solves today</strong> until someone solves today's word. Earlier saves that kept only a solve count now show that count alongside <strong>--</strong> for points. These entries appear below ranked scores. Existing profiles, unlocks and high scores carry over.</p>
 <p>Download <strong>Inkspring.gbc</strong> for the Chromatic or a Game Boy Color emulator. On the Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and choose <strong>Tools → GB Studio → Play Creations</strong>. Both ROMs start with four empty profile slots on a fresh save.</p>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/v1.4.1/README.md#scorebook">Read the v1.4.1 Scorebook guide</a></p>
+<p><a href="../../manuals/inkspring/">Read the manual</a></p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.4.1">v1.4.1 on GitHub</a></p>
           </details>
@@ -243,7 +279,7 @@
 <p>The Daily Puzzle and Daily Scorebook now advance automatically on a cartridge or emulator with a working MBC3 real-time clock. Inkspring starts a stopped clock and keeps the player’s calendar date when moving a save from manual-clock hardware. Settings shows <strong>Cartridge clock</strong> or <strong>Manual calendar</strong>. The native Analogue Pocket build uses the manual calendar.</p>
 <p>In <strong>Wordle Kombat</strong>, the third consecutive scoring guess triggers <strong>“He’s heating up!”</strong> and the fourth triggers <strong>“He’s on fire!”</strong> Flames rise above the selected key while blood drips below it. A scoreless guess or a new puzzle clears the flames. The marine’s updated portrait shows all four health levels and defeat.</p>
 <p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and open <strong>Tools → GB Studio → Play Creations</strong>. Both ROMs start with four empty profiles on a fresh save and accept existing Inkspring saves.</p>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/v1.4.0/README.md">Read the v1.4.0 player guide</a> · <a href="https://github.com/gastevens/your-inkspring/blob/v1.4.0/verification/kombat-fire.gif">Watch the Kombat fire streak</a></p>
+<p><a href="../../manuals/inkspring/">Read the manual</a> · <a href="https://github.com/gastevens/your-inkspring/blob/v1.4.0/verification/kombat-fire.gif">Watch the Kombat fire streak</a></p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.4.0">v1.4.0 on GitHub</a></p>
           </details>
@@ -257,7 +293,7 @@
 <li><strong>Wordle Kombat</strong> gives the marine four health points and an animated portrait at each living health level. Discovering a new matching letter heals one HP per guess. Each letter can heal only once per puzzle. Five Absent tiles cost one HP.</li>
 </ul>
 <p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card, then open <strong>Tools → GB Studio → Play Creations</strong>. Both downloads start with four empty profile slots on a fresh save. Existing profiles and unlocks carry forward when you use an earlier Inkspring save.</p>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/v1.3.0/README.md">Read the v1.3.0 player guide</a></p>
+<p><a href="../../manuals/inkspring/">Read the manual</a></p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.3.0">v1.3.0 on GitHub</a></p>
           </details>
@@ -283,7 +319,7 @@
 <li>Solve ten words in ordinary Time Attack across any combination of its three time limits to unlock Wordle Kombat for that profile. Press <strong>B</strong> on the title screen to play.</li>
 <li>Keep the marine alive through a faster countdown. An all-Absent guess costs one HP. A Misplaced or Correct tile heals one. Kombat has its own records for each time limit.</li>
 </ul>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/76e4b4df084c336620fd8d5cd06c185a558f15ae/README.md">Read the updated player guide</a> for controls, scoring and save compatibility.</p>
+<p><a href="../../manuals/inkspring/">Read the manual</a> for controls, scoring and save compatibility.</p>
 <p>ROM size is 262,144 bytes. SHA-256 is <code>379927762c9b0a6baa8069610a0104efd139362527bb578c148543c9c3cddef3</code>.</p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.1.0">v1.1.0 on GitHub</a></p>
@@ -293,7 +329,7 @@
             <div class="rel-notes">
 <p>Download <strong>Inkspring.gbc</strong> below to play on the ModRetro Chromatic or a Game Boy Color emulator. The cartridge includes 2,668 puzzle words, 17,525 accepted guesses, five game modes and four player profiles.</p>
 <p>This first release includes padded title-screen buttons and animated streaks. Solve three words in a row to light the selected key.</p>
-<p><a href="https://github.com/gastevens/your-inkspring/blob/e417354f386fc962a38bd4791795707f87679bc0/README.md">Controls and cartridge-loading instructions</a></p>
+<p><a href="../../manuals/inkspring/">Controls and cartridge-loading instructions</a></p>
 <p>ROM size is 262,144 bytes. SHA-256 is <code>faa4e7759987deb49ee7d854dc43223f9d1d847147dca832e6288276987daf01</code>.</p>
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-inkspring/releases/tag/v1.0.0">v1.0.0 on GitHub</a></p>
@@ -315,12 +351,12 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
-      <p>Three games are free to play now: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird and Lefty Taxi are in pre-release. Inkspring’s source, ROM and release history are in <a href="https://github.com/gastevens/your-inkspring">your-inkspring</a> on GitHub. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>
 
-  <script src="../../script.js?v=6ec85bbadd" defer></script>
+  <script src="../../script.js?v=e35668f94b" defer></script>
 
 </body>
 </html>
