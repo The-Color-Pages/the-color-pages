@@ -127,7 +127,7 @@
       "section": "Word Pinball",
       "ink": "y",
       "page": "A3",
-      "status": "released",
+      "status": "beta",
       "version": "1.0.0",
       "released": "2026-12-02",
       "repo": "your-honey-tilt",
@@ -187,7 +187,7 @@
       "section": "Tactical Crossword",
       "ink": "k",
       "page": "A4",
-      "status": "coming",
+      "status": "pre-release",
       "version": null,
       "released": null,
       "repo": null,
@@ -227,6 +227,120 @@
         "art": "<span class=\"mini-stones\"><i>C</i><i>O</i><i class=\"lock\">D</i><i>E</i></span>"
       },
       "index_line": "A crossword under watch",
+      "box_score": {
+        "Modes": "To come",
+        "Link cable": "To come",
+        "Save": "To come",
+        "Cartridge": "To come",
+        "Platforms": "To come",
+        "more": []
+      }
+    },
+    {
+      "slug": "excitebird",
+      "title": "Excitebird",
+      "section": "Motocross",
+      "ink": "i",
+      "line": "special",
+      "page": "A5",
+      "status": "pre-release",
+      "version": null,
+      "released": null,
+      "repo": null,
+      "play": null,
+      "release_assets": { "gbc": null, "pocket": null },
+      "guide": null,
+      "setup_guide": null,
+      "headline": "Two Tires on the Ceiling",
+      "deck": "Excitebird is featherweight motocross. Ride the loops, fly the ramps and land your flips.",
+      "copy": [
+        "Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.",
+        "The <strong>Stage Tour</strong> sets the goals. Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.",
+        "Catch a <strong>wing token</strong> to glide. Each tap of A gives you another wingbeat.",
+        "Excitebird is the first of the desk’s Special Features and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below."
+      ],
+      "plate": {
+        "src": "assets/excitebird/screen.png", "width": 320, "height": 288,
+        "alt": "Excitebird. The bird rides its motocross bike upside down at the top of a copper loop, with mountains behind. The status bar reads On the rail.",
+        "caption": "On the rail at the top of the loop.",
+        "credit": "From the work in progress"
+      },
+      "figure": {
+        "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640,
+        "smooth": true,
+        "alt": "The Excitebird box illustration. A helmeted blue bird in a yellow bib rides a dirt bike upside down along a copper loop above snowy mountains.",
+        "caption": "The box art. Upside down at the crown of the loop."
+      },
+      "keybox": {
+        "title": "On the course",
+        "rows": [
+          ["O", "slate", "<strong>Loop.</strong> Carry speed and ride the inside rail."],
+          ["↻", "gold", "<strong>Flip.</strong> Land with both wheels lined up."],
+          ["A", "mint", "<strong>Wing token.</strong> Tap A for another wingbeat."]
+        ]
+      },
+      "card": {
+        "blurb": "Featherweight motocross. Ride the loops, fly the ramps and land your flips.",
+        "art": "<span class=\"mini-loop\"><i></i></span>"
+      },
+      "index_line": "Motocross, upside down",
+      "box_score": {
+        "Modes": "To come",
+        "Link cable": "To come",
+        "Save": "To come",
+        "Cartridge": "To come",
+        "Platforms": "To come",
+        "more": []
+      }
+    },
+    {
+      "slug": "lefty-taxi",
+      "title": "Lefty Taxi",
+      "section": "Arcade Driving",
+      "ink": "o",
+      "line": "special",
+      "page": "A6",
+      "status": "pre-release",
+      "version": null,
+      "released": null,
+      "repo": null,
+      "play": null,
+      "release_assets": { "gbc": null, "pocket": null },
+      "guide": null,
+      "setup_guide": null,
+      "headline": "Next Left for the Diner",
+      "deck": "Lefty Taxi is a one-button driving game. Hold to go straight. Lift to turn left.",
+      "copy": [
+        "Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.",
+        "You clock in with <strong>75 seconds on the meter</strong>, and every delivery buys you more time.",
+        "Slip past oncoming traffic for a <strong>close call</strong>. It’s worth a three-dollar bonus.",
+        "Lefty Taxi is a Special Feature and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below."
+      ],
+      "plate": {
+        "src": "assets/lefty-taxi/screen.png", "width": 160, "height": 144,
+        "alt": "Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board.",
+        "caption": "Jo rides to the pier.",
+        "credit": "From the work in progress"
+      },
+      "figure": {
+        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640,
+        "smooth": true,
+        "alt": "The Lefty Taxi box illustration. A red coupe with a taxi sign slides around a corner by the waterfront at sunset while a woman outside a record shop waves it down.",
+        "caption": "The box art. Kit hails a cab by the record shop."
+      },
+      "keybox": {
+        "title": "At the wheel",
+        "rows": [
+          ["↑", "slate", "<strong>Hold</strong> to go straight."],
+          ["←", "gold", "<strong>Lift</strong> to turn left."],
+          ["$3", "mint", "<strong>Close call.</strong> Slip past oncoming traffic."]
+        ]
+      },
+      "card": {
+        "blurb": "One-button driving. Hold to go straight, lift to turn left, and get every fare there in time.",
+        "art": "<span class=\"mini-fare\"><i>TAXI</i><b>$58</b></span>"
+      },
+      "index_line": "A cab that only turns left",
       "box_score": {
         "Modes": "To come",
         "Link cable": "To come",

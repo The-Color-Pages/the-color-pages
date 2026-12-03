@@ -9,6 +9,8 @@
   --c: #00aeef;
   --m: #ec008c;
   --y: #ffe600;
+  --o: #f7941d;
+  --i: #2e3192;
   --mint: #6fd3a8;
   --gold: #f5c04a;
   --slate: #66728a;
@@ -36,6 +38,7 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 .px { image-rendering: pixelated; width: 100%; }
+.art { width: 100%; height: auto; }
 a { color: inherit; }
 p { margin: 0 0 .85em; }
 h1, h2, h3 { margin: 0; }
@@ -116,6 +119,19 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
 .k-m { background: var(--m); color: #fff; }
 .k-y { background: var(--y); }
 .k-k { background: var(--ink); color: var(--paper); }
+.k-o { background: var(--o); }
+.k-i { background: var(--i); color: #fff; }
+/* Special Features carries the black banner and eight-point star from its boxes. */
+.line-sf { display: inline-flex; align-items: center; gap: .45em; }
+.line-sf::before {
+  content: ""; width: .95em; height: .95em; background: var(--paper);
+  clip-path: polygon(50% 0%, 57.08% 32.91%, 85.36% 14.64%, 67.09% 42.92%, 100% 50%, 67.09% 57.08%, 85.36% 85.36%, 57.08% 67.09%, 50% 100%, 42.92% 67.09%, 14.64% 85.36%, 32.91% 57.08%, 0% 50%, 32.91% 42.92%, 14.64% 14.64%, 42.92% 32.91%);
+}
+.kickers { display: flex; flex-wrap: wrap; gap: 6px; }
+.stamp {
+  font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .9em;
+  border: 1.5px solid var(--ink); padding: .1em .45em; border-radius: 3px;
+}
 
 .hed { font-family: var(--display); font-weight: 800; line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
 .hed-xl { font-size: clamp(2.2rem, 4.1vw, 3.5rem); font-weight: 900; }
@@ -159,7 +175,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
   padding: 26px 0 30px;
 }
 .front .rail-hed { grid-column: 1 / -1; }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cards .game-card { margin-bottom: 0; display: flex; flex-direction: column; }
 .cards .card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .cards .card-body .pill { margin-top: auto; }
@@ -175,6 +191,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
 .frame-m { box-shadow: 6px 6px 0 var(--m), 12px 12px 0 var(--y), 18px 18px 0 var(--c); }
 .frame-y { box-shadow: 6px 6px 0 var(--y), 12px 12px 0 var(--c), 18px 18px 0 var(--m); }
 .frame-k { box-shadow: 6px 6px 0 var(--ink), 12px 12px 0 var(--c), 18px 18px 0 var(--m); }
+.frame-o { box-shadow: 6px 6px 0 var(--o), 12px 12px 0 var(--ink), 18px 18px 0 var(--y); }
+.frame-i { box-shadow: 6px 6px 0 var(--i), 12px 12px 0 var(--ink), 18px 18px 0 var(--c); }
 figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; color: var(--ink-2); font-weight: 500; }
 .cap-label { font-weight: 800; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; }
 .credit { display: block; margin-top: .3em; font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
@@ -198,11 +216,13 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
   display: grid; place-items: center; height: 104px; border-bottom: 1.5px solid var(--ink);
   background-image: radial-gradient(rgba(22, 22, 22, .2) 1.3px, transparent 1.5px); background-size: 7px 7px;
 }
-/* Each card takes its game's box ink: cyan, magenta, yellow and black. */
+/* Each card takes its game's box ink: cyan, magenta, yellow, black, orange and indigo. */
 .card-c .card-art { background-color: #9fdcf7; }
 .card-m .card-art { background-color: #f9a8d4; }
 .card-y .card-art { background-color: #ffe45c; }
 .card-k .card-art { background-color: #3a3a3a; background-image: radial-gradient(rgba(250, 246, 236, .22) 1.3px, transparent 1.5px); }
+.card-o .card-art { background-color: #fbbf7a; }
+.card-i .card-art { background-color: #3f43a6; background-image: radial-gradient(rgba(250, 246, 236, .22) 1.3px, transparent 1.5px); }
 .card-body .card-folio { font-family: var(--sans); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); margin: 0 0 .35em; }
 .card-body { display: block; padding: 12px 14px 14px; }
 .card-body strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.28rem; line-height: 1.1; }
@@ -220,6 +240,15 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 .mini-grid i:nth-child(7) { background: #5b8def; } .mini-grid i:nth-child(8) { background: #a877e8; }
 .mini-grid i:nth-child(9) { background: #ec6fb7; }
 .mini-word { display: flex; gap: 4px; }
+.mini-loop { display: grid; place-items: center; width: 78px; height: 66px; background: #9fd8e6; border-radius: 6px; border: 1.5px solid var(--ink); overflow: hidden; }
+.mini-loop i { width: 50px; height: 50px; margin-top: 18px; border-radius: 50%; border: 5px solid #d9692e; position: relative; }
+.mini-loop i::after { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 9px; margin-left: -8px; background: var(--ink); border-radius: 0 0 8px 8px; }
+.mini-fare { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.mini-fare i {
+  font-family: var(--sans); font-style: normal; font-weight: 800; font-size: .8rem; letter-spacing: .12em;
+  background: var(--y); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px 4px 0 0; padding: .1em .55em;
+}
+.mini-fare b { font-family: var(--display); font-weight: 900; font-size: 1.15rem; background: var(--ink); color: #f6c900; border-radius: 4px; padding: .05em .5em; }
 .mini-stones { display: flex; gap: 3px; padding: 7px 8px; background: #2d3a33; border-radius: 6px; border: 1.5px solid var(--ink); }
 .mini-stones i {
   display: grid; place-items: center; width: 26px; height: 28px; border-radius: 3px; border: 1.5px solid #10111c;
@@ -272,6 +301,7 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 .t-mint { background: var(--mint); } .t-gold { background: var(--gold); } .t-slate { background: var(--slate); color: #fff; }
 
 .sec-m { --sec: var(--m); } .sec-y { --sec: var(--y); } .sec-k { --sec: #8a8a8a; }
+.sec-o { --sec: var(--o); } .sec-i { --sec: #8e91d6; }
 .story-row .dropcap::first-letter { text-shadow: 3px 3px 0 var(--sec); }
 .story-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 .7em; }
 .story-top .kicker { margin: 0; }
@@ -291,8 +321,8 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 .feature-game a { text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 .supplement, .scores, .load { padding: 34px 0; border-top: 3px double var(--rule); }
-color-pages-shelf { display: block; }
-color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double var(--rule); font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
+color-pages-shelf, color-pages-special-shelf { display: block; }
+color-pages-shelf > a, color-pages-special-shelf > a { display: block; padding: 34px 0; border-top: 3px double var(--rule); font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
 .supplement {
   background-image: radial-gradient(rgba(0, 174, 239, .22) 1.4px, transparent 1.6px);
   background-size: 9px 9px; margin: 0 -28px; padding-left: 28px; padding-right: 28px;
@@ -314,9 +344,10 @@ color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double 
 .aside-note { font-style: italic; color: var(--ink-2); }
 .access-fig, .score-fig { margin: 0; }
 
-.score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; align-items: start; }
 caption .folio { display: block; margin-bottom: .2em; }
 .score-c caption { border-bottom-color: var(--c); } .score-m caption { border-bottom-color: var(--m); } .score-y caption { border-bottom-color: #f6c900; }
+.score-o caption { border-bottom-color: var(--o); } .score-i caption { border-bottom-color: var(--i); }
 caption { border-bottom-width: 4px !important; }
 .score-col .score-fig { margin-top: 30px; max-width: 360px; }
 table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .82rem; line-height: 1.35; }
@@ -388,7 +419,7 @@ td { font-weight: 500; }
   .cards .card-body strong { font-size: 1.08rem; }
   .cards .card-body > span:nth-last-child(2) { display: none; }
   .cards .card-body .pill { margin-top: .7em; }
-  .mini-hive, .mini-grid { transform: scale(.82); }
+  .mini-hive, .mini-grid, .mini-loop, .mini-fare { transform: scale(.82); }
   .front .index { margin-top: 20px; }
   .index ol { columns: 1; }
   .story-row .briefs { grid-template-columns: 1fr; padding-top: 24px !important; }
@@ -400,6 +431,8 @@ td { font-weight: 500; }
   .frame-m { box-shadow: 5px 5px 0 var(--m), 10px 10px 0 var(--y), 14px 14px 0 var(--c); }
   .frame-y { box-shadow: 5px 5px 0 var(--y), 10px 10px 0 var(--c), 14px 14px 0 var(--m); }
   .frame-k { box-shadow: 5px 5px 0 var(--ink), 10px 10px 0 var(--c), 14px 14px 0 var(--m); }
+  .frame-o { box-shadow: 5px 5px 0 var(--o), 10px 10px 0 var(--ink), 14px 14px 0 var(--y); }
+  .frame-i { box-shadow: 5px 5px 0 var(--i), 10px 10px 0 var(--ink), 14px 14px 0 var(--c); }
   .feature-row .access { grid-column: auto; }
 }
 
