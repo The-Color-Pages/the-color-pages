@@ -15,7 +15,7 @@
       "play": "https://gastevens.github.io/your-prism-sudoku/",
       "release_assets": { "gbc": "Prism-Sudoku-v3.gbc", "pocket": "Prism-Sudoku-v3.pocket" },
       "headline": "Sudoku, Printed in Nine&nbsp;Colors",
-      "deck": "Prism Sudoku trades digits for panes of colored glass across 160 puzzles. Get one wrong in Insane mode and you’ll stack, sweep or ski your way back to the grid.",
+      "deck": "A remarkably less-cozy version of Sudoku, with head-to-head support.",
       "copy": [
         "The rules are the ones you learned at the breakfast table. Fill each row, column and outlined 3×3 box with all nine pieces, once each. The difference is what the pieces are. Play with nine colors, nine numbers or nine symbols, and switch whenever you like.",
         "There are 160 puzzles in five books, every one open from the start. New profiles begin in <strong>Starter</strong>, thirty-two gentle grids, then move on to Dawn, Tide, Ember and Nova. Press Up from Starter for the <strong>Daily</strong> puzzle, a fresh remix every day with streaks and best times.",
@@ -147,7 +147,7 @@
       "play": "https://gastevens.github.io/your-honey-tilt/",
       "release_assets": { "gbc": "HoneyTilt.gbc", "pocket": null },
       "headline": "Seven Letters, Two Flippers and a Cup Marked BANK",
-      "deck": "Honey Tilt is a word hunt you play by shooting a pinball.",
+      "deck": "Spelling bee, but the tilting you experience when playing is now a feature instead of a consequence.",
       "copy": [
         "Each hive puts seven letters on seven bumpers. The gold one in the middle belongs in every word. Light a letter, then hit its bumper with the ball to add it to your word. Letters can repeat, and eight hives hold 928 words between them.",
         "Pull the spring plunger back with A and let go to launch. Left on the D-pad works the left flipper and A works the right. Prefer to aim? Switch to <strong>auto-catch</strong>, and a returning ball settles on a flipper while you line up one letter at a time.",
@@ -208,7 +208,7 @@
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
       "headline": "A Crossword Under Watch",
-      "deck": "Cypher Grid Zero is a crossword you solve by pushing the letters into place.",
+      "deck": "What animal slides through the jungles of Vietnam and fits in 5 across? SNAAAAAAKE!",
       "copy": [
         "You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words, so one stone in the right square can finish two entries at once.",
         "The grid isn’t empty ground. Sentries walk their routes through the quarry, and the last entry only locks into place while the sentry looks away.",
