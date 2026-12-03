@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "rom": "game.gbc?v=58e3e68ef8",
+  "saveKey": "the-color-pages.mini.block-run.sram.v1",
+  "project": {
+    "name": "Block Run",
+    "author": "The Color Pages"
+  },
+  "colorCorrection": "default",
+  "customControls": {
+    "up": [
+      "ArrowUp",
+      "w"
+    ],
+    "down": [
+      "ArrowDown",
+      "s"
+    ],
+    "left": [
+      "ArrowLeft",
+      "a"
+    ],
+    "right": [
+      "ArrowRight",
+      "d"
+    ],
+    "a": [
+      "Alt",
+      "z",
+      "j"
+    ],
+    "b": [
+      "Control",
+      "k",
+      "x"
+    ],
+    "start": [
+      "Enter"
+    ],
+    "select": [
+      "Shift"
+    ]
+  }
+}
