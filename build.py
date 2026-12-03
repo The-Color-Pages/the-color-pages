@@ -257,7 +257,15 @@ def feature(data, by_slug):
             <p>{item["text"]}</p>
           </article>''')
     s = f["sidebar"]
-    text = "\n".join(f"            <p>{t}</p>" for t in s["text"])
+    text = "\n".join(f"            <p>{t}</p>" for t in s["text"][:1])
+    access = "\n".join(f'''              <li><a href="{game_url(g)}">{g["title"]}</a>
+                <span><b>Color-blind.</b> {g["access"]["colorblind"]}</span>
+                <span><b>Grayscale.</b> {g["access"]["grayscale"]}</span></li>'''
+                        for g in by_slug.values() if g.get("access"))
+    text += f'''
+            <ul class="access-list">
+{access}
+            </ul>''' + "".join(f"\n            <p>{t}</p>" for t in s["text"][1:])
     figs = "\n".join(f'''          <figure class="access-fig">
             {img(x)}
             <figcaption>{x["caption"]}</figcaption>
@@ -501,13 +509,18 @@ def changelog(game):
           <p class="links cl-all"><a href="https://github.com/gastevens/{repo}/releases">Every release of {attr(game["title"])} on GitHub</a></p>'''
 
 
+def art_png(game, kind):
+    """Full-size PNGs of the cover illustration and the box front, sized for emulator front-ends."""
+    return f'assets/{game["cover"]["src"].split("/")[1]}/{kind}-art.png'
+
+
 def game_page(game, games):
     root = "../../"
     ink = game["ink"]
     i = games.index(game)
     prev_g, next_g = games[i - 1] if i else None, games[i + 1] if i + 1 < len(games) else None
     p, f, cover = game["plate"], game["figure"], game["cover"]
-    # The box art leads the page. A game whose sidebar figure is that same art drops it from the sidebar.
+    # The cover art leads the page and the box art tops the sidebar. A sidebar figure that is the cover art is dropped.
     side = "" if f["src"] == cover["src"] else f'''
           <figure>
             {img(f, root=root)}
@@ -524,8 +537,8 @@ def game_page(game, games):
     main = f'''      <section class="story-row game-lead sec-{ink}" aria-labelledby="hed">
         <div class="plates">
           <figure class="cover">
-            {img(cover, lazy=False, root=root, cls="art")}
-            <figcaption><span class="cap-label">Plate 1.</span> {cover["caption"]} <span class="credit">From the box</span></figcaption>
+            {img({**cover, "alt": f'{game["title"]} cover art'}, lazy=False, root=root, cls="art")}
+            <figcaption><span class="cap-label">Plate 1.</span> {attr(game["title"])} cover art <a class="credit" href="{root}{art_png(game, "cover")}" download="{attr(game["title"])} cover art.png">PNG for emulators</a></figcaption>
           </figure>
           <figure class="plate">
             <div class="plate-frame{FRAME[ink]}">
@@ -548,7 +561,11 @@ def game_page(game, games):
           </p>
         </article>
 
-        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">{side}
+        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
+          <figure class="box-art">
+            <img class="art" src="{root}{art_png(game, "box")}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
+            <figcaption>{attr(game["title"])} box art <a class="credit" href="{root}{art_png(game, "box")}" download="{attr(game["title"])} box art.png">PNG for emulators</a></figcaption>
+          </figure>{side}
           <div class="clue-key">
             <h3>{game["keybox"]["title"]}</h3>
             <ul>
@@ -658,7 +675,7 @@ def special_features(data, games):
     root = "../"
     sf = data["special_features"]
     line = [g for g in games if g.get("line") == "special"]
-    stills = "\n".join(f'''          <figure><img src="assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box from the front, spine and top" width="540" height="648" loading="lazy"><figcaption>{g["title"]}</figcaption></figure>'''
+    stills = "\n".join(f'''          <figure><img src="assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box art" width="540" height="648" loading="lazy"><figcaption>{g["title"]} box art</figcaption></figure>'''
                        for g in line)
     stories = []
     for g in line:
@@ -727,7 +744,7 @@ def build_front(data):
     sf = data["special_features"]
     line = [g for g in games if g.get("line") == "special"]
     teaser_boxes = "\n".join(
-        f'          <a href="{game_url(g)}"><img src="special-features/assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box from the front, spine and top" width="540" height="648" loading="lazy"><span>{g["title"]} <span class="folio">{g["page"]}</span></span></a>'
+        f'          <a href="{game_url(g)}"><img src="special-features/assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box art" width="540" height="648" loading="lazy"><span>{g["title"]} <span class="folio">{g["page"]}</span></span></a>'
         for g in line)
 
     return fill(TEMPLATE.read_text(encoding="utf-8"), {

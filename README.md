@@ -52,7 +52,9 @@ Every game's story, card, byline, download buttons, Box Score table and hardware
 python3 build.py
 ```
 
-Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta` or `pre-release`. It sets the badge in the byline, the card's button and the Status row of the Box Score. Released and beta games get Play and download buttons; a pre-release game gets dashed "coming" buttons. Download buttons point to each repository's latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it.
+Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta` or `pre-release`. It sets the badge in the byline, the card's button and the Status row of the Box Score. Released and beta games get Play and download buttons; a pre-release game gets dashed "coming" buttons. Download buttons point to each repository's latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it. Its Accessibility sidebar (B2) lists every game with an `access` block, which names its color-blind and grayscale support.
+
+Each game page leads with the cover art and puts the box art at the top of the sidebar, captioned "<Game> cover art" and "<Game> box art". Both link to full-size PNGs for emulator front ends: `assets/<slug>/cover-art.png` (the box illustration) and `assets/<slug>/box-art.png` (the box front, from the Box Shelf renders). Replace those files when the art changes.
 
 To preview the site, serve this folder:
 
