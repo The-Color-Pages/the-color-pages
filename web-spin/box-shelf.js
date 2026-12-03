@@ -2,6 +2,8 @@
   "use strict";
 
   const base = new URL(".", document.currentScript.src);
+  // Carry the page's ?v= cache stamp to the stylesheet, so they update together.
+  const stamp = new URL(document.currentScript.src).search;
   const tag = "color-pages-shelf";
   if (!window.customElements || customElements.get(tag)) return;
   const games = [
@@ -81,7 +83,7 @@
         $("slot").hidden = true;
         $(".shelf").hidden = false;
       }, { once: true });
-      stylesheet.href = new URL("box-shelf.css", base).href;
+      stylesheet.href = new URL("box-shelf.css" + stamp, base).href;
       for (const game of games) {
         const button = document.createElement("button");
         button.type = "button";
