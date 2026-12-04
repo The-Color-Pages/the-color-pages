@@ -599,7 +599,9 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   margin: 0 0 .3em; padding-bottom: .4em; border-bottom: 1px solid var(--ink);
   font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-2);
 }
-.menu-wide .menu-panel a { padding: .5em 2px; }
+.menu-wide .menu-panel a { margin: 0 -8px; padding: .5em 8px; }
+/* The current page's bar sits in its own gutter, so it never covers the first letter. */
+.menu-wide .menu-panel a[aria-current="page"] { padding-left: 14px; font-weight: 800; }
 .menu-wide .menu-panel li + li a { border-top: 0; }
 .menu-note { margin-left: .4em; margin-right: auto; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
 
