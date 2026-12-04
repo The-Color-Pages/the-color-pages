@@ -49,13 +49,17 @@
     disconnectedCallback() { this.observer?.disconnect(); }
 
     build() {
+      // line="Special Features" shows one line's boxes only; without it the shelf holds every box.
+      const only = this.getAttribute("line");
+      this.games = only ? games.filter(game => (game.line || "Weekend Edition") === only) : games;
+      const heading = this.getAttribute("heading") || "The Box Shelf";
       const root = this.attachShadow({ mode: "open" });
       root.innerHTML = `
         <link rel="stylesheet">
         <slot></slot>
         <section class="shelf" aria-labelledby="shelf-heading" hidden>
           <div class="catalog">
-            <h2 id="shelf-heading">The Box Shelf</h2>
+            <h2 id="shelf-heading"></h2>
             <p class="intro">Choose a game to explore its box.</p>
             <div class="games" role="group" aria-label="Choose a game"></div>
             <details>
@@ -92,9 +96,10 @@
       }, { once: true });
       stylesheet.href = new URL("box-shelf.css" + stamp, base).href;
       let line;
-      for (const game of games) {
+      $("#shelf-heading").textContent = heading;
+      for (const game of this.games) {
         const group = game.line || "Weekend Edition";
-        if (group !== line) {
+        if (group !== line && !only) {
           line = group;
           const label = document.createElement("p");
           label.className = "line";
@@ -119,7 +124,7 @@
         this.stage.addEventListener(event, () => this.endDrag());
       }
       this.stage.addEventListener("keydown", event => this.key(event));
-      this.select(games[0]);
+      this.select(this.games[0]);
     }
 
     activate() {
@@ -150,7 +155,7 @@
         return li;
       }));
       this.shadowRoot.querySelectorAll("button.game").forEach((button, i) => {
-        button.setAttribute("aria-pressed", String(games[i] === game));
+        button.setAttribute("aria-pressed", String(this.games[i] === game));
       });
       if (this.inView) this.loadFaces();
     }

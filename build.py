@@ -32,8 +32,10 @@ MINI_TEMPLATE = ROOT / "src" / "mini.template.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i"}
-# Every game is released, in beta or in pre-release. Released and beta games can be played and downloaded.
-STATUS = {"released": "Released", "beta": "Beta", "pre-release": "Pre-release"}
+# Every game is released, in beta, in pre-release or coming soon. Released and beta games can be
+# played and downloaded; they are the only ones with a square in Today's Games. The rest are listed
+# in Around Town, with the beta games.
+STATUS = {"released": "Released", "beta": "Beta", "pre-release": "Pre-release", "coming-soon": "Coming soon"}
 
 
 def status(game):
@@ -43,7 +45,7 @@ def status(game):
 
 
 def playable(game):
-    return status(game) != "pre-release"
+    return status(game) in ("released", "beta")
 
 
 def version_of(*paths):
@@ -346,7 +348,8 @@ def card(game):
     href = game["play"] if playable(game) and game.get("play") else game_url(game)
     pill = {"released": '<span class="pill">Play</span>',
             "beta": '<span class="pill">Play the beta</span>',
-            "pre-release": '<span class="pill pill-soon">Pre-release</span>'}[status(game)]
+            "pre-release": '<span class="pill pill-soon">Pre-release</span>',
+            "coming-soon": '<span class="pill pill-soon">Coming soon</span>'}[status(game)]
     return f'''          <a class="game-card card-{ink}" href="{attr(href)}">
             <span class="card-art" aria-hidden="true">
               {game["card"]["art"]}
@@ -461,20 +464,29 @@ def colophon(games, repos=False, game=None):
 
 
 def around_town(games, root=""):
-    """Games in beta are out and about: listed like events, with a way to play and a way to report back."""
+    """What's out and about: beta games, listed like events with a way to play and a way to report
+    back, then games in pre-release and games coming soon, which point to their pages."""
+    when = {"beta": "Open beta <span>·</span> Now playing",
+            "pre-release": "Pre-release <span>·</span> In the works",
+            "coming-soon": "Coming soon"}
     events = []
-    for g in games:
-        if status(g) != "beta":
-            continue
-        links = []
-        if g.get("play"):
-            links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
-        if g.get("repo"):
-            links.append(f'<a href="https://github.com/gastevens/{g["repo"]}/issues">Report a bug</a>')
-        events.append(f'''            <li class="event ev-{g["ink"]}">
-              <p class="event-when">Open beta <span>·</span> Now playing</p>
+    for kind in ("beta", "pre-release", "coming-soon"):
+        for g in (g for g in games if status(g) == kind):
+            if kind == "beta":
+                links = []
+                if g.get("play"):
+                    links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
+                if g.get("repo"):
+                    links.append(f'<a href="https://github.com/gastevens/{g["repo"]}/issues">Report a bug</a>')
+                text = (f'Version {g["version"]} of the {g["section"].lower()} game is in open beta. '
+                        f'Try it and tell the desk what breaks.')
+            else:
+                links = [f'<a href="{game_url(g, root)}">Read about it on {g["page"]}</a>']
+                text = g["card"]["blurb"]
+            events.append(f'''            <li class="event ev-{g["ink"]}">
+              <p class="event-when">{when[kind]}</p>
               <h4><a href="{game_url(g, root)}">{g["title"]}</a></h4>
-              <p>Version {g["version"]} of the {g["section"].lower()} game is in open beta. Try it and tell the desk what breaks.</p>
+              <p>{text}</p>
               <p class="links">{" · ".join(links)}</p>
             </li>''')
     if not events:
@@ -511,7 +523,7 @@ def nav(games, root, here=None, front=False, minis=None):
             </div>'''
 
     def note(g):
-        return {"released": "", "beta": "Beta", "pre-release": "Coming"}[status(g)]
+        return {"released": "", "beta": "Beta", "pre-release": "Coming", "coming-soon": "Coming"}[status(g)]
 
     main = [g for g in games if g.get("line") != "special"]
     special = [g for g in games if g.get("line") == "special"]
@@ -852,20 +864,21 @@ def special_features(data, games):
 {text}
       </div>
 
-      <color-pages-special-shelf id="special-features">
+      <color-pages-shelf id="special-features" line="Special Features" heading="The Special Features Shelf">
         <section aria-label="Special Features boxes">
           <div class="sf-stills">
 {stills}
           </div>
         </section>
-      </color-pages-special-shelf>
+      </color-pages-shelf>
 
       <section class="sf-stories" aria-label="Special Features games">
 {chr(10).join(stories)}
       </section>'''
-    v = version_of("special-features/box-shelf.js", "special-features/box-shelf.css")
+    # The same shelf as the front page, showing this line's boxes only.
+    v = version_of("web-spin/box-shelf.js", "web-spin/box-shelf.css")
     return page(games, root, "special-features/", "Special Features", re.sub(r"<[^>]+>", "", sf["deck"]),
-                "Special Features", main, f'  <script src="box-shelf.js?v={v}" defer></script>')
+                "Special Features", main, f'  <script src="../web-spin/box-shelf.js?v={v}" defer></script>')
 
 
 def minis_index(data, games):
@@ -976,7 +989,7 @@ def build_front(data):
         # The share image shows the main shelf's boxes only.
         "all_titles": attr(", ".join(g["title"] for g in games if g.get("line") != "special")),
         "nav": nav(games, "", None, front=True, minis=data["minis"]),
-        "cards": "\n\n".join(card(g) for g in games),
+        "cards": "\n\n".join(card(g) for g in games if playable(g)),
         "index": "\n".join(f'            <li><a href="{attr(u)}">{t}</a><span>{p}</span></li>' for u, t, p in index),
         "around_town": around_town(games),
         "stories": front_stories(games),

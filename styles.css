@@ -255,7 +255,7 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 }
 .game-card:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 .card-art {
-  display: grid; place-items: center; height: 78px; border-bottom: 1px solid var(--ink);
+  display: grid; place-items: center; height: 92px; border-bottom: 1px solid var(--ink);
   background-image: radial-gradient(rgba(22, 22, 22, .12) 1.2px, transparent 1.4px); background-size: 7px 7px;
 }
 /* Each card takes its game's box ink: cyan, magenta, yellow, black, orange and indigo. */
@@ -363,8 +363,8 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 .feature-game a { text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 .supplement, .scores, .load { padding: 28px 0; border-top: 3px double var(--rule); }
-color-pages-shelf, color-pages-special-shelf { display: block; }
-color-pages-shelf > a, color-pages-special-shelf > a { display: block; padding: 34px 0; border-top: 3px double var(--rule); font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
+color-pages-shelf { display: block; }
+color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double var(--rule); font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
 .supplement {
   background-image: radial-gradient(rgba(0, 174, 239, .12) 1.2px, transparent 1.4px);
   background-size: 9px 9px; margin: 0 -28px; padding-left: 28px; padding-right: 28px;
@@ -575,7 +575,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 /* Special Features section */
 .sf-intro { max-width: 680px; margin: 0 auto 10px; }
 .sf-intro p:first-child::first-letter { font-family: var(--display); font-weight: 900; font-size: 3.2em; line-height: .8; float: left; padding: .08em .1em 0 0; text-shadow: 3px 3px 0 var(--o); }
-color-pages-special-shelf { padding-top: 10px; }
+#special-features { padding-top: 10px; }
 .sf-stills { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: 28px; padding: 20px 0; }
 .sf-stills figure { margin: 0; text-align: center; }
 .sf-stories { border-top: 3px double var(--rule); }
