@@ -92,22 +92,18 @@
         </div>
       </section>
 
-      <!-- BOX SHELF -->
-      <color-pages-shelf id="box-shelf">
-        <a href="./web-spin/index.html">Explore the game boxes</a>
-      </color-pages-shelf>
+      <!-- THE COLLECTION: every box on one shelf, then the minis -->
+      <section class="collection" aria-label="Every game">
+        <color-pages-shelf id="box-shelf">
+          <a href="./web-spin/index.html">Explore the game boxes</a>
+        </color-pages-shelf>
 
-      <!-- SPECIAL FEATURES: a teaser for its own section -->
-      <section class="sf-teaser" id="special-features" aria-labelledby="sf-teaser-hed">
-        <header class="section-head">
-          <p class="section-label"><span class="kicker k-k line-sf">Special Features</span> <span class="folio">Section S</span></p>
-          <h2 class="hed hed-lg" id="sf-teaser-hed"><a href="special-features/">{{sf_headline}}</a></h2>
-          <p class="deck">{{sf_deck}}</p>
-        </header>
-        <div class="sf-boxes">
-{{sf_boxes}}
+        <div class="more-games" id="more-games">
+          <h2 class="rail-hed">More Games <span class="folio">The Minis, Section N</span></h2>
+          <div class="more-grid">
+{{more_games}}
+          </div>
         </div>
-        <p class="jump jump-c"><a href="special-features/">Turn the boxes over in Special Features, S1</a></p>
       </section>
 
     </main>

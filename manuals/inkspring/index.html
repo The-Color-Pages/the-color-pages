@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=0f5b176a7d">
+  <link rel="stylesheet" href="../../styles.css?v=e0066033af">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -47,45 +47,42 @@
 
       <nav class="sections" aria-label="Sections">
         <a href="../../">Front Page</a>
-        <details class="menu">
+        <details class="menu menu-wide">
           <summary>Games</summary>
           <div class="menu-panel">
-            <ul>
-              <li><a href="../../games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
-              <li><a href="../../games/inkspring/">Inkspring <span class="folio">A2</span></a></li>
-              <li><a href="../../games/honey-tilt/">Honey Tilt <span class="folio">A3</span></a></li>
-              <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="folio">A4</span></a></li>
-              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
-              <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
-            </ul>
+            <div class="menu-col">
+              <p class="menu-hed">Cartridges</p>
+              <ul>
+                <li><a href="../../games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
+                <li><a href="../../games/inkspring/">Inkspring <span class="folio">A2</span></a></li>
+                <li><a href="../../games/honey-tilt/">Honey Tilt <span class="menu-note">Beta</span> <span class="folio">A3</span></a></li>
+                <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="menu-note">Coming</span> <span class="folio">A4</span></a></li>
+              </ul>
+            </div>
+            <div class="menu-col">
+              <p class="menu-hed">Special Features</p>
+              <ul>
+                <li><a href="../../games/excitebird/">Excitebird <span class="menu-note">Coming</span> <span class="folio">A5</span></a></li>
+                <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="menu-note">Coming</span> <span class="folio">A6</span></a></li>
+                <li><a href="../../special-features/">The section <span class="folio">S1</span></a></li>
+              </ul>
+            </div>
+            <div class="menu-col">
+              <p class="menu-hed">Minis</p>
+              <ul>
+                <li><a href="../../minis/minesweeper/">Minesweeper <span class="folio">N1</span></a></li>
+                <li><a href="../../minis/block-run/">Block Run <span class="folio">N2</span></a></li>
+                <li><a href="../../minis/prism-ski/">Prism Ski <span class="folio">N3</span></a></li>
+                <li><a href="../../minis/free-cell/">Free Cell <span class="folio">N4</span></a></li>
+                <li><a href="../../minis/mahjong/">Mahjong <span class="folio">N5</span></a></li>
+                <li><a href="../../minis/">All the minis <span class="folio">N</span></a></li>
+              </ul>
+            </div>
           </div>
         </details>
         <a href="../../#feature">Weekend Feature</a>
         <a href="../../#scores">Box Scores</a>
-        <details class="menu is-here">
-          <summary>Box Shelf</summary>
-          <div class="menu-panel">
-            <ul>
-              <li><a href="../../#box-shelf">Turn the boxes <span class="folio">C2</span></a></li>
-              <li><a href="../../manuals/">All the manuals <span class="folio">M</span></a></li>
-              <li><a href="../../manuals/prism/">Prism Sudoku manual <span class="folio">M1</span></a></li>
-              <li><a href="../../manuals/inkspring/" aria-current="page">Inkspring manual <span class="folio">M2</span></a></li>
-              <li><a href="../../manuals/honey-tilt/">Honey Tilt manual <span class="folio">M3</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="menu">
-          <summary>Special Features</summary>
-          <div class="menu-panel">
-            <ul>
-              <li><a href="../../special-features/">The section <span class="folio">S1</span></a></li>
-              <li><a href="../../special-features/#special-features">Turn the boxes <span class="folio">S1</span></a></li>
-              <li><a href="../../games/excitebird/">Excitebird <span class="folio">A5</span></a></li>
-              <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="folio">A6</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <a href="../../minis/">Minis</a>
+        <a href="../../manuals/">Manuals</a>
         <a href="../../play-on-hardware/">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
       </nav>

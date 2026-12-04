@@ -18,13 +18,20 @@
       facts: ["Eight hives — Bank eight different words in a hive to earn its medal.", "Pangram — Use all seven letters for a seven-point bonus."] },
     { slug: "cypher-grid-zero", title: "Cypher Grid Zero", ink: "#161616",
       back: "You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words. Lock the last entry into place while the sentry looks away.",
-      facts: ["Field Intel — Pause the patrols to read the clues and check crossings.", "Service hatches — Take a tunnel to reach the far side of a stone."] }
+      facts: ["Field Intel — Pause the patrols to read the clues and check crossings.", "Service hatches — Take a tunnel to reach the far side of a stone."] },
+    // The Special Features line shares the shelf. Its box files live with its section.
+    { slug: "excitebird", title: "Excitebird", ink: "#2e3192", line: "Special Features", dir: "../special-features/assets",
+      back: "Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.",
+      facts: ["Stage Tour — Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.", "Wing token — Catch a wing to glide. Each tap of A gives you another wingbeat."] },
+    { slug: "lefty-taxi", title: "Lefty Taxi", ink: "#f7941d", line: "Special Features", dir: "../special-features/assets",
+      back: "Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.",
+      facts: ["On the meter — Clock in for 75 seconds. Every delivery buys you more time.", "Close call — Slip past oncoming traffic for a three-dollar bonus."] }
   ];
   const faces = [
     ["front", "front"], ["back", "back"], ["side left", "spine-left"],
     ["side right", "spine-right"], ["end top", "top"], ["end bottom", "bottom"]
   ];
-  const imageURL = (game, face) => new URL(`assets/${game.slug}/${face}.webp`, base).href;
+  const imageURL = (game, face) => new URL(`${game.dir || "assets"}/${game.slug}/${face}.webp`, base).href;
   const defaultYaw = 23, defaultPitch = -14;
   const clampPitch = value => Math.max(-90, Math.min(90, value));
 
@@ -42,13 +49,17 @@
     disconnectedCallback() { this.observer?.disconnect(); }
 
     build() {
+      // line="Special Features" shows one line's boxes only; without it the shelf holds every box.
+      const only = this.getAttribute("line");
+      this.games = only ? games.filter(game => (game.line || "Weekend Edition") === only) : games;
+      const heading = this.getAttribute("heading") || "The Box Shelf";
       const root = this.attachShadow({ mode: "open" });
       root.innerHTML = `
         <link rel="stylesheet">
         <slot></slot>
         <section class="shelf" aria-labelledby="shelf-heading" hidden>
           <div class="catalog">
-            <h2 id="shelf-heading">The Box Shelf</h2>
+            <h2 id="shelf-heading"></h2>
             <p class="intro">Choose a game to explore its box.</p>
             <div class="games" role="group" aria-label="Choose a game"></div>
             <details>
@@ -84,7 +95,17 @@
         $(".shelf").hidden = false;
       }, { once: true });
       stylesheet.href = new URL("box-shelf.css" + stamp, base).href;
-      for (const game of games) {
+      let line;
+      $("#shelf-heading").textContent = heading;
+      for (const game of this.games) {
+        const group = game.line || "Weekend Edition";
+        if (group !== line && !only) {
+          line = group;
+          const label = document.createElement("p");
+          label.className = "line";
+          label.textContent = group;
+          $(".games").append(label);
+        }
         const button = document.createElement("button");
         button.type = "button";
         button.className = "game";
@@ -103,7 +124,7 @@
         this.stage.addEventListener(event, () => this.endDrag());
       }
       this.stage.addEventListener("keydown", event => this.key(event));
-      this.select(games[0]);
+      this.select(this.games[0]);
     }
 
     activate() {
@@ -133,8 +154,8 @@
         li.textContent = fact;
         return li;
       }));
-      this.shadowRoot.querySelectorAll(".game").forEach((button, i) => {
-        button.setAttribute("aria-pressed", String(games[i] === game));
+      this.shadowRoot.querySelectorAll("button.game").forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(this.games[i] === game));
       });
       if (this.inView) this.loadFaces();
     }

@@ -32,8 +32,10 @@ MINI_TEMPLATE = ROOT / "src" / "mini.template.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i"}
-# Every game is released, in beta or in pre-release. Released and beta games can be played and downloaded.
-STATUS = {"released": "Released", "beta": "Beta", "pre-release": "Pre-release"}
+# Every game is released, in beta, in pre-release or coming soon. Released and beta games can be
+# played and downloaded; they are the only ones with a square in Today's Games. The rest are listed
+# in Around Town, with the beta games.
+STATUS = {"released": "Released", "beta": "Beta", "pre-release": "Pre-release", "coming-soon": "Coming soon"}
 
 
 def status(game):
@@ -43,7 +45,7 @@ def status(game):
 
 
 def playable(game):
-    return status(game) != "pre-release"
+    return status(game) in ("released", "beta")
 
 
 def version_of(*paths):
@@ -94,8 +96,9 @@ def downloads(game):
     return out
 
 
-def byline(game):
-    parts = ["From the Games Desk", "Game Boy Color"]
+def byline(game, system=True):
+    """The metadata line. The front page leaves out the system: every game here is for Game Boy Color."""
+    parts = ["From the Games Desk"] + (["Game Boy Color"] if system else [])
     if not playable(game):
         parts.append('<b class="stamp">Pre-release</b>')
     else:
@@ -150,6 +153,36 @@ def img(f, cls=None, lazy=True, root=""):
     loading = ' loading="lazy"' if lazy else ""
     return (f'<img class="{cls}" src="{attr(root + f["src"])}" width="{f["width"]}" height="{f["height"]}" '
             f'alt="{attr(f["alt"])}"{loading}>')
+
+
+def pairs_with_plate(game):
+    """A second gameplay capture shares the plate's frame, split down the middle, instead of
+    running as its own picture. Cover art and other smooth art keep their own slot."""
+    f = game["figure"]
+    return not f.get("smooth") and f["src"] != game["plate"]["src"]
+
+
+def plate_figure(game, label, root=""):
+    """The story's plate. With a second capture it is one frame cut in half, left and right,
+    captioned pane by pane, the way a newspaper runs two pictures in one slot."""
+    p, f = game["plate"], game["figure"]
+    frame = f"plate-frame{FRAME[game['ink']]}"
+    if not pairs_with_plate(game):
+        return f'''<figure class="plate">
+          <div class="{frame}">
+            {img(p, root=root)}
+          </div>
+          <figcaption><span class="cap-label">{label}</span> {p["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
+        </figure>'''
+    return f'''<figure class="plate">
+          <div class="{frame}">
+            <div class="split split-2">
+              {img(p, root=root)}
+              {img(f, root=root)}
+            </div>
+          </div>
+          <figcaption class="cap-panes"><span class="cap-label">{label}</span> <b>Left:</b> {p["caption"]} <b>Right:</b> {f["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
+        </figure>'''
 
 
 def line_mark(game):
@@ -221,40 +254,64 @@ def release_news(game, root=""):
     return "\n".join(out)
 
 
-def story(game, plate_no):
+def story(game, plate_no, layout="lead"):
+    """A front-page story. The front prints news, not a store: the only links are the ones in the
+    copy and the jump to the game's page. Play and download buttons live on the game pages.
+
+    Layouts vary down the page the way a newspaper's do:
+      lead    picture, story, then a sidebar with the game's key
+      mirror  story first, picture on the right, sidebar last
+      half    half a row: the picture above the headline, no sidebar
+      thumb   half a row: headline and copy, with a small picture to the right"""
     ink = game["ink"]
     copy = release_news(game) or (paragraphs(lede(game)) + "\n            " + jump(game))
+    top = f'''<p class="story-top"><span class="kickers">{line_mark(game)}<span class="kicker k-{ink}">{game["section"]}</span></span><a class="folio" href="{game_url(game)}">Page {game["page"]}</a></p>'''
+    hed_size = "hed-lg" if layout in ("lead", "mirror") else "hed-md"
+    head = f'''{top}
+          <h2 class="hed {hed_size}" id="{game["slug"]}-hed"><a href="{game_url(game)}">{game["headline"]}</a></h2>
+          <p class="deck">{game["deck"]}</p>
+          <p class="byline">{byline(game, system=False)}</p>'''
+    plate = plate_figure(game, f"Plate {plate_no}.")
+
+    if layout in ("half", "thumb"):
+        cls = "story-half" if layout == "half" else "story-half story-thumb"
+        if layout == "thumb":
+            p = game["plate"]
+            plate = f'''<figure class="thumb"><a href="{game_url(game)}" tabindex="-1">{img(p)}</a><figcaption>{p["caption"]}</figcaption></figure>'''
+        return f'''      <!-- {game["page"]} {game["title"].upper()} -->
+        <article class="{cls} sec-{ink}" id="{game["slug"]}" aria-labelledby="{game["slug"]}-hed">
+          {plate}
+          <div class="story">
+          {head}
+          <div class="copy">
+{copy}
+          </div>
+          </div>
+        </article>'''
+
     keys = "\n".join(
         f'              <li><span class="tile t-{tone}">{mark}</span><span>{text}</span></li>'
         for mark, tone, text in game["keybox"]["rows"])
-    p, f = game["plate"], game["figure"]
-    return f'''      <!-- {game["page"]} {game["title"].upper()} -->
-      <section class="story-row sec-{ink}" id="{game["slug"]}" aria-labelledby="{game["slug"]}-hed">
-        <figure class="plate">
-          <div class="plate-frame{FRAME[ink]}">
-            {img(p)}
-          </div>
-          <figcaption><span class="cap-label">Plate {plate_no}.</span> {p["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
-        </figure>
-
-        <article class="story">
-          <p class="story-top"><span class="kickers">{line_mark(game)}<span class="kicker k-{ink}">{game["section"]}</span></span><a class="folio" href="{game_url(game)}">Page {game["page"]}</a></p>
-          <h2 class="hed hed-lg" id="{game["slug"]}-hed"><a href="{game_url(game)}">{game["headline"]}</a></h2>
-          <p class="deck">{game["deck"]}</p>
-          <p class="byline">{byline(game)}</p>
-          <div class="copy cols-2">
-{copy}
-          </div>
-          <p class="actions">
-{actions(game)}
-          </p>
-        </article>
-
-        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
+    f = game["figure"]
+    side = "" if pairs_with_plate(game) else f'''
           <figure>
             {img(f)}
             <figcaption>{f["caption"]}</figcaption>
-          </figure>
+          </figure>'''
+    article = f'''<article class="story">
+          {head}
+          <div class="copy cols-2">
+{copy}
+          </div>
+        </article>'''
+    first, second = (plate, article) if layout == "lead" else (article, plate)
+    return f'''      <!-- {game["page"]} {game["title"].upper()} -->
+      <section class="story-row story-{layout} sec-{ink}" id="{game["slug"]}" aria-labelledby="{game["slug"]}-hed">
+        {first}
+
+        {second}
+
+        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">{side}
           <div class="clue-key">
             <h3>{game["keybox"]["title"]}</h3>
             <ul>
@@ -265,12 +322,34 @@ def story(game, plate_no):
       </section>'''
 
 
+def front_stories(games):
+    """Lay the front out like a paper: a lead, a mirrored second story, then the rest in pairs,
+    the first pair with pictures on top and the next with small pictures beside the copy."""
+    out, i, pair_no = [], 0, 0
+    for i, g in enumerate(games[:2]):
+        out.append(story(g, i + 1, "lead" if i == 0 else "mirror"))
+    rest = games[2:]
+    for j in range(0, len(rest), 2):
+        two = rest[j:j + 2]
+        if len(two) == 1:
+            out.append(story(two[0], j + 3, "lead"))
+            break
+        layout = "half" if pair_no % 2 == 0 else "thumb"
+        pair_no += 1
+        halves = "\n".join(story(g, j + 3 + k, layout) for k, g in enumerate(two))
+        out.append(f'''      <section class="story-pair">
+{halves}
+      </section>''')
+    return "\n\n".join(out)
+
+
 def card(game):
     ink = game["ink"]
     href = game["play"] if playable(game) and game.get("play") else game_url(game)
     pill = {"released": '<span class="pill">Play</span>',
             "beta": '<span class="pill">Play the beta</span>',
-            "pre-release": '<span class="pill pill-soon">Pre-release</span>'}[status(game)]
+            "pre-release": '<span class="pill pill-soon">Pre-release</span>',
+            "coming-soon": '<span class="pill pill-soon">Coming soon</span>'}[status(game)]
     return f'''          <a class="game-card card-{ink}" href="{attr(href)}">
             <span class="card-art" aria-hidden="true">
               {game["card"]["art"]}
@@ -385,20 +464,29 @@ def colophon(games, repos=False, game=None):
 
 
 def around_town(games, root=""):
-    """Games in beta are out and about: listed like events, with a way to play and a way to report back."""
+    """What's out and about: beta games, listed like events with a way to play and a way to report
+    back, then games in pre-release and games coming soon, which point to their pages."""
+    when = {"beta": "Open beta <span>·</span> Now playing",
+            "pre-release": "Pre-release <span>·</span> In the works",
+            "coming-soon": "Coming soon"}
     events = []
-    for g in games:
-        if status(g) != "beta":
-            continue
-        links = []
-        if g.get("play"):
-            links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
-        if g.get("repo"):
-            links.append(f'<a href="https://github.com/gastevens/{g["repo"]}/issues">Report a bug</a>')
-        events.append(f'''            <li class="event ev-{g["ink"]}">
-              <p class="event-when">Open beta <span>·</span> Now playing</p>
+    for kind in ("beta", "pre-release", "coming-soon"):
+        for g in (g for g in games if status(g) == kind):
+            if kind == "beta":
+                links = []
+                if g.get("play"):
+                    links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
+                if g.get("repo"):
+                    links.append(f'<a href="https://github.com/gastevens/{g["repo"]}/issues">Report a bug</a>')
+                text = (f'Version {g["version"]} of the {g["section"].lower()} game is in open beta. '
+                        f'Try it and tell the desk what breaks.')
+            else:
+                links = [f'<a href="{game_url(g, root)}">Read about it on {g["page"]}</a>']
+                text = g["card"]["blurb"]
+            events.append(f'''            <li class="event ev-{g["ink"]}">
+              <p class="event-when">{when[kind]}</p>
               <h4><a href="{game_url(g, root)}">{g["title"]}</a></h4>
-              <p>Version {g["version"]} of the {g["section"].lower()} game is in open beta. Try it and tell the desk what breaks.</p>
+              <p>{text}</p>
               <p class="links">{" · ".join(links)}</p>
             </li>''')
     if not events:
@@ -411,38 +499,53 @@ def around_town(games, root=""):
         </aside>'''
 
 
-def nav(games, root, here=None, front=False):
-    """The section bar under the press strip. Games, Box Shelf and Special Features open as menus
-    (details/summary, so they work by tap and keyboard without script); the rest are plain links.
-    `here` is the current page's path, marked with aria-current."""
-    def link(path, label, folio=""):
+MINIS = {}  # build() puts data["minis"] here so every page's Games menu can list them.
+
+
+def nav(games, root, here=None, front=False, minis=None):
+    """The section bar under the press strip. Every collection of games (the cartridges, the
+    Special Features line and the Minis) sits in one Games menu, laid out in columns like a
+    newspaper's games page. Boxes, manuals and hardware are reached from the bar or the paper. It is a details element, so tap, click and
+    keyboard all work without script. `here` is the current page's path, marked with aria-current."""
+    def link(path, label, folio="", note=""):
         current = ' aria-current="page"' if path == here else ""
         tail = f' <span class="folio">{folio}</span>' if folio else ""
-        return f'<a href="{attr(root + path or "./")}"{current}>{label}{tail}</a>'
+        extra = f' <span class="menu-note">{note}</span>' if note else ""
+        return f'<a href="{attr(root + path or "./")}"{current}>{label}{extra}{tail}</a>'
 
-    def menu(name, items):
-        active = " is-here" if any(path == here for path, *_ in items) else ""
-        rows = "\n".join(f"              <li>{link(*item)}</li>" for item in items)
-        return f'''        <details class="menu{active}">
-          <summary>{name}</summary>
-          <div class="menu-panel">
-            <ul>
+    def column(title, items):
+        rows = "\n".join(f"                <li>{link(*item)}</li>" for item in items)
+        return f'''            <div class="menu-col">
+              <p class="menu-hed">{title}</p>
+              <ul>
 {rows}
-            </ul>
+              </ul>
+            </div>'''
+
+    def note(g):
+        return {"released": "", "beta": "Beta", "pre-release": "Coming", "coming-soon": "Coming"}[status(g)]
+
+    main = [g for g in games if g.get("line") != "special"]
+    special = [g for g in games if g.get("line") == "special"]
+    minis = minis or MINIS.get("data")
+    cols = [column("Cartridges", [(f"games/{g['slug']}/", g["title"], g["page"], note(g)) for g in main]),
+            column("Special Features", [(f"games/{g['slug']}/", g["title"], g["page"], note(g)) for g in special]
+                   + [("special-features/", "The section", "S1")])]
+    if minis:
+        cols.append(column("Minis", [(f"minis/{m['slug']}/", m["title"], m["folio"]) for m in minis["items"]]
+                           + [("minis/", "All the minis", "N")]))
+    active = " is-here" if (here or "").startswith(("games/", "special-features/", "minis/")) else ""
+    games_menu = f'''        <details class="menu menu-wide{active}">
+          <summary>Games</summary>
+          <div class="menu-panel">
+{chr(10).join(cols)}
           </div>
         </details>'''
-
-    special = [g for g in games if g.get("line") == "special"]
     out = [] if front else [f"        {link('', 'Front Page')}"]
-    out.append(menu("Games", [(f"games/{g['slug']}/", g["title"], g["page"]) for g in games]))
+    out.append(games_menu)
     out.append(f"        {link('#feature', 'Weekend Feature')}")
     out.append(f"        {link('#scores', 'Box Scores')}")
-    out.append(menu("Box Shelf", [("#box-shelf", "Turn the boxes", "C2"), ("manuals/", "All the manuals", "M")]
-                    + [(f"manuals/{g['slug']}/", f"{g['title']} manual", manual_page_no(g)) for g in games if has_manual(g)]))
-    out.append(menu("Special Features", [("special-features/", "The section", "S1"),
-                                         ("special-features/#special-features", "Turn the boxes", "S1")]
-                    + [(f"games/{g['slug']}/", g["title"], g["page"]) for g in special]))
-    out.append(f"        {link('minis/', 'Minis')}")
+    out.append(f"        {link('manuals/', 'Manuals')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
     out.append('        <a href="https://github.com/gastevens">GitHub</a>')
     return "\n".join(out)
@@ -580,7 +683,7 @@ def game_page(game, games):
     prev_g, next_g = games[i - 1] if i else None, games[i + 1] if i + 1 < len(games) else None
     p, f, cover = game["plate"], game["figure"], game["cover"]
     # The cover art leads the page and the box art tops the sidebar. A sidebar figure that is the cover art is dropped.
-    side = "" if f["src"] == cover["src"] else f'''
+    side = "" if f["src"] == cover["src"] or pairs_with_plate(game) else f'''
           <figure>
             {img(f, root=root)}
             <figcaption>{f["caption"]}</figcaption>
@@ -599,12 +702,7 @@ def game_page(game, games):
             {img({**cover, "alt": f'{game["title"]} cover art'}, lazy=False, root=root, cls="art")}
             <figcaption><span class="cap-label">Plate 1.</span> {attr(game["title"])} cover art <a class="credit" href="{root}{art_png(game, "cover")}" download="{attr(game["title"])} cover art.png">PNG for emulators</a></figcaption>
           </figure>
-          <figure class="plate">
-            <div class="plate-frame{FRAME[ink]}">
-              {img(p, root=root)}
-            </div>
-            <figcaption><span class="cap-label">Plate 2.</span> {p["caption"]} <span class="credit">{p["credit"]}</span></figcaption>
-          </figure>
+          {plate_figure(game, "Plate 2.", root)}
         </div>
 
         <article class="story">
@@ -763,20 +861,21 @@ def special_features(data, games):
 {text}
       </div>
 
-      <color-pages-special-shelf id="special-features">
+      <color-pages-shelf id="special-features" line="Special Features" heading="The Special Features Shelf">
         <section aria-label="Special Features boxes">
           <div class="sf-stills">
 {stills}
           </div>
         </section>
-      </color-pages-special-shelf>
+      </color-pages-shelf>
 
       <section class="sf-stories" aria-label="Special Features games">
 {chr(10).join(stories)}
       </section>'''
-    v = version_of("special-features/box-shelf.js", "special-features/box-shelf.css")
+    # The same shelf as the front page, showing this line's boxes only.
+    v = version_of("web-spin/box-shelf.js", "web-spin/box-shelf.css")
     return page(games, root, "special-features/", "Special Features", re.sub(r"<[^>]+>", "", sf["deck"]),
-                "Special Features", main, f'  <script src="box-shelf.js?v={v}" defer></script>')
+                "Special Features", main, f'  <script src="../web-spin/box-shelf.js?v={v}" defer></script>')
 
 
 def minis_index(data, games):
@@ -862,10 +961,10 @@ def build_front(data):
     f = data["feature"]
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
     index += [("#feature", f["index_line"], f["page"]), ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
-              ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box, ready to turn over", "C2"),
+              ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box on one shelf", "C2"),
+              ("#more-games", "More games: the minis", "C3"),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
-              ("special-features/", data["special_features"]["index_line"], "S1"),
-              ("minis/", data["minis"]["index_line"], "N1")]
+              ("special-features/", data["special_features"]["index_line"], "S1")]
 
     titles = [g["title"] for g in released]
     meta = (f"The weekend games section, in full color. {words(titles)} are free games for Game Boy Color, "
@@ -875,28 +974,26 @@ def build_front(data):
     og = "The weekend games section, in full color: " + words(
         f"{g['section'].lower()}" for g in games) + ", for Game Boy Color."
 
-    sf = data["special_features"]
-    line = [g for g in games if g.get("line") == "special"]
-    teaser_boxes = "\n".join(
-        f'          <a href="{game_url(g)}"><img src="special-features/assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box art" width="540" height="648" loading="lazy"><span>{g["title"]} <span class="folio">{g["page"]}</span></span></a>'
-        for g in line)
+    more = "\n".join(f'''            <a class="more-game sec-{m["ink"]}" href="minis/{m["slug"]}/">
+              <img class="px" src="assets/minis/{m["slug"]}.png" width="160" height="144" alt="" loading="lazy">
+              <strong>{m["title"]}</strong>
+              <span>{m["headline"]}</span>
+            </a>''' for m in data["minis"]["items"])
 
     return fill(TEMPLATE.read_text(encoding="utf-8"), {
         "meta_description": attr(meta),
         "og_description": attr(og),
         # The share image shows the main shelf's boxes only.
         "all_titles": attr(", ".join(g["title"] for g in games if g.get("line") != "special")),
-        "nav": nav(games, "", None, front=True),
-        "cards": "\n\n".join(card(g) for g in games),
+        "nav": nav(games, "", None, front=True, minis=data["minis"]),
+        "cards": "\n\n".join(card(g) for g in games if playable(g)),
         "index": "\n".join(f'            <li><a href="{attr(u)}">{t}</a><span>{p}</span></li>' for u, t, p in index),
         "around_town": around_town(games),
-        "stories": "\n\n".join(story(g, i + 1) for i, g in enumerate(games)),
+        "stories": front_stories(games),
         "feature": feature(data, by_slug),
         "box_score_hed": "Every Cartridge, by the Numbers",
         "box_scores": "\n".join(box_score(g) for g in games),
-        "sf_headline": sf["headline"],
-        "sf_deck": sf["deck"],
-        "sf_boxes": teaser_boxes,
+        "more_games": more,
         "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
@@ -908,6 +1005,7 @@ def build():
     """Every generated page, as {path relative to ROOT: html}."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     games = data["games"]
+    MINIS["data"] = data["minis"]
     for g in games:
         # A game's version and release date follow its latest GitHub release once it has one.
         r = latest_release(g)

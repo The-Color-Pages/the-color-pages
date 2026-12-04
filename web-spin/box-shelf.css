@@ -17,17 +17,22 @@ button:focus-visible, summary:focus-visible, .stage:focus-visible {
 }
 .shelf {
   padding: clamp(1rem, 3vw, 2rem) 0;
-  border-top: 4px double var(--shelf-ink);
+  border-top: 3px double var(--shelf-ink);
   display: grid; grid-template-columns: minmax(13rem, .84fr) minmax(0, 1.35fr);
   gap: clamp(1.25rem, 4vw, 3.5rem);
 }
-h2 { margin: 0; font: 900 clamp(2.3rem, 5vw, 4rem)/1.02 var(--shelf-display); letter-spacing: -.045em; }
-.intro { margin: .65rem 0 1.25rem; font-size: 1.06rem; }
-.games { display: grid; border-top: 1px solid var(--shelf-ink); }
+h2 { margin: 0; font: 900 clamp(1.8rem, 3.4vw, 2.6rem)/1.02 var(--shelf-display); letter-spacing: -.03em; }
+.intro { margin: .5rem 0 1rem; font-size: .95rem; }
+.line {
+  margin: .9rem 0 0; padding: 0 0 .35rem; border-bottom: 1px solid var(--shelf-ink);
+  font: 800 .68rem/1.2 var(--shelf-sans); text-transform: uppercase; letter-spacing: .16em;
+}
+.line:first-child { margin-top: 0; }
+.games { display: grid; }
 .game {
   display: flex; gap: .75rem; align-items: center; text-align: left;
-  border: 0; border-bottom: 1px solid var(--shelf-rule); padding: .72rem .38rem;
-  background: transparent; font: 700 clamp(1.08rem, 2.1vw, 1.32rem)/1.15 var(--shelf-display);
+  border: 0; border-bottom: 1px solid var(--shelf-rule); padding: .5rem .38rem;
+  background: transparent; font: 700 clamp(.98rem, 1.6vw, 1.1rem)/1.15 var(--shelf-display);
 }
 .game::before { content: ""; flex: 0 0 .65rem; height: .65rem; background: var(--game-ink); border: 1px solid #0002; }
 .game[aria-pressed="true"] { background: #16161609; }
@@ -36,7 +41,7 @@ h2 { margin: 0; font: 900 clamp(2.3rem, 5vw, 4rem)/1.02 var(--shelf-display); le
 figure, figcaption, .description { margin: 0; }
 .stage {
   position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
-  height: clamp(20.5rem, 42vw, 29.5rem); border: 1px solid var(--shelf-rule);
+  height: clamp(18rem, 36vw, 25rem); border: 1px solid var(--shelf-rule);
   background: radial-gradient(ellipse at 32% 24%, #f3f0e8, #e8e4d9 65%, #ded9cd);
 }
 .stage.ready { cursor: grab; touch-action: pan-y pinch-zoom; }
