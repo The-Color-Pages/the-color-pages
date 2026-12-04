@@ -396,6 +396,96 @@
           "alt": "A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call.",
           "caption": "“BOOM SHAKALAKA!” as Inkspring writes it (top) and as the speaker plays it (bottom)."
         }
+      },
+      {
+        "slug": "sudoku",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine&nbsp;Colors",
+        "deck": "A retired architect invented it, a Tokyo publisher named it and a judge in a bookshop sold it to the world’s newspapers. Prism Sudoku swaps its digits for ink.",
+        "byline": "From the Games Desk",
+        "index_line": "Sudoku, from Number Place to nine colors",
+        "hero": {
+          "src": "assets/prism/sane.gif", "width": 320, "height": 288,
+          "alt": "A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle.",
+          "caption": "Prism Sudoku in Sane mode turns away a duplicate, then accepts the last pieces of the puzzle."
+        }
+      },
+      {
+        "slug": "mahjong",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "The Dragon at the End of the Turtle: Mahjong Solitaire, From PLATO to Prism&nbsp;Sudoku",
+        "deck": "A paralyzed Stanford gymnast built the first mahjong solitaire one tap at a time with a mouth stick. It went on to Activision, Windows and the Game Boy, and now it’s a minigame in Prism Sudoku.",
+        "byline": "From the Games Desk",
+        "index_line": "Mahjong solitaire, from PLATO to Prism",
+        "hero": {
+          "src": "assets/minis/mahjong.png", "width": 160, "height": 144,
+          "alt": "Prism Sudoku's Mahjong minigame: thirty-six colored tiles stacked in three layers.",
+          "caption": "Prism Sudoku’s Mahjong: thirty-six tiles, three layers, one clock."
+        }
+      },
+      {
+        "slug": "skifree",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism&nbsp;Sudoku",
+        "deck": "A Microsoft programmer remade his college ski game to learn Windows, and a manager saw it over his shoulder. Thirty-five years later the monster still wins. Prism Ski is our letter to it.",
+        "byline": "From the Games Desk",
+        "index_line": "SkiFree and the slope inside Prism",
+        "hero": {
+          "src": "assets/prism/insane-prism-ski.gif", "width": 320, "height": 288,
+          "alt": "Prism Ski. A skier in red heads down a snowy slope between pine trees.",
+          "caption": "Prism Ski, the slope that opens when an Insane grid goes wrong."
+        }
+      },
+      {
+        "slug": "bomberman",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism&nbsp;Sudoku",
+        "deck": "A compiler demo from 1980 became the game every link cable was bought for. In Prism Sudoku’s link mode, a finished box drops a bomb that blasts a row and a column of your rival’s grid.",
+        "byline": "From the Games Desk",
+        "index_line": "Bomberman and Prism’s box bombs",
+        "hero": {
+          "src": "assets/prism/colors-board.png", "width": 160, "height": 144,
+          "alt": "A Prism Sudoku board of colored tiles.",
+          "caption": "In Prism Sudoku’s Link Time Attack, every finished box sends a bomb to the other board."
+        }
+      },
+      {
+        "slug": "spelling-bee",
+        "date": "2026-12-04",
+        "game": "honey-tilt",
+        "kicker": "Love Letters",
+        "headline": "Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball&nbsp;Table",
+        "deck": "A word for neighbors helping neighbors became a contest, a British newspaper puzzle became a honeycomb, and millions of people now start the day hunting the pangram. Honey Tilt makes you hit the letters.",
+        "byline": "From the Games Desk",
+        "index_line": "The Spelling Bee and Honey Tilt",
+        "hero": {
+          "src": "assets/honey-tilt/bank-shot.gif", "width": 480, "height": 432,
+          "alt": "A Honey Tilt table. The ball hits the B, A and L bumpers, then a shot into the red BANK cup scores the word BALL.",
+          "caption": "Honey Tilt banks BALL, one bumper at a time."
+        }
+      },
+      {
+        "slug": "pinball",
+        "date": "2026-12-04",
+        "game": "honey-tilt",
+        "kicker": "Love Letters",
+        "headline": "Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a&nbsp;Pocket",
+        "deck": "A Game Boy table where the alligator eats your ball, a Sonic game where Sonic is the ball, and a pinball machine Microsoft asked for instead of a shooter. Honey Tilt turns pinball’s oldest foul into its best move.",
+        "byline": "From the Games Desk",
+        "index_line": "Pinball on small screens, and Honey Tilt",
+        "hero": {
+          "src": "assets/honey-tilt/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+          "alt": "Honey Tilt cover art.",
+          "caption": "Honey Tilt, a word game on a pinball table."
+        }
       }
     ],
     "sidebar": {
