@@ -6,6 +6,7 @@
   manuals/index.html             the Manuals section front
   manuals/<slug>/index.html      each game's manual (M1, M2, ...), from data/manuals/<slug>.html
   special-features/index.html    the Special Features section, with its box shelf
+  features/index.html           every Weekend Feature, newest first
   features/<slug>/index.html     each Weekend Feature, from `feature.stories` and data/features/<slug>.html; B1 shows the latest
   minis/index.html               the Minis section front (N), from `minis` in data/games.json
   minis/<slug>/index.html        a browser player for each mini, from src/mini.template.html
@@ -423,6 +424,7 @@ def feature_story(f, game, shown):
             <div class="copy">
               {(chr(10) + "              ").join(lede)}
               <p class="jump"><a href="{feature_url(f)}">Continued in the Weekend Feature<span class="visually-hidden">: {attr(re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"]))}</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
             </div>
           </div>
         </div>'''
@@ -484,7 +486,7 @@ def feature_page(data, games, story):
       </article>
 
       <nav class="turn" aria-label="Turn the page">
-        <a class="turn-prev" href="{root}#feature">Back to the front page</a>
+        <a class="turn-prev" href="{root}features/">All the Weekend Features</a>
         <a class="turn-next" href="{game_url(game, root)}">{game["title"]} <span class="folio">{game["page"]}</span></a>
       </nav>'''
     return page(games, root, feature_url(f), plain, re.sub(r"<[^>]+>", "", f["deck"]),
@@ -563,6 +565,36 @@ def around_town(games, root=""):
 MINIS = {}  # build() puts data["minis"] here so every page's Games menu can list them.
 
 
+def features_index(data, games):
+    """features/: every Weekend Feature, newest first, so past stories stay easy to find after B1 moves on."""
+    root = "../"
+    by_slug = {g["slug"]: g for g in games}
+    sec = data["feature"]
+    stories = list(reversed(sec["stories"]))
+    stories.sort(key=lambda x: x["date"], reverse=True)
+    entries = []
+    for f in stories:
+        g = by_slug[f["game"]]
+        hero = f["hero"]
+        entries.append(f'''          <article class="m-entry fa-entry sec-{g["ink"]}">
+            <a class="fa-thumb" href="{f["slug"]}/" tabindex="-1" aria-hidden="true">{img({**hero, "alt": ""}, root=root)}</a>
+            <p class="kickers"><span class="kicker k-{g["ink"]}">{f["kicker"]}</span></p>
+            <h2 class="hed hed-sm"><a href="{f["slug"]}/">{f["headline"]}</a></h2>
+            <p class="fa-deck">{f["deck"]}</p>
+            <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>About <a href="{game_url(g, root)}">{g["title"]}</a></p>
+          </article>''')
+    main = f'''      <header class="section-head">
+        <p class="section-label">{sec["label"]} <span class="folio">Section B</span></p>
+        <h1 class="hed hed-xl">Every Weekend Feature</h1>
+        <p class="deck">Our love letters to the games, puzzles and papers behind the ones on this shelf, newest first. The front page shows one at random; here are all {number(len(stories))}.</p>
+      </header>
+      <section class="m-grid fa-grid" aria-label="Weekend Features">
+{chr(10).join(entries)}
+      </section>'''
+    return page(games, root, "features/", "Every Weekend Feature",
+                "Every Weekend Feature in The Color Pages, newest first.", f"Section B <span>·</span> {sec['label']}", main)
+
+
 def nav(games, root, here=None, front=False, minis=None):
     """The section bar under the press strip. Every collection of games (the cartridges, the
     Special Features line and the Minis) sits in one Games menu, laid out in columns like a
@@ -604,7 +636,7 @@ def nav(games, root, here=None, front=False, minis=None):
         </details>'''
     out = [] if front else [f"        {link('', 'Front Page')}"]
     out.append(games_menu)
-    out.append(f"        {link('#feature', 'Weekend Feature')}")
+    out.append(f"        {link('features/', 'Weekend Features')}")
     out.append(f"        {link('#scores', 'Box Scores')}")
     out.append(f"        {link('manuals/', 'Manuals')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
@@ -1080,6 +1112,7 @@ def build():
     pages["special-features/index.html"] = special_features(data, games)
     pages["play-on-hardware/index.html"] = hardware_page(games)
     pages["minis/index.html"] = minis_index(data, games)
+    pages["features/index.html"] = features_index(data, games)
     for story in data["feature"]["stories"]:
         pages[f"features/{story['slug']}/index.html"] = feature_page(data, games, story)
     for item in data["minis"]["items"]:
