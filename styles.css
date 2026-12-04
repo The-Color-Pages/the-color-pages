@@ -840,6 +840,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf {
   --h: 220px; --w: calc(var(--h) * 96 / 122); --d: calc(var(--h) * 20 / 122);
   --board: 14px; margin-top: 18px;
+  /* Each box is drawn at --H and scaled down to --h on the shelf, so it stays sharp when it comes out. */
+  --H: 400px; --W: calc(var(--H) * 96 / 122); --D: calc(var(--H) * 20 / 122); --k: calc(var(--h) / var(--H));
 }
 .shelf-row {
   position: relative; display: flex; justify-content: center; align-items: flex-end;
@@ -860,21 +862,21 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 }
 .shelf-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .carton {
-  position: absolute; top: 0; left: 50%; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
-  transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--w) / -2)) rotateY(90deg);
+  position: absolute; top: calc((var(--h) - var(--H)) / 2); left: 50%; width: var(--W); height: var(--H); margin-left: calc(var(--W) / -2);
+  transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--w) / -2)) rotateY(90deg) scale3d(var(--k), var(--k), var(--k));
 }
 .face { position: absolute; display: block; top: 0; left: 0; margin: 0; background: var(--box); backface-visibility: hidden; }
 img.face { object-fit: fill; }
-.f-front, .f-back { width: var(--w); height: var(--h); }
-.f-front { transform: translateZ(calc(var(--d) / 2)); }
-.f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.f-left, .f-right { width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); }
-.f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
-.f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
-.f-top, .f-bottom { width: var(--w); height: var(--d); top: calc((var(--h) - var(--d)) / 2); }
-.f-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
-.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
-.shelf-box:hover .carton:not([style]) { transform: translate3d(0, -3px, calc(var(--w) / -2 + 10px)) rotateY(90deg); }
+.f-front, .f-back { width: var(--W); height: var(--H); }
+.f-front { transform: translateZ(calc(var(--D) / 2)); }
+.f-back { transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); }
+.f-left, .f-right { width: var(--D); height: var(--H); left: calc((var(--W) - var(--D)) / 2); }
+.f-left { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+.f-right { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); }
+.f-top, .f-bottom { width: var(--W); height: var(--D); top: calc((var(--H) - var(--D)) / 2); }
+.f-top { transform: rotateX(90deg) translateZ(calc(var(--H) / 2)); }
+.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--H) / 2)); }
+.shelf-box:hover .carton:not([style]) { transform: translate3d(0, -3px, calc(var(--w) / -2 + 10px)) rotateY(90deg) scale3d(var(--k), var(--k), var(--k)); }
 .carton { transition: transform .18s ease; pointer-events: none; }
 /* Clicks go to the spine's own button; a box that is out takes clicks wherever it's drawn. */
 .is-out .carton { pointer-events: auto; }
@@ -895,6 +897,10 @@ img.face { object-fit: fill; }
   .shelf { --h: 128px; --board: 10px; }
   .shelf-row { perspective: 900px; }
 }
+/* While a box is out, everything else on the shelf drops out of focus. */
+.shelf-slot, .bookend, .board-top, .board-edge, .shelf-sec .section-head { transition: filter .5s ease, opacity .5s ease; }
+.is-inspecting .shelf-slot:not(.is-out), .is-inspecting .bookend, .is-inspecting .board-top, .is-inspecting .board-edge { filter: blur(3px); }
+.shelf-sec.is-inspecting .section-head { filter: blur(2px); opacity: .55; }
 @media (prefers-reduced-motion: reduce) {
   .carton { transition: none; }
 }
