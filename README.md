@@ -6,7 +6,7 @@ The weekend games section, in full color. A small newspaper of free Game Boy Col
 
 | Game | Status | Version | Play | Source |
 | --- | --- | --- | --- | --- |
-| Prism Sudoku | Released | 3.1 | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
+| Prism Sudoku | Released | 3.2 | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
 | Inkspring | Released | 1.10.0 | [In your browser](https://gastevens.github.io/your-inkspring/) | [your-inkspring](https://github.com/gastevens/your-inkspring) |
 | Honey Tilt | Beta | 1.0.0 | [In your browser](https://gastevens.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/gastevens/your-honey-tilt) |
 | Cypher Grid Zero | Pre-release | In development | Not yet | Not public yet |
@@ -27,7 +27,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
 | Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
 
-The front page prints the opening of each game's story, its lede, and ends it with a jump line ("Continued on A3") to the game's own page. `lede` in a game's entry sets how many paragraphs make the front; it defaults to two. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
+The front page reports the news: for a game with a GitHub release, its story prints the latest release notes' opening line and first three items, then a jump line ("Full release notes on A1") to the notes on the game's page. A game with no release yet prints the opening of its story, its lede, and a "Continued on A3" jump instead. `lede` in a game's entry sets how many paragraphs that lede has; it defaults to two. Once a game has a release, its version and release date on the site follow that release, and its .gbc and .pocket buttons link to the release's version-named files (for example `HoneyTilt-v1.0.0.gbc`) when the release has them. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
 
 Every guide link on the site goes to the game's manual, including README links inside release notes. Links to a game's repository appear only in its release notes, in its game page's footer and in the front page's footer. Games in beta are listed in the **Around Town** box under the cards.
 

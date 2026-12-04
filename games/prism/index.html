@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=56549a3b1b">
+  <link rel="stylesheet" href="../../styles.css?v=0f5b176a7d">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -110,7 +110,7 @@
           <p class="story-top"><span class="kickers"><span class="kicker k-c">Sudoku</span></span><span class="folio">Page A1</span></p>
           <h1 class="hed hed-xl" id="hed">Sudoku, Printed in Nine&nbsp;Colors</h1>
           <p class="deck">A remarkably less-cozy version of Sudoku, with head-to-head support.</p>
-          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 3.1 <span>·</span> Released December 2, 2026</p>
+          <p class="byline">From the Games Desk <span>·</span> Game Boy Color <span>·</span> Version 3.2 <span>·</span> Released December 3, 2026</p>
           <div class="copy cols-2">
             <p class="dropcap">The rules are the ones you learned at the breakfast table. Fill each row, column and outlined 3×3 box with all nine pieces, once each. The difference is what the pieces are. Play with nine colors, nine numbers or nine symbols, and switch whenever you like.</p>
             <p>There are 160 puzzles in five books, every one open from the start. New profiles begin in <strong>Starter</strong>, thirty-two gentle grids, then move on to Dawn, Tide, Ember and Nova. Press Up from Starter for the <strong>Daily</strong> puzzle, a fresh remix every day with streaks and best times.</p>
@@ -153,8 +153,8 @@
             <caption><span class="folio">A1</span> Prism Sudoku</caption>
             <tbody>
               <tr><th scope="row">Status</th><td>Released</td></tr>
-              <tr><th scope="row">Version</th><td>3.1</td></tr>
-              <tr><th scope="row">Released</th><td>December 2, 2026</td></tr>
+              <tr><th scope="row">Version</th><td>3.2</td></tr>
+              <tr><th scope="row">Released</th><td>December 3, 2026</td></tr>
               <tr><th scope="row">Modes</th><td>Classic, Time Attack, Daily and Link Time Attack</td></tr>
               <tr><th scope="row">Link cable</th><td>Link Time Attack for two</td></tr>
               <tr><th scope="row">Save</th><td>32 KiB battery save, four profiles</td></tr>
@@ -172,6 +172,49 @@
             <p class="section-label">From the Changelog</p>
             <h2 class="hed hed-md">Release Notes</h2>
           </header>
+          <details class="release" open>
+            <summary><span class="rel-tag">v3.2</span><span class="rel-date">December 3, 2026</span></summary>
+            <div class="rel-notes">
+<p>Prism Sudoku v3.2 makes the slopes busier and adds two card-table minigames to Insane. Saves from earlier versions carry over.</p>
+<h4>Choose your download</h4>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Where to play</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Prism-Sudoku-v3.gbc</code></td>
+<td>Open in a Game Boy Color emulator or load onto a compatible ModRetro Chromatic cartridge.</td>
+</tr>
+<tr>
+<td><code>Prism-Sudoku-v3.pocket</code></td>
+<td>Copy to the <code>GB Studio</code> folder on the microSD card. On Analogue Pocket, choose <strong>Tools → GB Studio → Play Creations</strong>.</td>
+</tr>
+<tr>
+<td><code>Prism-Sudoku-v3-notices.zip</code></td>
+<td>License and attribution notices for both builds.</td>
+</tr>
+</tbody>
+</table>
+<h4>New since v3.1</h4>
+<ul>
+<li><strong>Five minigames.</strong> A wrong Insane grid now rolls <strong>Block Run</strong>, <strong>Minesweeper</strong>, <strong>Prism Ski</strong>, <strong>Free Cell</strong> or <strong>Mahjong</strong>, each with a one-in-five chance. All five can be practised from the records page.</li>
+<li><strong>Prism Ski, expanded.</strong> Slalom gates, other skiers at their own pace (some straight down, some weaving), an <strong>A</strong>-button hop over pines and skiers, and ramps where the arrows do spins and flips for bonus meters. Ski between a gate's flags for 5 m, or clear a whole slalom run for 15 m more.</li>
+<li><strong>Free Cell.</strong> A short deck, Ace to 8 in four suits, across eight columns with four free cells. Send 3 cards home per unfinished or wrong box, against a clock of one minute plus six seconds per card.</li>
+<li><strong>Mahjong.</strong> 36 tiles in three layers, drawn as your own Sudoku pieces in your chosen display. Take 2 pairs per unfinished or wrong box. Every deal can be cleared, and a dead end shuffles the remaining tiles into a layout that can.</li>
+<li>Game Setup shows the version, <strong>V3.2</strong>.
+The Game Boy Color build cleared every puzzle in Sane and Insane in PyBoy, checked all 999 daily remixes and upgraded older saves. Automated players won and lost Free Cell, Mahjong and the new ski course and returned to the grid. Every Free Cell and Mahjong deal was checked offline: all Mahjong deals clear, and the solver found no Free Cell deal it could prove unwinnable. The Pocket build is made from the same source and was not re-run in a Pocket emulator for this release.</li>
+</ul>
+<img width="320" height="288" alt="insane-prism-ski" src="https://github.com/user-attachments/assets/c8924748-20f3-4bf6-8037-62859f188126" />
+<img width="320" height="288" alt="insane-countdown" src="https://github.com/user-attachments/assets/9493776d-bcb5-403a-8a55-2a9f611318ae" />
+<img width="320" height="288" alt="insane-block-run" src="https://github.com/user-attachments/assets/4663248e-b8ce-4ebe-a936-14c04693c4a7" />
+<img width="320" height="288" alt="sane" src="https://github.com/user-attachments/assets/7ed9a002-0935-49e1-a0ab-96204e3e7295" />
+            </div>
+            <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.2">v3.2 on GitHub</a></p>
+          </details>
           <details class="release" open>
             <summary><span class="rel-tag">v3.1 · Prism Sudoku v3.1</span><span class="rel-date">December 2, 2026</span></summary>
             <div class="rel-notes">
@@ -218,7 +261,7 @@
             </div>
             <p class="links"><a href="https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.1">v3.1 on GitHub</a></p>
           </details>
-          <details class="release" open>
+          <details class="release">
             <summary><span class="rel-tag">v3.0.1 · Prism Sudoku v3.0.1</span><span class="rel-date">November 29, 2026</span></summary>
             <div class="rel-notes">
 <p>In Insane mode, you can now see the drop that earns another chance. The completed row and final score stay on screen as the line clears. Landing the opening straight piece in the gap earns <strong>105 points</strong> against a goal of <strong>100</strong>. Your Sudoku countdown starts when the grid returns.</p>

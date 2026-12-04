@@ -438,6 +438,13 @@ td { font-weight: 500; }
 .jump a::after { content: " ›"; }
 .jump a:hover { background: var(--y); }
 .jump-c { text-align: center; margin-top: 22px; }
+/* Front-page release news: the latest notes' opening line and first items. */
+.rel-label { font-family: var(--sans); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--muted, #555); margin: 0 0 .5em; break-after: avoid; }
+.rel-items { list-style: none; margin: 0 0 .8em; padding: 0; }
+.rel-items li { position: relative; padding-left: 1.1em; margin: 0 0 .55em; break-inside: avoid; text-wrap: pretty; }
+.rel-items li::before { content: ""; position: absolute; left: 0; top: .55em; width: .5em; height: .5em; background: var(--sec, var(--m)); }
+.rel-items .rel-more { font-style: italic; }
+.rel-items .rel-more::before { background: none; border: 1px solid var(--sec, var(--m)); box-sizing: border-box; }
 .story .hed a, .sf-story .hed a, .sf-teaser .hed a, .m-entry .hed a { text-decoration: none; }
 .story .hed a:hover, .sf-story .hed a:hover, .sf-teaser .hed a:hover, .m-entry .hed a:hover { text-decoration: underline; text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 a.folio { text-decoration: none; }

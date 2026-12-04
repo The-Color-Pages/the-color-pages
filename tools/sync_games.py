@@ -124,7 +124,8 @@ def sync(game, md):
         notes = re.sub(r'<h[1-6] id="[^"]*">', lambda m: m.group(0)[:3] + ">", notes)
         notes = re.sub(r"<(/?)h([1-6])>", lambda m: f"<{m.group(1)}h{min(int(m.group(2)) + 2, 6)}>", notes)
         releases.append({"tag": r["tag_name"], "name": r["name"] or r["tag_name"], "date": r["published_at"][:10],
-                         "prerelease": r["prerelease"], "url": r["html_url"], "notes": notes})
+                         "prerelease": r["prerelease"], "url": r["html_url"],
+                         "assets": sorted(a["name"] for a in r.get("assets", [])), "notes": notes})
     releases.sort(key=lambda r: r["date"], reverse=True)
     (DATA / "releases").mkdir(exist_ok=True)
     (DATA / "releases" / f"{slug}.json").write_text(json.dumps(releases, indent=2, ensure_ascii=False) + "\n",

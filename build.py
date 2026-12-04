@@ -81,7 +81,11 @@ def downloads(game):
     for kind in ("gbc", "pocket"):
         asset = (game.get("release_assets") or {}).get(kind)
         main = (game.get("main_assets") or {}).get(kind)
-        if repo and asset and game.get("has_releases", True):
+        versioned = versioned_asset(game, kind)
+        if repo and versioned:
+            # The archive copy named for the release, e.g. HoneyTilt-v1.0.0.gbc, so a saved file keeps its version.
+            out[kind] = f"https://github.com/gastevens/{repo}/releases/download/{versioned[0]}/{versioned[1]}"
+        elif repo and asset and game.get("has_releases", True):
             out[kind] = f"https://github.com/gastevens/{repo}/releases/latest/download/{asset}"
         elif repo and main:
             out[kind] = f"https://github.com/gastevens/{repo}/raw/main/{main}"
@@ -167,9 +171,59 @@ def jump(game, root=""):
             f'<span class="visually-hidden">: {attr(game["title"])}</span></a></p>')
 
 
+def latest_release(game):
+    """The newest published, non-prerelease GitHub release, or None."""
+    rel = [r for r in releases_of(game) if not r["prerelease"]] if game.get("repo") else []
+    return rel[0] if rel else None
+
+
+def versioned_asset(game, kind):
+    """(tag, file) for the latest release's version-named ROM, e.g. ("v1.0.0", "HoneyTilt-v1.0.0.gbc")."""
+    r = latest_release(game)
+    if not r:
+        return None
+    for name in r.get("assets", []):
+        if name.endswith(f"-{r['tag']}.{kind}"):
+            return r["tag"], name
+    return None
+
+
+def first_sentence(item):
+    """A notes item cut to its bold lead and the sentence after it, so the front page stays a digest."""
+    m = re.match(r"(<strong>.*?</strong>\s*)?(.*?[.!?])(?=\s+[A-Z<]|\s*$)", item, re.S)
+    return (m.group(1) or "") + m.group(2) if m else item
+
+
+def release_news(game, root=""):
+    """The front page reports each game's latest release: the notes' opening line and first few items,
+    then a jump to the full notes on the game's page. Games with no release keep their story lede."""
+    r = latest_release(game)
+    if not r:
+        return None
+    notes = re.sub(r"<table>.*?</table>|<img[^>]*>", "", r["notes"], flags=re.S)
+    notes = re.sub(r"</?a\b[^>]*>", "", notes)  # links stay in the full notes on the game page
+    first = re.search(r"<p>(.*?)</p>", notes, re.S)
+    items = []
+    for ul in re.findall(r"<ul>(.*?)</ul>", notes, re.S):
+        items = [i.strip() for i in re.findall(r"<li>(.*?)</li>", ul, re.S)]
+        if items:
+            break
+    out = ['            <p class="rel-label">From the release notes</p>']
+    if first:
+        out.append(f'            <p class="dropcap">{first.group(1).strip()}</p>')
+    if items:
+        lis = "\n".join(f"              <li>{first_sentence(i)}</li>" for i in items[:3])
+        more = (f'\n              <li class="rel-more">{number(len(items) - 3).capitalize()} more '
+                f'in the full notes.</li>') if len(items) > 3 else ""
+        out.append(f'            <ul class="rel-items">\n{lis}{more}\n            </ul>')
+    out.append(f'            <p class="jump"><a href="{game_url(game, root)}#changelog">Full release notes on {game["page"]}'
+               f'<span class="visually-hidden">: {attr(game["title"])}</span></a></p>')
+    return "\n".join(out)
+
+
 def story(game, plate_no):
     ink = game["ink"]
-    copy = paragraphs(lede(game)) + "\n            " + jump(game)
+    copy = release_news(game) or (paragraphs(lede(game)) + "\n            " + jump(game))
     keys = "\n".join(
         f'              <li><span class="tile t-{tone}">{mark}</span><span>{text}</span></li>'
         for mark, tone, text in game["keybox"]["rows"])
@@ -854,6 +908,11 @@ def build():
     """Every generated page, as {path relative to ROOT: html}."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     games = data["games"]
+    for g in games:
+        # A game's version and release date follow its latest GitHub release once it has one.
+        r = latest_release(g)
+        if r:
+            g["version"], g["released"] = r["tag"].lstrip("v"), r["date"]
     pages = {"index.html": build_front(data)}
     for g in games:
         pages[f"games/{g['slug']}/index.html"] = game_page(g, games)
