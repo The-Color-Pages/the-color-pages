@@ -504,8 +504,8 @@ MINIS = {}  # build() puts data["minis"] here so every page's Games menu can lis
 
 def nav(games, root, here=None, front=False, minis=None):
     """The section bar under the press strip. Every collection of games (the cartridges, the
-    Special Features line, the Minis, the boxes and the manuals) sits in one Games menu, laid
-    out in columns like a newspaper's games page. It is a details element, so tap, click and
+    Special Features line and the Minis) sits in one Games menu, laid out in columns like a
+    newspaper's games page. Boxes, manuals and hardware are reached from the bar or the paper. It is a details element, so tap, click and
     keyboard all work without script. `here` is the current page's path, marked with aria-current."""
     def link(path, label, folio="", note=""):
         current = ' aria-current="page"' if path == here else ""
@@ -534,9 +534,6 @@ def nav(games, root, here=None, front=False, minis=None):
     if minis:
         cols.append(column("Minis", [(f"minis/{m['slug']}/", m["title"], m["folio"]) for m in minis["items"]]
                            + [("minis/", "All the minis", "N")]))
-    cols.append(column("Boxes and manuals", [("#box-shelf", "The Box Shelf", "C2"),
-                                              ("manuals/", "The manuals", "M"),
-                                              ("play-on-hardware/", "Play on hardware", "D1")]))
     active = " is-here" if (here or "").startswith(("games/", "special-features/", "minis/")) else ""
     games_menu = f'''        <details class="menu menu-wide{active}">
           <summary>Games</summary>

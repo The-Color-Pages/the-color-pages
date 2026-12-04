@@ -589,8 +589,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 /* ---------- One Games menu ----------
    Every collection in one panel, in columns, like a newspaper's games page. */
 .menu-wide .menu-panel {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 26px;
-  min-width: min(860px, calc(100vw - 40px)); padding: 16px 20px 18px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 26px;
+  min-width: min(680px, calc(100vw - 40px)); padding: 16px 20px 18px;
   top: 100%; left: 50%; transform: translateX(-50%);
 }
 /* The wide panel hangs from the whole section bar, centered, so it never runs off the page. */
