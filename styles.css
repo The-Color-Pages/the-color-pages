@@ -590,8 +590,11 @@ color-pages-special-shelf { padding-top: 10px; }
    Every collection in one panel, in columns, like a newspaper's games page. */
 .menu-wide .menu-panel {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 26px;
-  min-width: min(860px, calc(100vw - 40px)); padding: 16px 20px 18px; left: 0; transform: none;
+  min-width: min(860px, calc(100vw - 40px)); padding: 16px 20px 18px;
+  top: 100%; left: 50%; transform: translateX(-50%);
 }
+/* The wide panel hangs from the whole section bar, centered, so it never runs off the page. */
+.menu.menu-wide { position: static; }
 .menu-hed {
   margin: 0 0 .3em; padding-bottom: .4em; border-bottom: 1px solid var(--ink);
   font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-2);
