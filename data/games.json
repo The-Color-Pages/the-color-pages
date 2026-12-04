@@ -636,9 +636,12 @@
         "byline": "From the Games Desk",
         "index_line": "Mole Mania, Miyamoto, Cypher Grid Zero and Excitebird",
         "hero": {
-          "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
-          "alt": "Excitebird cover art: a blue bird in goggles and a yellow jersey rides a motocross bike upside down along the inside of a copper loop, above snowy mountains.",
-          "caption": "Excitebird, featherweight motocross, still in the works."
+          "src": "assets/features/mole-mania/miyamoto.jpg",
+          "width": 1200,
+          "height": 800,
+          "smooth": true,
+          "alt": "A watercolor-and-ink caricature of Shigeru Miyamoto, smiling broadly, kneeling in a cabbage garden as a cartoon mole pops out of a hole in the dirt and waves at him.",
+          "caption": "Shigeru Miyamoto meets a mole in a cabbage patch. An illustration made for this paper."
         }
       },
       {
