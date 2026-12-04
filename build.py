@@ -422,7 +422,7 @@ def feature_story(f, game, shown):
             <p class="deck">{f["deck"]}</p>
           </header>
           <div class="feature-lead sec-{game["ink"]}">
-            <figure class="feature-fig">
+            <figure class="feature-fig" style="--ar:{hero["width"] / hero["height"]:.3f}">
               {img(hero)}
               <figcaption>{hero["caption"]}</figcaption>
             </figure>
@@ -500,6 +500,68 @@ def feature_page(data, games, story):
                 f'Section B <span>·</span> Page {f["page"]}', main)
 
 
+# The box shelf (C3). A game joins it as soon as its box faces exist: front.webp and spine-left.webp
+# at least, plus back, spine-right, top and bottom when they're there (a missing face prints in the
+# game's ink). They're looked for in these folders, in order; {repo} is the repo name without "your-".
+BOX_DIRS = ("assets/{slug}/box", "web-spin/assets/{slug}", "web-spin/assets/{repo}", "special-features/assets/{slug}")
+BOX_FACES = (("front", "f-front"), ("back", "f-back"), ("spine-left", "f-left"),
+             ("spine-right", "f-right"), ("top", "f-top"), ("bottom", "f-bottom"))
+INK_HEX = {"c": "#00aeef", "m": "#ec008c", "y": "#ffe600", "k": "#161616", "o": "#f7941d", "i": "#2e3192"}
+
+
+def box_dir(game):
+    repo = (game.get("repo") or game["slug"]).removeprefix("your-")
+    for d in BOX_DIRS:
+        d = d.format(slug=game["slug"], repo=repo)
+        if (ROOT / d / "front.webp").exists() and (ROOT / d / "spine-left.webp").exists():
+            return d
+    return None
+
+
+def shelf(games):
+    """C3, above Accessibility: every game box standing spine out between two stone lions, in the
+    paper's game order. script.js pulls a box off the shelf when its spine is clicked and puts it back
+    on the next click. The shelf grows on its own as games get box faces."""
+    boxes, captions = [], []
+    for g in games:
+        d = box_dir(g)
+        if not d:
+            continue
+        faces = "".join(
+            f'<img class="face {cls}" src="{d}/{name}.webp" alt=""{"" if name == "spine-left" else ' loading="lazy"'}>'
+            if (ROOT / d / f"{name}.webp").exists() else f'<i class="face {cls}"></i>'
+            for name, cls in BOX_FACES)
+        boxes.append(f'''            <li class="shelf-slot" style="--box:{INK_HEX[g["ink"]]}">
+              <button type="button" class="shelf-box" data-box="{g["slug"]}" aria-pressed="false" aria-label="{attr(g["title"])} box art">
+                <span class="carton">{faces}</span>
+              </button>
+            </li>''')
+        captions.append(f'''          <p data-box="{g["slug"]}" hidden><a href="{game_url(g)}">{g["title"]}</a> box art</p>''')
+    if not boxes:
+        return ""
+    return f'''      <!-- C3 THE BOX SHELF: one box per game with box faces (BOX_DIRS in build.py); script.js takes them down -->
+      <section class="shelf-sec" id="shelf" aria-labelledby="shelf-hed">
+        <header class="section-head">
+          <p class="section-label">The Box Shelf <span class="folio">Page C3</span></p>
+          <h2 class="hed hed-lg" id="shelf-hed">We prefer the term “periodicals shelf”</h2>
+          <p class="deck">Click a spine to take a box down. Click it again to put it back.</p>
+        </header>
+        <div class="shelf">
+          <div class="shelf-row">
+            <img class="bookend bookend-l" src="assets/shelf/lion.svg" width="240" height="200" alt="">
+            <ol class="shelf-boxes">
+{chr(10).join(boxes)}
+            </ol>
+            <img class="bookend bookend-r" src="assets/shelf/lion.svg" width="240" height="200" alt="">
+            <div class="shelf-board" aria-hidden="true"><i class="board-top"></i><i class="board-edge"></i></div>
+          </div>
+          <div class="shelf-caption" aria-live="polite">
+{chr(10).join(captions)}
+          </div>
+        </div>
+      </section>'''
+
+
 def fill(template, values):
     out = template
     for key, value in values.items():
@@ -570,6 +632,7 @@ def around_town(games, root=""):
 
 
 MINIS = {}  # build() puts data["minis"] here so every page's Games menu can list them.
+FEATURE = {}  # build() puts data["feature"] here so every page's Weekend Features menu can list the stories.
 
 
 def features_index(data, games):
@@ -643,12 +706,40 @@ def nav(games, root, here=None, front=False, minis=None):
         </details>'''
     out = [] if front else [f"        {link('', 'Front Page')}"]
     out.append(games_menu)
-    out.append(f"        {link('features/', 'Weekend Features')}")
+    out.append(features_menu(games, root, here, link))
     out.append(f"        {link('#scores', 'Box Scores')}")
     out.append(f"        {link('manuals/', 'Manuals')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
     out.append('        <a href="https://github.com/gastevens">GitHub</a>')
     return "\n".join(out)
+
+
+def features_menu(games, root, here, link):
+    """Weekend Features in the section bar: a menu of every story, grouped by the game it is about,
+    in the paper's game order and newest first within each game, ending with the archive page."""
+    stories = FEATURE.get("data", {}).get("stories", [])
+    groups = []
+    for g in games:
+        mine = [x for x in reversed(stories) if x["game"] == g["slug"]]
+        mine.sort(key=lambda x: x["date"], reverse=True)
+        if mine:
+            rows = "\n".join(f"                <li>{link(feature_url(x), x['index_line'])}</li>" for x in mine)
+            groups.append(f'''            <div class="menu-group">
+              <p class="menu-hed">{g["title"]}</p>
+              <ul>
+{rows}
+              </ul>
+            </div>''')
+    active = " is-here" if (here or "").startswith("features/") else ""
+    return f'''        <details class="menu menu-wide menu-features{active}">
+          <summary>Weekend Features</summary>
+          <div class="menu-panel">
+            <div class="menu-groups">
+{chr(10).join(groups)}
+            </div>
+            <p class="menu-all">{link("features/", "Every Weekend Feature", "B")}</p>
+          </div>
+        </details>'''
 
 
 def download_rows(games, root):
@@ -1062,6 +1153,7 @@ def build_front(data):
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
     index += [("#feature", f["index_line"], f["page"]),
               ("#more-games", "More games: the minis", "C1"), ("#scores", "The box scores", "C2"),
+              ("#shelf", "The box shelf", "C3"),
               ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
               ("special-features/", data["special_features"]["index_line"], "S1")]
@@ -1092,6 +1184,7 @@ def build_front(data):
         "around_town": around_town(games),
         "stories": front_stories(games),
         "feature": feature_html,
+        "shelf": shelf(games),
         "access": access_html,
         "box_score_hed": "Every Cartridge, by the Numbers",
         "box_scores": "\n".join(box_score(g) for g in games),
@@ -1107,6 +1200,7 @@ def build():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     games = data["games"]
     MINIS["data"] = data["minis"]
+    FEATURE["data"] = data["feature"]
     for g in games:
         # A game's version and release date follow its latest GitHub release once it has one.
         r = latest_release(g)
