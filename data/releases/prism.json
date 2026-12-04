@@ -1,10 +1,28 @@
 [
   {
+    "tag": "v3.2",
+    "name": "v3.2",
+    "date": "2026-12-03",
+    "prerelease": false,
+    "url": "https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.2",
+    "assets": [
+      "Prism-Sudoku-v3-notices.zip",
+      "Prism-Sudoku-v3.gbc",
+      "Prism-Sudoku-v3.pocket"
+    ],
+    "notes": "<p>Prism Sudoku v3.2 makes the slopes busier and adds two card-table minigames to Insane. Saves from earlier versions carry over.</p>\n<h4>Choose your download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Prism-Sudoku-v3.gbc</code></td>\n<td>Open in a Game Boy Color emulator or load onto a compatible ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3.pocket</code></td>\n<td>Copy to the <code>GB Studio</code> folder on the microSD card. On Analogue Pocket, choose <strong>Tools → GB Studio → Play Creations</strong>.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3-notices.zip</code></td>\n<td>License and attribution notices for both builds.</td>\n</tr>\n</tbody>\n</table>\n<h4>New since v3.1</h4>\n<ul>\n<li><strong>Five minigames.</strong> A wrong Insane grid now rolls <strong>Block Run</strong>, <strong>Minesweeper</strong>, <strong>Prism Ski</strong>, <strong>Free Cell</strong> or <strong>Mahjong</strong>, each with a one-in-five chance. All five can be practised from the records page.</li>\n<li><strong>Prism Ski, expanded.</strong> Slalom gates, other skiers at their own pace (some straight down, some weaving), an <strong>A</strong>-button hop over pines and skiers, and ramps where the arrows do spins and flips for bonus meters. Ski between a gate's flags for 5 m, or clear a whole slalom run for 15 m more.</li>\n<li><strong>Free Cell.</strong> A short deck, Ace to 8 in four suits, across eight columns with four free cells. Send 3 cards home per unfinished or wrong box, against a clock of one minute plus six seconds per card.</li>\n<li><strong>Mahjong.</strong> 36 tiles in three layers, drawn as your own Sudoku pieces in your chosen display. Take 2 pairs per unfinished or wrong box. Every deal can be cleared, and a dead end shuffles the remaining tiles into a layout that can.</li>\n<li>Game Setup shows the version, <strong>V3.2</strong>.\nThe Game Boy Color build cleared every puzzle in Sane and Insane in PyBoy, checked all 999 daily remixes and upgraded older saves. Automated players won and lost Free Cell, Mahjong and the new ski course and returned to the grid. Every Free Cell and Mahjong deal was checked offline: all Mahjong deals clear, and the solver found no Free Cell deal it could prove unwinnable. The Pocket build is made from the same source and was not re-run in a Pocket emulator for this release.</li>\n</ul>\n<img width=\"320\" height=\"288\" alt=\"insane-prism-ski\" src=\"https://github.com/user-attachments/assets/c8924748-20f3-4bf6-8037-62859f188126\" />\n<img width=\"320\" height=\"288\" alt=\"insane-countdown\" src=\"https://github.com/user-attachments/assets/9493776d-bcb5-403a-8a55-2a9f611318ae\" />\n<img width=\"320\" height=\"288\" alt=\"insane-block-run\" src=\"https://github.com/user-attachments/assets/4663248e-b8ce-4ebe-a936-14c04693c4a7\" />\n<img width=\"320\" height=\"288\" alt=\"sane\" src=\"https://github.com/user-attachments/assets/7ed9a002-0935-49e1-a0ab-96204e3e7295\" />"
+  },
+  {
     "tag": "v3.1",
     "name": "Prism Sudoku v3.1",
     "date": "2026-12-02",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.1",
+    "assets": [
+      "Prism-Sudoku-v3-notices.zip",
+      "Prism-Sudoku-v3.gbc",
+      "Prism-Sudoku-v3.pocket"
+    ],
     "notes": "<p>Prism Sudoku v3.1 adds two new Insane minigames, link-cable races, a gentle first book, a daily puzzle and an easier-to-read board. Saves from earlier versions carry over.</p>\n<h4>Choose your download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Prism-Sudoku-v3.gbc</code></td>\n<td>Open in a Game Boy Color emulator or load onto a compatible ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3.pocket</code></td>\n<td>Copy to the <code>GB Studio</code> folder on the microSD card. On Analogue Pocket, choose <strong>Tools → GB Studio → Play Creations</strong>.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3-notices.zip</code></td>\n<td>License and attribution notices for both builds.</td>\n</tr>\n</tbody>\n</table>\n<h4>New since v3.0.1</h4>\n<ul>\n<li><strong>Three minigames.</strong> A wrong Insane grid now rolls <strong>Block Run</strong>, <strong>Minesweeper</strong> or <strong>Prism Ski</strong>. Goals grow with each unfinished or wrong 3×3 box. <strong>Practice</strong> rounds live on the records page.</li>\n<li><strong>Clocks by book.</strong> Insane gives 3:00 in Starter, 4:00 in Dawn, 6:00 in Tide, 8:00 in Ember and 10:00 in Nova.</li>\n<li><strong>Link Time Attack.</strong> Two handhelds race for five minutes. A finished box drops a bomb on your rival's board. The host can start the race from any book, with the shipped puzzles or remixed ones.</li>\n<li><strong>Starter book.</strong> Thirty-two gentle puzzles, S01 to S32, sit above Dawn, and new profiles start there. That makes 160 puzzles in five books.</li>\n<li><strong>Daily puzzle.</strong> Press <strong>Up</strong> from Starter for a fresh remix of a shipped puzzle every day, with streaks and best times.</li>\n<li><strong>Easier to read.</strong> Every copy of the piece under the cursor gets a corner tab, margin arrows mark your row and column, notes are bigger, and finished lines glow with a chime. The color-vision displays use short color names that fit each cell.</li>\n<li><strong>Solving helpers.</strong> Pencil notes with <strong>Fill notes</strong>, Sane undo for your last 16 moves, <strong>Restart</strong>, <strong>Check</strong>, and <strong>Next step</strong>, which points at a cell you can fill by logic alone.</li>\n<li><strong>Around the puzzles.</strong> Start picks a random puzzle you haven't cleared, profiles keep fuller records, and Game Setup shows the version, <strong>V3.1</strong>.</li>\n</ul>\n<p>Saves take less room now. Older saves are converted the first time each profile opens, and a power cut during the conversion is safe.</p>\n<p>The Game Boy Color build cleared every puzzle in Sane and Insane in PyBoy and passed the two-emulator link test in SameBoy. The Pocket build is made from the same source. Its link pairing was last checked on an earlier build of this release.\n<img width=\"320\" height=\"288\" alt=\"insane-countdown\" src=\"https://github.com/user-attachments/assets/22a6c6c0-c73b-4b7c-a77f-2c075017d83f\" />\n<img width=\"320\" height=\"288\" alt=\"insane-block-run\" src=\"https://github.com/user-attachments/assets/76c489e7-78d7-4961-93c1-33d875bca26a\" />\n<img width=\"320\" height=\"288\" alt=\"sane\" src=\"https://github.com/user-attachments/assets/97091181-47fd-4a26-a012-8bf50d5b8c61\" /></p>\n"
   },
   {
@@ -13,6 +31,14 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.0.1",
+    "assets": [
+      "Prism-Sudoku-v3-notices.zip",
+      "Prism-Sudoku-v3.gbc",
+      "Prism-Sudoku-v3.pocket",
+      "insane-block-run.gif",
+      "insane-countdown.gif",
+      "sane.gif"
+    ],
     "notes": "<p>In Insane mode, you can now see the drop that earns another chance. The completed row and final score stay on screen as the line clears. Landing the opening straight piece in the gap earns <strong>105 points</strong> against a goal of <strong>100</strong>. Your Sudoku countdown starts when the grid returns.</p>\n<p>The lights now dip five times during the first two-minute countdown, once every <strong>20 seconds</strong>. The second countdown dims every <strong>15 seconds</strong>, and later rounds dim more often. The updated gameplay GIFs show the winning drop and all five first-round dips.</p>\n<table>\n<thead>\n<tr>\n<th>Download</th>\n<th>How to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Prism-Sudoku-v3.gbc</code></td>\n<td>Open in a Game Boy Color emulator or load onto a compatible ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3.pocket</code></td>\n<td>Copy to the <code>GB Studio</code> folder on the microSD card. On Analogue Pocket, choose <strong>Tools → GB Studio → Play Creations</strong>.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3-notices.zip</code></td>\n<td>License and attribution notices for both builds.</td>\n</tr>\n</tbody>\n</table>\n<p>Both builds passed emulator checks for the final score, light timing and profile records. The Game Boy Color build also cleared all 128 puzzles in PyBoy.</p>\n"
   },
   {
@@ -21,6 +47,14 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.0.0",
+    "assets": [
+      "Prism-Sudoku-v3-notices.zip",
+      "Prism-Sudoku-v3.gbc",
+      "Prism-Sudoku-v3.pocket",
+      "insane-block-run.gif",
+      "insane-countdown.gif",
+      "sane.gif"
+    ],
     "notes": "<p>Prism Sudoku v3 brings 128 color Sudoku puzzles to ModRetro Chromatic, Analogue Pocket and Game Boy Color emulators.</p>\n<h4>Choose your download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Prism-Sudoku-v3.gbc</code></td>\n<td>Open in a Game Boy Color emulator or load onto a compatible Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3.pocket</code></td>\n<td>Copy to <code>GB Studio/</code> at the root of the microSD card. On Analogue Pocket, open <strong>Tools → GB Studio → Play Creations</strong>.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3-notices.zip</code></td>\n<td>License and attribution notices for both builds.</td>\n</tr>\n</tbody>\n</table>\n<h4>In this version</h4>\n<ul>\n<li>Play <strong>Sane</strong> for immediate duplicate checks, or <strong>Insane</strong> to submit your own grid. A wrong submission starts <strong>Block Run</strong>. Clear its target to return to the puzzle before the countdown expires.</li>\n<li>Choose colors, digits, full color names or grayscale symbols. Deuteranopia, Protanopia and Tritanopia each have their own palette.</li>\n<li>Save progress and records in four profiles. Each tracks the most Block Runs you cleared in one puzzle and the total you have cleared across attempts.</li>\n</ul>\n<p>The three GIF attachments show Sane gameplay, the first Block Run and a countdown that triggers a harder round. The cartridge and Pocket files were playtested in their respective emulators. Physical Pocket testing is still pending.</p>\n"
   }
 ]

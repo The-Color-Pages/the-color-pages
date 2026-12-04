@@ -5,6 +5,10 @@
     "date": "2026-12-02",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.10.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket"
+    ],
     "notes": "<p>Inkspring 1.10.0 lets you pick your day, puts the score on an LCD, and gives the title screen something to brag about.</p>\n<h4>New</h4>\n<ul>\n<li><strong>Edition badges.</strong> Earn three badges that get slapped across the title logo. Find a secret character for <strong>Tournament Edition</strong>, win a Deathmatch for <strong>BFG Edition</strong>, and open Wordle Kombat for <strong>Ultimate Edition</strong>. They belong to the cartridge and stay for good.</li>\n<li><strong>Daily puzzle day picker.</strong> Scroll through daily puzzles with Left and Right (Up and Down jump a week), then press A to play. It works on carts and consoles without a clock.</li>\n</ul>\n<h4>Deathmatch</h4>\n<ul>\n<li><strong>No more hints on the fatality screen.</strong> The winner has five seconds to find a finish on their own. If nothing happens, VICTORY! flashes and both fighters stay standing.</li>\n<li><strong>Link update.</strong> Both consoles need 1.10.0 to link up.</li>\n</ul>\n<h4>Polish</h4>\n<ul>\n<li><strong>LCD score strip.</strong> Daily, Marathon and Time attack show a big rolling score on a backlit LCD strip.</li>\n<li><strong>Symbols, not words.</strong> A letter tile means guesses, a lightning bolt means your streak, and stacked arrows show Marathon's word bonus.</li>\n<li><strong>Pinball score panel</strong> in Wordle Kombat and Deathmatch.</li>\n<li><strong>Cleaner title screen.</strong> The blood drips are gone, making room for the badges.</li>\n</ul>\n<h4>Guide</h4>\n<ul>\n<li>The README is full of game art now: clue tiles, buttons, mode icons, a GIF for every mode, the secret roster and a spoiler section for the finishers.</li>\n</ul>\n"
   },
   {
@@ -13,6 +17,10 @@
     "date": "2026-12-01",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.9.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket"
+    ],
     "notes": "<p>Inkspring 1.9.0 is a polish release: new art for the fights, a calmer Start button and a few things we'd rather you found yourself.</p>\n<h4>New</h4>\n<ul>\n<li><strong>Secret characters.</strong> Give your profile the right name and you play Wordle Kombat and Deathmatch as someone else. There are six. No hints.</li>\n<li><strong>One-tap Start in Deathmatch.</strong> Start now submits your guess on the first press. If shoves keep sending your word early, set <strong>Settings → Start</strong> to two taps.</li>\n</ul>\n<h4>Polish</h4>\n<ul>\n<li><strong>The climb moves by itself.</strong> Beat a Kombat square and the next one opens once its scenes have played. Press <strong>A</strong> to skip ahead.</li>\n<li><strong>Slower scenes.</strong> The mountain pan and the finishing move play at a pace you can follow.</li>\n<li><strong>Clearer Kombat intro.</strong> The rules page now reads: solve puzzles to beat enemies, fail to score and lose 1 HP, find a new letter and gain 1 HP.</li>\n</ul>\n<h4>Art</h4>\n<ul>\n<li><strong>Redrawn fatalities.</strong> The split and punch, and the enemy's finisher, are played by larger figures in a close two-shot that cuts to the ledge and the spike pit.</li>\n<li><strong>Deathmatch fighters in uniform.</strong> The marines wear fatigues in each player's red or blue, with wider stances and cleaner limbs.</li>\n<li><strong>Shaded enemy faces.</strong> The imp, the bonehead, the cyclops, the ink fiend and THE EDITOR are rounded with half-tone shading.</li>\n</ul>\n<h4>Guide</h4>\n<ul>\n<li>The README is rewritten: shorter, with both ways to unlock Wordle Kombat and fresh captures from this build.</li>\n</ul>\n<h4>Downloads</h4>\n<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and open <strong>Tools → GB Studio → Play Creations</strong>. Existing saves carry over. Link-cable Deathmatch needs this version on both consoles.</p>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/v1.9.0/README.md\">Read the v1.9.0 player guide</a></p>\n"
   },
   {
@@ -21,6 +29,11 @@
     "date": "2026-12-01",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.8.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<h4>What's new</h4>\n<ul>\n<li><strong>Play Deathmatch solo.</strong> Choose <strong>Deathmatch → Computer rival</strong>, then pick Easy, Normal, or Hard. The rival scores, shoves letters onto your board, and picks a finisher if it wins. This mode works on a single handheld and in the browser.</li>\n<li><strong>Meet The Editor.</strong> At the Wordle Kombat summit, the boss hides keyboard clues and gives you five guesses against a faster clock.</li>\n<li><strong>See how you played.</strong> The end-of-run tally counts out your result. Your profile’s stats page in the Scorebook tracks your longest word streak, solves, misses, and which guess solved each word.</li>\n<li><strong>Choose your sound.</strong> Settings lets you keep music, effects, both, or neither.</li>\n</ul>\n<p><a href=\"https://gastevens.github.io/your-inkspring/\">Play in the browser</a> · <a href=\"https://github.com/gastevens/your-inkspring/blob/v1.8.0/README.md\">Read the v1.8.0 player guide</a></p>\n<p>Download <strong>Inkspring.gbc</strong> for a ModRetro Chromatic or Game Boy Color emulator. Use <strong>Inkspring.pocket</strong> for the Analogue Pocket’s GB Studio menu. For two-player Deathmatch, use the same game version on both ends of the link.</p>\n"
   },
   {
@@ -29,6 +42,11 @@
     "date": "2026-11-30",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.7.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<h4>What's new in v1.7.0</h4>\n<ul>\n<li><strong>Deathmatch.</strong> Duel another player over a link cable. Scoring guesses shove a letter onto the other player's board. Collect keycards to fire weapons, and use health orbs to stay in the match. Both players need v1.7.0.</li>\n<li><strong>Wordle Kombat.</strong> Climb an eight-square mountain, with a new opponent and tougher rules as you go. Solve ten Time Attack puzzles on one profile to unlock Kombat, or unlock it for all four profiles by entering ↑ ↑ ↓ ↓ ← → ← → B A on the title screen and pressing Start.</li>\n<li><strong>Player guide.</strong> The updated README covers scoring, the climb, Deathmatch weapons, and controls for handheld and browser play.</li>\n</ul>\n<p><a href=\"https://gastevens.github.io/your-inkspring/\">Play solo in your browser</a> or <a href=\"https://github.com/gastevens/your-inkspring/blob/v1.7.0/README.md\">read the illustrated guide</a>.</p>\n<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. Use <strong>Inkspring.pocket</strong> for the Analogue Pocket’s GB Studio menu. Deathmatch has been tested with two linked emulators. Physical link-cable play still needs testing.</p>\n"
   },
   {
@@ -37,6 +55,11 @@
     "date": "2026-11-30",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.6.1",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<p>Hold <strong>Select</strong> and press <strong>Start</strong> to open the in-game menu. The menu keeps your current guess, even with an empty Turbo meter. Choose <strong>How to play</strong> there or from the game-mode menu.</p>\n<p><strong>Select</strong> engages Turbo immediately. <strong>Start</strong> submits a solo guess on press. In a head-to-head match, press <strong>Start</strong> twice to submit.</p>\n<p>In the browser, hold <strong>Shift</strong> and press <strong>Enter</strong> for the menu. On touchscreens, hold <strong>Select</strong> and tap <strong>Start</strong>. <a href=\"https://gastevens.github.io/your-inkspring/\">Play Inkspring in your browser</a>.</p>\n<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and choose <strong>Tools → GB Studio → Play Creations</strong>. Existing profiles and scores carry over. <a href=\"https://github.com/gastevens/your-inkspring/blob/v1.6.1/README.md\">Read the v1.6.1 player guide</a>.</p>\n"
   },
   {
@@ -45,6 +68,11 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.4.1",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<p>The Scorebook now opens on the mode and time limit the player last played. After a restart, it opens a table with a saved score when available. Press <strong>Left / Right</strong> to browse the other tables.</p>\n<p>The Daily Puzzle table shows the date and <strong>No solves today</strong> until someone solves today's word. Earlier saves that kept only a solve count now show that count alongside <strong>--</strong> for points. These entries appear below ranked scores. Existing profiles, unlocks and high scores carry over.</p>\n<p>Download <strong>Inkspring.gbc</strong> for the Chromatic or a Game Boy Color emulator. On the Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and choose <strong>Tools → GB Studio → Play Creations</strong>. Both ROMs start with four empty profile slots on a fresh save.</p>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/v1.4.1/README.md#scorebook\">Read the v1.4.1 Scorebook guide</a></p>\n"
   },
   {
@@ -53,6 +81,11 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.4.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<p>The Daily Puzzle and Daily Scorebook now advance automatically on a cartridge or emulator with a working MBC3 real-time clock. Inkspring starts a stopped clock and keeps the player’s calendar date when moving a save from manual-clock hardware. Settings shows <strong>Cartridge clock</strong> or <strong>Manual calendar</strong>. The native Analogue Pocket build uses the manual calendar.</p>\n<p>In <strong>Wordle Kombat</strong>, the third consecutive scoring guess triggers <strong>“He’s heating up!”</strong> and the fourth triggers <strong>“He’s on fire!”</strong> Flames rise above the selected key while blood drips below it. A scoreless guess or a new puzzle clears the flames. The marine’s updated portrait shows all four health levels and defeat.</p>\n<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card and open <strong>Tools → GB Studio → Play Creations</strong>. Both ROMs start with four empty profiles on a fresh save and accept existing Inkspring saves.</p>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/v1.4.0/README.md\">Read the v1.4.0 player guide</a> · <a href=\"https://github.com/gastevens/your-inkspring/blob/v1.4.0/verification/kombat-fire.gif\">Watch the Kombat fire streak</a></p>\n"
   },
   {
@@ -61,6 +94,11 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.3.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket",
+      "README.md"
+    ],
     "notes": "<p>Daily Puzzle, Marathon and Time Attack now lead the Select screen. Unlock Wordle Kombat to fill the fourth slot. The A and B prompts use the button graphics from the title screen.</p>\n<ul>\n<li><strong>Scorebook</strong> replaces the Daily and Weekly High Score modes. Daily Puzzle breaks ties by fastest solve, Time Attack by words solved, and Wordle Kombat by puzzles survived. Marathon ranks runs by points. Each timed mode has a separate table for 5, 10 and 15 minutes.</li>\n<li><strong>Marathon</strong> starts at ×1 and adds 0.25 to the multiplier after each solve. The second puzzle pays ×1.25 and the third pays ×1.5.</li>\n<li><strong>Wordle Kombat</strong> gives the marine four health points and an animated portrait at each living health level. Discovering a new matching letter heals one HP per guess. Each letter can heal only once per puzzle. Five Absent tiles cost one HP.</li>\n</ul>\n<p>Download <strong>Inkspring.gbc</strong> for the ModRetro Chromatic or a Game Boy Color emulator. For Analogue Pocket, copy <strong>Inkspring.pocket</strong> into the <code>GB Studio</code> folder on the microSD card, then open <strong>Tools → GB Studio → Play Creations</strong>. Both downloads start with four empty profile slots on a fresh save. Existing profiles and unlocks carry forward when you use an earlier Inkspring save.</p>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/v1.3.0/README.md\">Read the v1.3.0 player guide</a></p>\n"
   },
   {
@@ -69,6 +107,10 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.2.0",
+    "assets": [
+      "Inkspring.gbc",
+      "Inkspring.pocket"
+    ],
     "notes": "<p>Play Inkspring on a Game Boy Color emulator, ModRetro Chromatic, or Analogue Pocket. Both downloads start with four empty profile slots.</p>\n<ul>\n<li><strong>Inkspring.gbc</strong> runs on compatible Game Boy Color emulators and cartridges.</li>\n<li><strong>Inkspring.pocket</strong> runs from the Pocket’s microSD card. Copy it into the <code>GB Studio</code> folder at the root of the card, then open <strong>Tools → GB Studio → Play Creations</strong>. For daily and weekly puzzles, set the local calendar when you play on a new day.</li>\n</ul>\n<p>Guesses that earn points now trigger rotating arcade commentary. In regular modes, the third consecutive scoring guess gets its own callout when the selected key catches fire. Wordle Kombat keeps its blood effects.</p>\n<p>The Game Boy Color build was tested in PyBoy. The native Pocket build was tested in a Pocket-compatible build of SameBoy, including saving a profile and reopening it after a cold boot.</p>\n"
   },
   {
@@ -77,6 +119,9 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.1.0",
+    "assets": [
+      "Inkspring.gbc"
+    ],
     "notes": "<p>Download <strong>Inkspring.gbc</strong> to play the Wordle Kombat build on the ModRetro Chromatic or a Game Boy Color emulator.</p>\n<ul>\n<li>Earn points for newly discovered Misplaced and Correct letters. Consecutive scoring lines raise the multiplier and light the selected key.</li>\n<li>Solve ten words in ordinary Time Attack across any combination of its three time limits to unlock Wordle Kombat for that profile. Press <strong>B</strong> on the title screen to play.</li>\n<li>Keep the marine alive through a faster countdown. An all-Absent guess costs one HP. A Misplaced or Correct tile heals one. Kombat has its own records for each time limit.</li>\n</ul>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/76e4b4df084c336620fd8d5cd06c185a558f15ae/README.md\">Read the updated player guide</a> for controls, scoring and save compatibility.</p>\n<p>ROM size is 262,144 bytes. SHA-256 is <code>379927762c9b0a6baa8069610a0104efd139362527bb578c148543c9c3cddef3</code>.</p>\n"
   },
   {
@@ -85,6 +130,9 @@
     "date": "2026-11-29",
     "prerelease": false,
     "url": "https://github.com/gastevens/your-inkspring/releases/tag/v1.0.0",
+    "assets": [
+      "Inkspring.gbc"
+    ],
     "notes": "<p>Download <strong>Inkspring.gbc</strong> below to play on the ModRetro Chromatic or a Game Boy Color emulator. The cartridge includes 2,668 puzzle words, 17,525 accepted guesses, five game modes and four player profiles.</p>\n<p>This first release includes padded title-screen buttons and animated streaks. Solve three words in a row to light the selected key.</p>\n<p><a href=\"https://github.com/gastevens/your-inkspring/blob/e417354f386fc962a38bd4791795707f87679bc0/README.md\">Controls and cartridge-loading instructions</a></p>\n<p>ROM size is 262,144 bytes. SHA-256 is <code>faa4e7759987deb49ee7d854dc43223f9d1d847147dca832e6288276987daf01</code>.</p>\n"
   }
 ]
