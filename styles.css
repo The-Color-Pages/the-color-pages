@@ -635,6 +635,34 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .more-game span { display: block; margin-top: .25em; font-size: .84rem; line-height: 1.35; color: var(--ink-2); }
 .more-game:hover strong { text-decoration: underline; text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+/* ---------- The Weekend Feature: B1 on the front, and its own page ---------- */
+.section-head .hed a { text-decoration: none; }
+.section-head .hed a:hover { text-decoration: underline; text-decoration-color: var(--m); text-decoration-thickness: 3px; }
+.feature-lead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; margin: 0 0 30px; }
+.feature-lead .copy p { font-size: 1rem; }
+.feature-lead .copy p.jump { font-size: .74rem; }
+.feature-fig { margin: 0; }
+.feature-fig img { border: 1px solid var(--ink); }
+.feature-fig figcaption { margin-top: .55em; }
+.feature-article { max-width: 720px; margin: 0 auto; padding: 6px 0 30px; }
+.feature-head { margin-bottom: 18px; }
+.feature-head .folio { white-space: nowrap; }
+.feature-body p { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1em; }
+.feature-body h2 { font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1.15; margin: 1.7em 0 .55em; padding-top: .4em; border-top: 3px solid var(--sec, var(--ink)); }
+.feature-body .feature-fig { margin: 1.6em 0; }
+.feature-body .pull { margin: 1.8em 0; padding: 14px 0; border-top: 3px double var(--rule); border-bottom: 3px double var(--rule); text-align: center; }
+.feature-body .pull blockquote { margin: 0 0 .4em; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.45rem; line-height: 1.25; }
+.feature-body .clips { margin: 1.4em 0 1.8em; padding: 12px 14px; border: 1px solid var(--ink); background: #fff; }
+.feature-body .clips ul { list-style: none; margin: .4em 0 .6em; padding: 0; }
+.feature-body .clips li { display: grid; grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; border-top: 1px dotted var(--ink-3); }
+.feature-body .clips li span { font-family: var(--sans); font-weight: 800; font-size: .8rem; }
+.feature-body .clips audio { width: 100%; height: 32px; }
+.feature-body .listing code { background: none; color: inherit; padding: 0; font-size: 1em; white-space: pre; }
+.feature-body .listing { margin: 0 0 1em; padding: 12px 14px; overflow-x: auto; background: #10111c; color: #f5efe0; border-radius: 4px; font-size: .8rem; line-height: 1.5; }
+.feature-body .sources { margin-top: 2.2em; padding-top: .6em; border-top: 3px double var(--rule); }
+.feature-body .sources h2 { border: 0; margin-top: 0; padding-top: 0; font-size: 1.1rem; }
+.feature-body .sources li { font-size: .9rem; line-height: 1.45; margin-bottom: .5em; }
+
 @media (max-width: 1060px) {
   .menu-wide .menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; min-width: min(560px, calc(100vw - 40px)); }
   .story-mirror { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
@@ -642,6 +670,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .more-game:nth-child(4) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 720px) {
+  .feature-lead { grid-template-columns: 1fr; }
+  .feature-body .clips li { grid-template-columns: 1fr; gap: 2px; }
   .menu-wide .menu-panel { grid-template-columns: 1fr; position: fixed; left: 12px; right: 12px; top: auto; min-width: 0; max-height: 70vh; overflow: auto; }
   .story-pair { grid-template-columns: 1fr; }
   .story-half { padding: 0 !important; border-left: 0 !important; }

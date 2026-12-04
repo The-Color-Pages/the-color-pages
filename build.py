@@ -6,6 +6,7 @@
   manuals/index.html             the Manuals section front
   manuals/<slug>/index.html      each game's manual (M1, M2, ...), from data/manuals/<slug>.html
   special-features/index.html    the Special Features section, with its box shelf
+  features/<slug>/index.html     the Weekend Feature (B1), from `feature` and data/features/<slug>.html
   minis/index.html               the Minis section front (N), from `minis` in data/games.json
   minis/<slug>/index.html        a browser player for each mini, from src/mini.template.html
   minis/<slug>/gbstudio.json     that player's settings; the ROM beside it is checked in as game.gbc
@@ -382,17 +383,26 @@ def box_score(game):
           </table>'''
 
 
+FEATURES = ROOT / "data" / "features"
+
+
+def feature_body(f, root=""):
+    """The Weekend Feature's article, from data/features/<slug>.html. `{root}` in it is the path back to the site root."""
+    body = (FEATURES / f"{f['slug']}.html").read_text(encoding="utf-8").replace("{root}", root)
+    return body.replace("<p>", '<p class="dropcap">', 1)
+
+
+def feature_url(f, root=""):
+    return f"{root}features/{f['slug']}/"
+
+
 def feature(data, by_slug):
+    """B1 on the front: the feature's headline, its hero figure and opening paragraphs, then a jump to the
+    full article. The Accessibility sidebar (B2) sits under it."""
     f = data["feature"]
     game = by_slug[f["game"]]
-    minis = []
-    for item in f["items"]:
-        minis.append(f'''          <article class="mini">
-            {img(item)}
-            <p class="kicker k-{item["ink"]}">{item["kicker"]}</p>
-            <h3 class="hed hed-sm">{item["headline"]}</h3>
-            <p>{item["text"]}</p>
-          </article>''')
+    lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 2)]
+    hero = f["hero"]
     s = f["sidebar"]
     text = "\n".join(f"            <p>{t}</p>" for t in s["text"][:1])
     access = "\n".join(f'''              <li><a href="{game_url(g)}">{g["title"]}</a>
@@ -411,12 +421,19 @@ def feature(data, by_slug):
       <section class="supplement" id="feature">
         <header class="section-head">
           <p class="section-label">{f["label"]} <span class="folio">Page {f["page"]}</span></p>
-          <p class="feature-game">This week: <a href="#{game["slug"]}">{game["title"]}</a></p>
-          <h2 class="hed hed-lg">{f["headline"]}</h2>
+          <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
+          <h2 class="hed hed-lg"><a href="{feature_url(f)}">{f["headline"]}</a></h2>
           <p class="deck">{f["deck"]}</p>
         </header>
-        <div class="trio">
-{chr(10).join(minis)}
+        <div class="feature-lead sec-{game["ink"]}">
+          <figure class="feature-fig">
+            {img(hero)}
+            <figcaption>{hero["caption"]}</figcaption>
+          </figure>
+          <div class="copy">
+            {(chr(10) + "            ").join(lede)}
+            <p class="jump"><a href="{feature_url(f)}">Continued in the Weekend Feature<span class="visually-hidden">: {attr(re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"]))}</span></a></p>
+          </div>
         </div>
 
         <div class="feature-row">
@@ -428,6 +445,32 @@ def feature(data, by_slug):
 {figs}
         </div>
       </section>'''
+
+
+def feature_page(data, games):
+    """features/<slug>/: the whole Weekend Feature, one readable column with its figures and clips."""
+    f = data["feature"]
+    root = "../../"
+    game = next(g for g in games if g["slug"] == f["game"])
+    plain = re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"])
+    main = f'''      <article class="feature-article sec-{game["ink"]}" aria-labelledby="hed">
+        <header class="feature-head">
+          <p class="story-top"><span class="kickers"><span class="kicker k-{game["ink"]}">{f["kicker"]}</span></span><span class="folio">{f["label"]} · Page {f["page"]}</span></p>
+          <h1 class="hed hed-xl" id="hed">{f["headline"]}</h1>
+          <p class="deck">{f["deck"]}</p>
+          <p class="byline">{f["byline"]}<span>·</span>About <a href="{game_url(game, root)}">{game["title"]}</a></p>
+        </header>
+        <div class="feature-body copy">
+{feature_body(f, root)}
+        </div>
+      </article>
+
+      <nav class="turn" aria-label="Turn the page">
+        <a class="turn-prev" href="{root}#feature">Back to the front page</a>
+        <a class="turn-next" href="{game_url(game, root)}">{game["title"]} <span class="folio">{game["page"]}</span></a>
+      </nav>'''
+    return page(games, root, feature_url(f), plain, re.sub(r"<[^>]+>", "", f["deck"]),
+                f'Section B <span>·</span> Page {f["page"]}', main)
 
 
 def fill(template, values):
@@ -1019,6 +1062,7 @@ def build():
     pages["special-features/index.html"] = special_features(data, games)
     pages["play-on-hardware/index.html"] = hardware_page(games)
     pages["minis/index.html"] = minis_index(data, games)
+    pages[f"features/{data['feature']['slug']}/index.html"] = feature_page(data, games)
     for item in data["minis"]["items"]:
         pages[f"minis/{item['slug']}/index.html"] = mini_page(data, games, item)
         pages[f"minis/{item['slug']}/gbstudio.json"] = mini_config(item)
