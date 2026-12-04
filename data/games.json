@@ -576,6 +576,96 @@
           "alt": "The top of this paper’s front page: Weekend Edition, the ear reading All the Games That Fit in Your Pocket, and The Color Pages nameplate with Color printed in cyan, magenta and yellow.",
           "caption": "Our own nameplate. The Weekend Edition, in process inks."
         }
+      },
+      {
+        "slug": "crosswords",
+        "date": "2026-12-04",
+        "game": "cypher-grid-zero",
+        "kicker": "Love Letters",
+        "headline": "Word-Cross: Arthur Wynne, Torquemada, a D-Day Scare and the Crossword That Fights&nbsp;Back",
+        "deck": "The Times once called crosswords a primitive form of mental exercise. Then came Margaret Farrar, Leonard Dawe’s schoolboys and a Nintendo cartridge. Cypher Grid Zero puts a sentry on the grid.",
+        "byline": "From the Games Desk",
+        "index_line": "Crosswords and Cypher Grid Zero",
+        "hero": {
+          "src": "assets/cypher-grid-zero/cover-art.jpg", "width": 960, "height": 720, "smooth": true,
+          "alt": "Cypher Grid Zero cover art: a helmeted soldier pushes a stone marked R into a crossword laid across a quarry, under a watchtower and an orange moon.",
+          "caption": "Cypher Grid Zero, the tactical crossword still in the works."
+        }
+      },
+      {
+        "slug": "sokoban",
+        "date": "2026-12-04",
+        "game": "cypher-grid-zero",
+        "kicker": "Love Letters",
+        "headline": "Never Pull, Only Push: Sokoban, Boxxle and Chip’s Challenge, From the Warehouse to Windows&nbsp;3.1",
+        "deck": "A hobbyist’s warehouse puzzle from 1981 became a Game Boy cartridge, a computer-science problem and a staple of Zelda. Chip McCallahan took it to the Lynx and the Entertainment Pack. Cypher Grid Zero puts letters on the boxes.",
+        "byline": "From the Games Desk",
+        "index_line": "Sokoban, Chip’s Challenge and Cypher Grid Zero",
+        "hero": {
+          "src": "assets/cypher-grid-zero/title.png", "width": 320, "height": 288,
+          "alt": "The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action.",
+          "caption": "Cypher Grid Zero, where the boxes have letters on them."
+        }
+      },
+      {
+        "slug": "metal-gear",
+        "date": "2026-12-04",
+        "game": "cypher-grid-zero",
+        "kicker": "Love Letters",
+        "headline": "Hide and Seek in Your Pocket: Metal Gear, Ghost Babel and the Game Boy Color That Held Its&nbsp;Breath",
+        "deck": "Hideo Kojima couldn’t fit enough bullets on an MSX2, so he made a game about not being seen. In 2000 it shrank to a Game Boy Color cartridge and became the best-rated Game Boy Color game on GameRankings. Cypher Grid Zero puts a sentry on a crossword.",
+        "byline": "From the Games Desk",
+        "index_line": "Metal Gear, Ghost Babel and Cypher Grid Zero",
+        "hero": {
+          "src": "assets/cypher-grid-zero/basalt-quarry.png", "width": 320, "height": 288,
+          "alt": "Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby.",
+          "caption": "A sentry on patrol in Basalt Quarry. The scout has a stone to push."
+        }
+      },
+      {
+        "slug": "mole-mania",
+        "date": "2026-12-04",
+        "game": "excitebird",
+        "kicker": "Love Letters",
+        "headline": "Go Underneath: Shigeru Miyamoto, Muddy Mole and the Game Boy Puzzle Everyone&nbsp;Missed",
+        "deck": "A boy found a cave near Kyoto and went in. Decades later he produced a Game Boy game about a mole who digs under walls, and it sold 89,407 copies in Japan. Cypher Grid Zero borrows the trick, and Excitebird borrows a name.",
+        "byline": "From the Games Desk",
+        "index_line": "Mole Mania, Miyamoto, Cypher Grid Zero and Excitebird",
+        "hero": {
+          "src": "assets/excitebird/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
+          "alt": "Excitebird cover art: a blue bird in goggles and a yellow jersey rides a motocross bike upside down along the inside of a copper loop, above snowy mountains.",
+          "caption": "Excitebird, featherweight motocross, still in the works."
+        }
+      },
+      {
+        "slug": "yokoi",
+        "date": "2026-12-04",
+        "game": "lefty-taxi",
+        "kicker": "Love Letters",
+        "headline": "Hold to Go Straight: Gunpei Yokoi, the Lefty RX and the Art of Leaving Things&nbsp;Out",
+        "deck": "In 1972 Nintendo sold a remote-control car with one button that could only turn left. Its designer went on to make the Game &amp; Watch and the Game Boy. Lefty Taxi drives the same way.",
+        "byline": "From the Games Desk",
+        "index_line": "Gunpei Yokoi, the Lefty RX and Lefty Taxi",
+        "hero": {
+          "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640, "smooth": true,
+          "alt": "Lefty Taxi cover art: a red sports-car taxi skids through a left turn by the harbor at sunset while a woman waves from outside a record shop.",
+          "caption": "Lefty Taxi, the one-button cab still in the works."
+        }
+      },
+      {
+        "slug": "nonograms",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "One Square at a Time: Non Ishida, the Sunday Telegraph and Mario With a&nbsp;Chisel",
+        "deck": "A graphics editor in Tokyo saw a puzzle in a skyscraper’s windows. A London paper named it Griddlers, and Nintendo called it Picross. We made one of our own, with exactly one answer.",
+        "byline": "From the Games Desk",
+        "index_line": "Nonograms, Picross and Prism Sudoku",
+        "hero": {
+          "src": "assets/features/nonograms/puzzle.png", "width": 710, "height": 954, "smooth": true,
+          "alt": "An empty nonogram grid, 11 squares wide and 15 tall, with number clues above each column and beside each row.",
+          "caption": "A nonogram made for this paper. The answer is inside."
+        }
       }
     ],
     "sidebar": {
