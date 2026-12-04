@@ -540,6 +540,13 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .m-entry .num { margin-bottom: 14px; }
 .m-entry .kickers { margin: 0 0 .3em; }
 .m-entry .hed-sm { font-size: 1.5rem; }
+.fa-thumb { display: block; margin-bottom: 14px; }
+.fa-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border: 1px solid var(--ink); }
+.fa-entry .hed-sm { font-size: 1.3rem; line-height: 1.2; }
+.fa-deck { margin: .5em 0; color: var(--ink-2); line-height: 1.42; }
+.fa-meta { margin: 0; font-family: var(--sans); font-size: .76rem; color: var(--ink-2); }
+.fa-meta span { margin: 0 .4em; }
+.fa-more { font-family: var(--sans); font-size: .74rem; font-weight: 700; text-align: right; margin: .7em 0 0; }
 .mini-still { display: block; margin-bottom: 14px; }
 .mini-still:hover { background: none; }
 .mini-still img { display: block; border: 2px solid var(--ink); background: #10111c; }
