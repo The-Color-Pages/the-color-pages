@@ -393,7 +393,7 @@ def feature_body(f, root=""):
 
 
 def latest_story(data):
-    """The Weekend Feature on the front is always the newest story, carrying the section's page and label."""
+    """The newest story, with the section's page, label and sidebar. B1 shows it when script is off."""
     f = data["feature"]
     story = max(f["stories"], key=lambda x: x["date"])
     return {**story, "page": f["page"], "label": f["label"], "sidebar": f["sidebar"]}
@@ -403,14 +403,39 @@ def feature_url(f, root=""):
     return f"{root}features/{f['slug']}/"
 
 
-def feature(data, by_slug):
-    """B1 on the front always shows the latest Weekend Feature: its headline, its photo (a wide `banner`
-    when the story has one, else the hero figure) and opening paragraph, then a jump to the full article.
-    The Accessibility sidebar (B2) sits under it."""
-    f = latest_story(data)
-    game = by_slug[f["game"]]
+def feature_story(f, game, shown):
+    """One story's B1 block: label, headline, photo (a wide `banner` when the story has one, else the
+    hero figure), opening paragraph and a jump to the full article."""
     lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 1)]
     hero = f.get("banner") or f["hero"]
+    return f'''        <div class="feature-story" data-feature="{f["slug"]}"{"" if shown else " hidden"}>
+          <header class="section-head">
+            <p class="section-label">{f["label"]} <span class="folio">Page {f["page"]}</span></p>
+            <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
+            <h2 class="hed hed-lg"><a href="{feature_url(f)}">{f["headline"]}</a></h2>
+            <p class="deck">{f["deck"]}</p>
+          </header>
+          <div class="feature-lead sec-{game["ink"]}">
+            <figure class="feature-fig">
+              {img(hero)}
+              <figcaption>{hero["caption"]}</figcaption>
+            </figure>
+            <div class="copy">
+              {(chr(10) + "              ").join(lede)}
+              <p class="jump"><a href="{feature_url(f)}">Continued in the Weekend Feature<span class="visually-hidden">: {attr(re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"]))}</span></a></p>
+            </div>
+          </div>
+        </div>'''
+
+
+def feature(data, by_slug):
+    """B1 on the front. Every Weekend Feature is printed; script.js shows one at random on each load.
+    Without script the latest one shows. The Accessibility sidebar (B2) sits under them."""
+    f = latest_story(data)
+    sec = data["feature"]
+    stories = "\n".join(
+        feature_story({**x, "page": sec["page"], "label": sec["label"]}, by_slug[x["game"]], x["slug"] == f["slug"])
+        for x in sorted(sec["stories"], key=lambda x: x["date"], reverse=True))
     s = f["sidebar"]
     text = "\n".join(f"            <p>{t}</p>" for t in s["text"][:1])
     access = "\n".join(f'''              <li><a href="{game_url(g)}">{g["title"]}</a>
@@ -425,24 +450,9 @@ def feature(data, by_slug):
             {img(x)}
             <figcaption>{x["caption"]}</figcaption>
           </figure>''' for x in s["figures"])
-    return f'''      <!-- {f["page"]} WEEKEND FEATURE -->
+    return f'''      <!-- {f["page"]} WEEKEND FEATURE: one story at random on each load (script.js) -->
       <section class="supplement" id="feature">
-        <header class="section-head">
-          <p class="section-label">{f["label"]} <span class="folio">Page {f["page"]}</span></p>
-          <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
-          <h2 class="hed hed-lg"><a href="{feature_url(f)}">{f["headline"]}</a></h2>
-          <p class="deck">{f["deck"]}</p>
-        </header>
-        <div class="feature-lead sec-{game["ink"]}">
-          <figure class="feature-fig">
-            {img(hero)}
-            <figcaption>{hero["caption"]}</figcaption>
-          </figure>
-          <div class="copy">
-            {(chr(10) + "            ").join(lede)}
-            <p class="jump"><a href="{feature_url(f)}">Continued in the Weekend Feature<span class="visually-hidden">: {attr(re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"]))}</span></a></p>
-          </div>
-        </div>
+{stories}
 
         <div class="feature-row">
           <article class="access" id="access">

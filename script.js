@@ -8,6 +8,13 @@
     });
   }
 
+  // The Weekend Feature (B1) prints every story; show one at random on each load.
+  const stories = [...document.querySelectorAll("#feature .feature-story")];
+  if (stories.length > 1) {
+    const pick = stories[Math.floor(Math.random() * stories.length)];
+    stories.forEach((story) => { story.hidden = story !== pick; });
+  }
+
   // Section menus: one open at a time. Picking a link, clicking elsewhere, tabbing away or Escape closes them.
   const menus = [...document.querySelectorAll(".sections details.menu")];
   menus.forEach((menu) => {
