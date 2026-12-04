@@ -486,6 +486,96 @@
           "alt": "Honey Tilt cover art.",
           "caption": "Honey Tilt, a word game on a pinball table."
         }
+      },
+      {
+        "slug": "nba-jam-secrets",
+        "date": "2026-12-04",
+        "game": "inkspring",
+        "kicker": "Love Letters",
+        "headline": "ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret&nbsp;Players",
+        "deck": "No fouls, a button for running faster, a ball that caught fire and a President hiding behind three initials. Inkspring borrowed all of it for a word game.",
+        "byline": "From the Games Desk",
+        "index_line": "NBA Jam’s secrets and Inkspring",
+        "hero": {
+          "src": "assets/inkspring/streak.gif", "width": 480, "height": 432,
+          "alt": "Inkspring. Three scoring guesses in a row and the panel reads “He’s heating up!”",
+          "caption": "Inkspring, heating up on the third scoring guess in a row."
+        }
+      },
+      {
+        "slug": "mortal-kombat",
+        "date": "2026-12-04",
+        "game": "inkspring",
+        "kicker": "Love Letters",
+        "headline": "Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed&nbsp;Them",
+        "deck": "A combat game made in a year, a K written over a C, and a generation of kids trading commands they couldn’t check. Inkspring’s hidden mode is Wordle Kombat.",
+        "byline": "From the Games Desk",
+        "index_line": "Mortal Kombat and Wordle Kombat",
+        "hero": {
+          "src": "assets/inkspring/kombat.gif", "width": 320, "height": 288,
+          "alt": "Wordle Kombat. A marine’s face watches the health counter as guesses go up on the board.",
+          "caption": "Wordle Kombat, the mode Inkspring hides behind the Konami code."
+        }
+      },
+      {
+        "slug": "deathmatch",
+        "date": "2026-12-04",
+        "game": "inkspring",
+        "kicker": "Love Letters",
+        "headline": "Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its&nbsp;Name",
+        "deck": "Four people in an office, a month before release, playing a shooter against each other. The word they made up stuck. Inkspring’s Deathmatch borrows the keycards, the doors and the marine.",
+        "byline": "From the Games Desk",
+        "index_line": "Doom, Quake and Inkspring’s Deathmatch",
+        "hero": {
+          "src": "assets/inkspring/title.png", "width": 480, "height": 432,
+          "alt": "Inkspring’s title screen.",
+          "caption": "Inkspring, where the word game has a Deathmatch."
+        }
+      },
+      {
+        "slug": "color-blind",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "Is This Shirt Brown or Green? Color Blindness, the Gray Lady and Games That Work in&nbsp;Gray",
+        "deck": "Up to one man in twelve can’t tell some of our colors apart. A letter about John Dalton, the Game Boy’s four shades, and why Prism Sudoku and Inkspring never let color carry a clue alone.",
+        "byline": "From the Games Desk",
+        "index_line": "Color blindness and playing in gray",
+        "hero": {
+          "src": "assets/prism/colors-board.png", "width": 160, "height": 144,
+          "alt": "A Prism Sudoku board in its original nine colors.",
+          "caption": "Prism Sudoku in its original colors, one of six ways to show the pieces."
+        }
+      },
+      {
+        "slug": "connections",
+        "date": "2026-12-04",
+        "game": "inkspring",
+        "kicker": "Love Letters",
+        "headline": "Sixteen Words, Four Groups: Connections, Only Connect and the Art of the Red&nbsp;Herring",
+        "deck": "A British quiz show built walls of clues in 2008. The Times made one a daily habit in 2023. A letter to Wyna Liu’s purple groups, with a wall of our own to solve.",
+        "byline": "From the Games Desk",
+        "index_line": "Connections and Only Connect",
+        "hero": {
+          "src": "assets/features/connections/grid.png", "width": 960, "height": 720, "smooth": true,
+          "alt": "A four-by-four grid of sixteen words: Tide, Laser, Sweep, Mahjong, Orb, Ember, Sheet, Block Run, Starter, Minesweeper, Rocket, Break, Free Cell, Slate, Dawn, Shotgun.",
+          "caption": "Our own wall. Find four groups of four. The answer is in the article."
+        }
+      },
+      {
+        "slug": "sunday-paper",
+        "date": "2026-12-04",
+        "game": "prism",
+        "kicker": "Love Letters",
+        "headline": "Read It From the Back: The Sunday Funnies, the Times Puzzle Page and a Paper Without&nbsp;Comics",
+        "deck": "Pulitzer and Hearst fought over the color comics. Adolph Ochs banned them and kept the puzzles. A letter to the Sunday paper, and to where this one got its name and its four inks.",
+        "byline": "From the Games Desk",
+        "index_line": "The Sunday paper, its funnies and its puzzles",
+        "hero": {
+          "src": "assets/features/sunday-paper/nameplate.png", "width": 2088, "height": 384, "smooth": true,
+          "alt": "The top of this paper’s front page: Weekend Edition, the ear reading All the Games That Fit in Your Pocket, and The Color Pages nameplate with Color printed in cyan, magenta and yellow.",
+          "caption": "Our own nameplate. The Weekend Edition, in process inks."
+        }
       }
     ],
     "sidebar": {
