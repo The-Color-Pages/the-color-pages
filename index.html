@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ce62679216">
+  <link rel="stylesheet" href="styles.css?v=54fcbf7a95">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -177,10 +177,9 @@
             <li><a href="games/excitebird/">Motocross, upside down</a><span>A5</span></li>
             <li><a href="games/lefty-taxi/">A cab that only turns left</a><span>A6</span></li>
             <li><a href="#feature">Boomshakalaka in under a kilobyte</a><span>B1</span></li>
+            <li><a href="#more-games">More games: the minis</a><span>C1</span></li>
+            <li><a href="#scores">The box scores</a><span>C2</span></li>
             <li><a href="#access">Color-blind modes and grayscale</a><span>B2</span></li>
-            <li><a href="#scores">The box scores</a><span>C1</span></li>
-            <li><a href="#box-shelf">Every box on one shelf</a><span>C2</span></li>
-            <li><a href="#more-games">More games: the minis</a><span>C3</span></li>
             <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
             <li><a href="manuals/">How to play every game</a><span>M1</span></li>
             <li><a href="special-features/">Special Features, a new line on the shelf</a><span>S1</span></li>
@@ -189,18 +188,50 @@
         </div>
       </section>
 
-      <!-- A1 PRISM SUDOKU -->
-      <section class="story-row story-lead sec-c" id="prism" aria-labelledby="prism-hed">
+      <!-- A2 INKSPRING -->
+      <section class="story-row story-lead sec-m" id="inkspring" aria-labelledby="inkspring-hed">
         <figure class="plate">
-          <div class="plate-frame">
+          <div class="plate-frame frame-m">
             <div class="split split-2">
-              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy">
-              <img class="px" src="assets/prism/numbers.png" width="160" height="144" alt="A board with a digit printed on every colored tile." loading="lazy">
+              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy">
+              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals." loading="lazy">
             </div>
           </div>
-          <figcaption class="cap-panes"><span class="cap-label">Plate 1.</span> <b>Left:</b> Sane mode turns away a duplicate, then accepts the last pieces of the puzzle. <b>Right:</b> Colors with digits. Every display works both ways. <span class="credit">Captured from the cartridge</span></figcaption>
+          <figcaption class="cap-panes"><span class="cap-label">Plate 1.</span> <b>Left:</b> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <b>Right:</b> Wordle Kombat. A guess with no matching letters costs a hit point. <span class="credit">Captured from the cartridge</span></figcaption>
         </figure>
 
+        <article class="story">
+          <p class="story-top"><span class="kickers"><span class="kicker k-m">Word Game</span></span><a class="folio" href="games/inkspring/">Page A2</a></p>
+          <h2 class="hed hed-lg" id="inkspring-hed"><a href="games/inkspring/">Five Letters, Six Guesses and a Very Loud Announcer</a></h2>
+          <p class="deck">A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.</p>
+          <p class="byline">From the Games Desk <span>·</span> Version 1.12.0 <span>·</span> Released December 4, 2026</p>
+          <div class="copy cols-2">
+            <p class="rel-label">From the release notes</p>
+            <p class="dropcap">Inkspring 1.12.0 gives the announcer a voice, makes every hit land, and adds a black and white screen. It also carries the black and white setting from 1.11.0, which never had a release of its own.</p>
+            <ul class="rel-items">
+              <li><strong>The announcer's voice.</strong> There's no room on a cartridge for a recorded voice, so each of the announcer's lines is sung as a short melody with the rhythm and rise and fall of the words.</li>
+              <li><strong>More to say.</strong> Four new lines for a scoring guess (“Count it!” “Kaboom!” “Is it the pen?” “Nothing but ink!”) and three for a guess that scores nothing (“Puts up a brick!” “Ugly guess!” “Can't buy a vowel!”).</li>
+              <li><strong>Black and white screen.</strong> <strong>Settings → Screen</strong> switches the whole game to grays.</li>
+            </ul>
+            <p class="jump"><a href="games/inkspring/#changelog">Full release notes on A2<span class="visually-hidden">: Inkspring</span></a></p>
+          </div>
+        </article>
+
+        <aside class="briefs box-card" aria-label="Inkspring at a glance">
+          <a class="box-card-art" href="games/inkspring/" tabindex="-1"><img class="art" src="assets/inkspring/box-3d.webp?v=d8ce8a9f3b" width="600" height="816" alt="Inkspring box art" loading="lazy"></a>
+          <h3 class="box-card-name"><a href="games/inkspring/">Inkspring</a></h3>
+          <p class="box-card-tag">Five letters. Six guesses.</p>
+          <p class="box-card-date">First released November 29, 2026</p>
+          <ul class="box-card-links">
+            <li><a href="games/inkspring/">Game page<span class="visually-hidden">: Inkspring</span></a></li>
+            <li><a href="https://github.com/gastevens/your-inkspring">GitHub</a></li>
+            <li><a href="https://gastevens.github.io/your-inkspring/">Play in browser</a></li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- A1 PRISM SUDOKU -->
+      <section class="story-row story-mirror sec-c" id="prism" aria-labelledby="prism-hed">
         <article class="story">
           <p class="story-top"><span class="kickers"><span class="kicker k-c">Sudoku</span></span><a class="folio" href="games/prism/">Page A1</a></p>
           <h2 class="hed hed-lg" id="prism-hed"><a href="games/prism/">Sudoku, Printed in Nine&nbsp;Colors</a></h2>
@@ -219,146 +250,27 @@
           </div>
         </article>
 
-        <aside class="briefs" aria-label="Prism Sudoku at a glance">
-          <div class="clue-key">
-            <h3>The five books</h3>
-            <ul>
-              <li><span class="tile t-slate">S</span><span><strong>Starter.</strong> Gentle. S01 to S32.</span></li>
-              <li><span class="tile t-mint">1</span><span><strong>Dawn.</strong> Easy. 001 to 032.</span></li>
-              <li><span class="tile t-gold">2</span><span><strong>Tide and Ember.</strong> Medium and hard.</span></li>
-              <li><span class="tile t-ink">3</span><span><strong>Nova.</strong> Expert. 097 to 128.</span></li>
-            </ul>
-          </div>
-        </aside>
-      </section>
-
-      <!-- A2 INKSPRING -->
-      <section class="story-row story-mirror sec-m" id="inkspring" aria-labelledby="inkspring-hed">
-        <article class="story">
-          <p class="story-top"><span class="kickers"><span class="kicker k-m">Word Game</span></span><a class="folio" href="games/inkspring/">Page A2</a></p>
-          <h2 class="hed hed-lg" id="inkspring-hed"><a href="games/inkspring/">Five Letters, Six Guesses and a Very Loud Announcer</a></h2>
-          <p class="deck">A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.</p>
-          <p class="byline">From the Games Desk <span>·</span> Version 1.12.0 <span>·</span> Released December 4, 2026</p>
-          <div class="copy cols-2">
-            <p class="rel-label">From the release notes</p>
-            <p class="dropcap">Inkspring 1.12.0 gives the announcer a voice, makes every hit land, and adds a black and white screen. It also carries the black and white setting from 1.11.0, which never had a release of its own.</p>
-            <ul class="rel-items">
-              <li><strong>The announcer's voice.</strong> There's no room on a cartridge for a recorded voice, so each of the announcer's lines is sung as a short melody with the rhythm and rise and fall of the words.</li>
-              <li><strong>More to say.</strong> Four new lines for a scoring guess (“Count it!” “Kaboom!” “Is it the pen?” “Nothing but ink!”) and three for a guess that scores nothing (“Puts up a brick!” “Ugly guess!” “Can't buy a vowel!”).</li>
-              <li><strong>Black and white screen.</strong> <strong>Settings → Screen</strong> switches the whole game to grays.</li>
-            </ul>
-            <p class="jump"><a href="games/inkspring/#changelog">Full release notes on A2<span class="visually-hidden">: Inkspring</span></a></p>
-          </div>
-        </article>
-
         <figure class="plate">
-          <div class="plate-frame frame-m">
+          <div class="plate-frame">
             <div class="split split-2">
-              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy">
-              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals." loading="lazy">
+              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy">
+              <img class="px" src="assets/prism/numbers.png" width="160" height="144" alt="A board with a digit printed on every colored tile." loading="lazy">
             </div>
           </div>
-          <figcaption class="cap-panes"><span class="cap-label">Plate 2.</span> <b>Left:</b> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <b>Right:</b> Wordle Kombat. A guess with no matching letters costs a hit point. <span class="credit">Captured from the cartridge</span></figcaption>
+          <figcaption class="cap-panes"><span class="cap-label">Plate 2.</span> <b>Left:</b> Sane mode turns away a duplicate, then accepts the last pieces of the puzzle. <b>Right:</b> Colors with digits. Every display works both ways. <span class="credit">Captured from the cartridge</span></figcaption>
         </figure>
 
-        <aside class="briefs" aria-label="Inkspring at a glance">
-          <div class="clue-key">
-            <h3>Reading the clues</h3>
-            <ul>
-              <li><span class="tile t-mint">A</span><span><strong>Correct.</strong> Right letter, right place.</span></li>
-              <li><span class="tile t-gold">R</span><span><strong>Misplaced.</strong> Right letter, wrong place.</span></li>
-              <li><span class="tile t-slate">E</span><span><strong>Absent.</strong> Not in the word.</span></li>
-            </ul>
-          </div>
+        <aside class="briefs box-card" aria-label="Prism Sudoku at a glance">
+          <a class="box-card-art" href="games/prism/" tabindex="-1"><img class="art" src="assets/prism/box-3d.webp?v=46821cbf7e" width="600" height="816" alt="Prism Sudoku box art" loading="lazy"></a>
+          <h3 class="box-card-name"><a href="games/prism/">Prism Sudoku</a></h3>
+          <p class="box-card-tag">The puzzle in nine colors.</p>
+          <p class="box-card-date">First released November 29, 2026</p>
+          <ul class="box-card-links">
+            <li><a href="games/prism/">Game page<span class="visually-hidden">: Prism Sudoku</span></a></li>
+            <li><a href="https://github.com/gastevens/your-prism-sudoku">GitHub</a></li>
+            <li><a href="https://gastevens.github.io/your-prism-sudoku/">Play in browser</a></li>
+          </ul>
         </aside>
-      </section>
-
-      <section class="story-pair">
-      <!-- A3 HONEY TILT -->
-        <article class="story-half sec-y" id="honey-tilt" aria-labelledby="honey-tilt-hed">
-          <figure class="plate">
-          <div class="plate-frame frame-y">
-            <div class="split split-2">
-              <img class="px" src="assets/honey-tilt/bank-shot.gif" width="480" height="432" alt="A Honey Tilt table. The ball hits the B, A and L bumpers, then L again, and a shot into the red BANK cup scores the word BALL." loading="lazy">
-              <img class="px" src="assets/honey-tilt/shuffle.gif" width="480" height="432" alt="The player holds Select. The cabinet shakes, the six outer letters move to new bumpers and the next shot hits a letter in its new spot." loading="lazy">
-            </div>
-          </div>
-          <figcaption class="cap-panes"><span class="cap-label">Plate 3.</span> <b>Left:</b> B, A, L, L, then into the cup. BALL is banked. <b>Right:</b> Hold Select to nudge. The outer six letters shuffle. <span class="credit">Captured from the cartridge</span></figcaption>
-        </figure>
-          <div class="story">
-          <p class="story-top"><span class="kickers"><span class="kicker k-y">Word Pinball</span></span><a class="folio" href="games/honey-tilt/">Page A3</a></p>
-          <h2 class="hed hed-md" id="honey-tilt-hed"><a href="games/honey-tilt/">Seven Letters, Two Flippers and a Cup Marked BANK</a></h2>
-          <p class="deck">Spelling bee, but the tilting you experience when playing is now a feature instead of a consequence.</p>
-          <p class="byline">From the Games Desk <span>·</span> <b class="stamp">Beta</b> <span>·</span> Version 1.0.0 <span>·</span> Released December 3, 2026</p>
-          <div class="copy">
-            <p class="rel-label">From the release notes</p>
-            <p class="dropcap">Honey Tilt 1.0.0 is the first release of word pinball for the Game Boy Color and the ModRetro Chromatic, and it opens the beta. Flip the ball into letter bumpers to spell a word, then sink it in the red BANK cup to score it.</p>
-            <ul class="rel-items">
-              <li><strong>Eight hives</strong> of seven letters each, with 928 accepted words between them.</li>
-              <li><strong>Live pinball</strong> with a spring plunger, two independent flippers, rubber slings, letter bumpers and a center drain.</li>
-              <li><strong>Auto-catch</strong> for lining up one letter at a time.</li>
-              <li class="rel-more">Two more in the full notes.</li>
-            </ul>
-            <p class="jump"><a href="games/honey-tilt/#changelog">Full release notes on A3<span class="visually-hidden">: Honey Tilt</span></a></p>
-          </div>
-          </div>
-        </article>
-      <!-- A4 CYPHER GRID ZERO -->
-        <article class="story-half sec-k" id="cypher-grid-zero" aria-labelledby="cypher-grid-zero-hed">
-          <figure class="plate">
-          <div class="plate-frame frame-k">
-            <div class="split split-2">
-              <img class="px" src="assets/cypher-grid-zero/basalt-quarry.png" width="320" height="288" alt="Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby." loading="lazy">
-              <img class="px" src="assets/cypher-grid-zero/title.png" width="320" height="288" alt="The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action." loading="lazy">
-            </div>
-          </div>
-          <figcaption class="cap-panes"><span class="cap-label">Plate 4.</span> <b>Left:</b> A sentry on patrol in Basalt Quarry. The scout has a stone to push. <b>Right:</b> The title screen. Tactical crossword action. <span class="credit">From the work in progress</span></figcaption>
-        </figure>
-          <div class="story">
-          <p class="story-top"><span class="kickers"><span class="kicker k-k">Tactical Crossword</span></span><a class="folio" href="games/cypher-grid-zero/">Page A4</a></p>
-          <h2 class="hed hed-md" id="cypher-grid-zero-hed"><a href="games/cypher-grid-zero/">A Crossword Under Watch</a></h2>
-          <p class="deck">What animal slides through the jungles of Vietnam and fits in 5 across? SNAAAAAAKE!</p>
-          <p class="byline">From the Games Desk <span>·</span> <b class="stamp">Pre-release</b></p>
-          <div class="copy">
-            <p class="dropcap">You’re a Signal Corps scout. Read the clues, get behind a letter stone and push it into the grid. A crossing serves two words, so one stone in the right square can finish two entries at once.</p>
-            <p>The grid isn’t empty ground. Sentries walk their routes through the quarry, and the last entry only locks into place while the sentry looks away.</p>
-            <p class="jump"><a href="games/cypher-grid-zero/">Continued on A4<span class="visually-hidden">: Cypher Grid Zero</span></a></p>
-          </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="story-pair">
-      <!-- A5 EXCITEBIRD -->
-        <article class="story-half story-thumb sec-i" id="excitebird" aria-labelledby="excitebird-hed">
-          <figure class="thumb"><a href="games/excitebird/" tabindex="-1"><img class="px" src="assets/excitebird/screen.png" width="320" height="288" alt="Excitebird. The bird rides its motocross bike upside down at the top of a copper loop, with mountains behind. The status bar reads On the rail." loading="lazy"></a><figcaption>On the rail at the top of the loop.</figcaption></figure>
-          <div class="story">
-          <p class="story-top"><span class="kickers"><span class="kicker k-k line-sf">Special Features</span><span class="kicker k-i">Motocross</span></span><a class="folio" href="games/excitebird/">Page A5</a></p>
-          <h2 class="hed hed-md" id="excitebird-hed"><a href="games/excitebird/">Two Tires on the Ceiling</a></h2>
-          <p class="deck">Excitebird is featherweight motocross. Ride the loops, fly the ramps and land your flips.</p>
-          <p class="byline">From the Games Desk <span>·</span> <b class="stamp">Pre-release</b></p>
-          <div class="copy">
-            <p class="dropcap">Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.</p>
-            <p>The <strong>Stage Tour</strong> sets the goals. Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.</p>
-            <p class="jump"><a href="games/excitebird/">Continued on A5<span class="visually-hidden">: Excitebird</span></a></p>
-          </div>
-          </div>
-        </article>
-      <!-- A6 LEFTY TAXI -->
-        <article class="story-half story-thumb sec-o" id="lefty-taxi" aria-labelledby="lefty-taxi-hed">
-          <figure class="thumb"><a href="games/lefty-taxi/" tabindex="-1"><img class="px" src="assets/lefty-taxi/screen.png" width="160" height="144" alt="Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board." loading="lazy"></a><figcaption>Jo rides to the pier.</figcaption></figure>
-          <div class="story">
-          <p class="story-top"><span class="kickers"><span class="kicker k-k line-sf">Special Features</span><span class="kicker k-o">Arcade Driving</span></span><a class="folio" href="games/lefty-taxi/">Page A6</a></p>
-          <h2 class="hed hed-md" id="lefty-taxi-hed"><a href="games/lefty-taxi/">Next Left for the Diner</a></h2>
-          <p class="deck">Lefty Taxi is a one-button driving game. Hold to go straight. Lift to turn left.</p>
-          <p class="byline">From the Games Desk <span>·</span> <b class="stamp">Pre-release</b></p>
-          <div class="copy">
-            <p class="dropcap">Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.</p>
-            <p>You clock in with <strong>75 seconds on the meter</strong>, and every delivery buys you more time.</p>
-            <p class="jump"><a href="games/lefty-taxi/">Continued on A6<span class="visually-hidden">: Lefty Taxi</span></a></p>
-          </div>
-          </div>
-        </article>
       </section>
 
       <!-- B1 WEEKEND FEATURE: one story at random on each load (script.js) -->
@@ -705,30 +617,37 @@
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="feature-row">
-          <article class="access" id="access">
-            <p class="kicker k-k">Accessibility</p>
-            <h3 class="hed hed-md">Color-Blind Modes and Grayscale</h3>
-            <p>These games don’t depend on color alone. Grayscale suits the paper too.</p>
-            <ul class="access-list">
-              <li><a href="games/prism/">Prism Sudoku</a>
-                <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span>
-                <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span></li>
-              <li><a href="games/inkspring/">Inkspring</a>
-                <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span>
-                <span><b>Grayscale.</b> Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape.</span></li>
-            </ul>
-            <p><span class="aside-note">This paper has a black-and-white edition. The switch is at the top of the page.</span></p>
-          </article>
-          <figure class="access-fig">
-            <img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy">
-            <figcaption>Prism Sudoku in grayscale: nine symbols, no color needed.</figcaption>
-          </figure>
-          <figure class="access-fig">
-            <img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy">
-            <figcaption>Inkspring on its black and white screen: the clues read by shade.</figcaption>
-          </figure>
+      <!-- THE MINIS -->
+      <section class="more-games" id="more-games" aria-labelledby="more-games-hed">
+        <h2 class="rail-hed" id="more-games-hed">More Games <span class="folio">The Minis, Section N</span></h2>
+        <div class="more-grid">
+            <a class="more-game sec-m" href="minis/minesweeper/">
+              <img class="px" src="assets/minis/minesweeper.png" width="160" height="144" alt="" loading="lazy">
+              <strong>Minesweeper</strong>
+              <span>Four Open Squares and a Field of Ten Mines</span>
+            </a>
+            <a class="more-game sec-c" href="minis/block-run/">
+              <img class="px" src="assets/minis/block-run.png" width="160" height="144" alt="" loading="lazy">
+              <strong>Block Run</strong>
+              <span>Clear the Lines Before the Stack Tops Out</span>
+            </a>
+            <a class="more-game sec-y" href="minis/prism-ski/">
+              <img class="px" src="assets/minis/prism-ski.png" width="160" height="144" alt="" loading="lazy">
+              <strong>Prism Ski</strong>
+              <span>Fifty Meters a Box, Mind the Trees</span>
+            </a>
+            <a class="more-game sec-c" href="minis/free-cell/">
+              <img class="px" src="assets/minis/free-cell.png" width="160" height="144" alt="" loading="lazy">
+              <strong>Free Cell</strong>
+              <span>Thirty-Two Cards, Four Cells, One Clock</span>
+            </a>
+            <a class="more-game sec-m" href="minis/mahjong/">
+              <img class="px" src="assets/minis/mahjong.png" width="160" height="144" alt="" loading="lazy">
+              <strong>Mahjong</strong>
+              <span>Match the Free Tiles Before Time Runs Out</span>
+            </a>
         </div>
       </section>
 
@@ -831,41 +750,31 @@
         </div>
       </section>
 
-      <!-- THE COLLECTION: every box on one shelf, then the minis -->
-      <section class="collection" aria-label="Every game">
-        <color-pages-shelf id="box-shelf">
-          <a href="./web-spin/index.html">Explore the game boxes</a>
-        </color-pages-shelf>
-
-        <div class="more-games" id="more-games">
-          <h2 class="rail-hed">More Games <span class="folio">The Minis, Section N</span></h2>
-          <div class="more-grid">
-            <a class="more-game sec-m" href="minis/minesweeper/">
-              <img class="px" src="assets/minis/minesweeper.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Minesweeper</strong>
-              <span>Four Open Squares and a Field of Ten Mines</span>
-            </a>
-            <a class="more-game sec-c" href="minis/block-run/">
-              <img class="px" src="assets/minis/block-run.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Block Run</strong>
-              <span>Clear the Lines Before the Stack Tops Out</span>
-            </a>
-            <a class="more-game sec-y" href="minis/prism-ski/">
-              <img class="px" src="assets/minis/prism-ski.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Prism Ski</strong>
-              <span>Fifty Meters a Box, Mind the Trees</span>
-            </a>
-            <a class="more-game sec-c" href="minis/free-cell/">
-              <img class="px" src="assets/minis/free-cell.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Free Cell</strong>
-              <span>Thirty-Two Cards, Four Cells, One Clock</span>
-            </a>
-            <a class="more-game sec-m" href="minis/mahjong/">
-              <img class="px" src="assets/minis/mahjong.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Mahjong</strong>
-              <span>Match the Free Tiles Before Time Runs Out</span>
-            </a>
-          </div>
+      <!-- B2 ACCESSIBILITY -->
+      <section class="supplement access-row" aria-labelledby="access-hed">
+        <div class="feature-row">
+          <article class="access" id="access">
+            <p class="kicker k-k">Accessibility</p>
+            <h3 class="hed hed-md" id="access-hed">Color-Blind Modes and Grayscale</h3>
+            <p>These games don’t depend on color alone. Grayscale suits the paper too.</p>
+            <ul class="access-list">
+              <li><a href="games/prism/">Prism Sudoku</a>
+                <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span>
+                <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span></li>
+              <li><a href="games/inkspring/">Inkspring</a>
+                <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span>
+                <span><b>Grayscale.</b> Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape.</span></li>
+            </ul>
+            <p><span class="aside-note">This paper has a black-and-white edition. The switch is at the top of the page.</span></p>
+          </article>
+          <figure class="access-fig">
+            <img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy">
+            <figcaption>Prism Sudoku in grayscale: nine symbols, no color needed.</figcaption>
+          </figure>
+          <figure class="access-fig">
+            <img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy">
+            <figcaption>Inkspring on its black and white screen: the clues read by shade.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -884,6 +793,5 @@
   </div>
 
   <script src="script.js?v=c2e8a0f6e3" defer></script>
-  <script src="./web-spin/box-shelf.js?v=ce52ee2d8a" defer></script>
 </body>
 </html>
