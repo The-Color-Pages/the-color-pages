@@ -76,15 +76,15 @@
       "ink": "m",
       "page": "A2",
       "status": "released",
-      "version": "1.10.0",
-      "released": "2026-12-01",
+      "version": "1.12.0",
+      "released": "2026-12-04",
       "repo": "your-inkspring",
       "play": "https://gastevens.github.io/your-inkspring/",
       "release_assets": { "gbc": "Inkspring.gbc", "pocket": "Inkspring.pocket" },
       "headline": "Five Letters, Six Guesses and a Very Loud Announcer",
       "deck": "A straightforward Game Boy Color port of Wordle, if Wordle were a mash-up of NBA Jam, Doom and Mortal Kombat.",
       "copy": [
-        "Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color, so the board reads in black and white too. The game accepts 17,525 guesses and draws its answers from 2,668 everyday words.",
+        "Five letters, six guesses. Then the announcer shows up, the keyboard catches fire, and somebody gets uppercut onto spikes. Each clue has its own shape as well as its color, and a black and white screen setting draws the whole game in grays. The game accepts 17,525 guesses and draws its answers from 2,668 everyday words.",
         "The <strong>Daily Puzzle</strong> gives one word a day, shared by four profiles, and you pick the day yourself, so a cartridge without a clock never gets stuck. <strong>Marathon</strong> keeps going until you miss, raising the multiplier with every solve. <strong>Time Attack</strong> runs 3, 5 or 10 minutes. Score on consecutive guesses and the keys heat up: “He’s heating up!”, then “He’s on fire!”",
         "<strong>Wordle Kombat</strong> is hidden on a new cartridge. Solve ten words in Time Attack, or enter the Konami code on the title screen, to climb eight squares up a mountain of enemies with four health. <strong>Deathmatch</strong> races a rival through the same words, against the computer or a friend over a link cable, with keycards, lasers and rockets.",
         "Name a profile after one of six secret characters and that’s who you play as. Three edition badges, Tournament, BFG and Ultimate, get slapped over the title logo for good. The manual on page M2 has the rest, including the finishing moves."
@@ -97,7 +97,7 @@
       },
       "access": {
         "colorblind": "Every clue has its own shape as well as its color.",
-        "grayscale": "The shapes let the board read in black and white."
+        "grayscale": "Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape."
       },
       "cover": {
         "src": "assets/inkspring/cover-art.jpg", "width": 960, "height": 720, "smooth": true
@@ -116,7 +116,7 @@
         ]
       },
       "card": {
-        "blurb": "Five letters, six guesses, one daily word. Version 1.10.0 adds a day picker and edition badges.",
+        "blurb": "Five letters, six guesses, one daily word. Version 1.12.0 gives the announcer a voice and adds a black and white screen.",
         "art": "<span class=\"mini-word\"><i>S</i><i>T</i><i>A</i><i>R</i><i>E</i></span>"
       },
       "index_line": "A word game with an arcade scoreboard",
@@ -408,7 +408,8 @@
         "<span class=\"aside-note\">This paper has a black-and-white edition. The switch is at the top of the page.</span>"
       ],
       "figures": [
-        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Prism Sudoku in grayscale: nine symbols, no color needed." }
+        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Prism Sudoku in grayscale: nine symbols, no color needed." },
+        { "src": "assets/inkspring/black-and-white.png", "width": 320, "height": 288, "alt": "An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter.", "caption": "Inkspring on its black and white screen: the clues read by shade." }
       ]
     }
   },
