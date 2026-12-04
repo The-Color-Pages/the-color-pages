@@ -804,3 +804,97 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .story-row .box-card .box-card-art { margin: 0 0 14px; }
 }
 .access-row .feature-row { margin-top: 0; }
+
+/* ---------- Weekend Features menu ----------
+   Every story, grouped by game, in newspaper columns; the archive link closes the panel. */
+.menu-features .menu-panel { display: block; }
+@media (min-width: 721px) {
+  .menu-features .menu-panel { min-width: min(760px, calc(100vw - 40px)); }
+}
+.menu-groups { column-count: 3; column-gap: 26px; }
+.menu-group { break-inside: avoid; padding-bottom: 12px; }
+.menu-features .menu-panel a { font-size: .8rem; line-height: 1.3; }
+.menu-all { margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--ink); }
+.menu-all a { font-weight: 800; }
+@media (max-width: 720px) {
+  .menu-groups { column-count: 1; }
+  /* The wide menus hang fixed across the phone screen; drop the desktop centering shift. */
+  .menu-wide .menu-panel { transform: none; }
+}
+
+/* ---------- Weekend Feature picture ----------
+   A shorter picture on the front: it keeps its whole frame, capped in height, and the copy takes the rest of the row. */
+#feature .feature-lead { display: flex; align-items: flex-start; }
+#feature .feature-fig { flex: 0 1 calc(20rem * var(--ar, 1.2)); min-width: 0; max-width: 58%; }
+#feature .feature-fig img { width: 100%; height: auto; }
+#feature .feature-lead .copy { flex: 1 1 18rem; }
+@media (max-width: 720px) {
+  #feature .feature-lead { flex-direction: column; }
+  #feature .feature-fig { flex: none; width: min(100%, calc(16rem * var(--ar, 1.2))); max-width: 100%; }
+}
+
+/* ---------- C3 The Box Shelf ----------
+   Real 3D boxes, 96 × 122 × 20 like the print set, standing spine out on a board between two stone
+   lions. script.js moves a box from its slot to the front of the shelf and back. */
+.shelf-sec { padding: 28px 0 34px; border-top: 3px double var(--rule); }
+.shelf {
+  --h: 220px; --w: calc(var(--h) * 96 / 122); --d: calc(var(--h) * 20 / 122);
+  --board: 14px; margin-top: 18px;
+}
+.shelf-row {
+  position: relative; display: flex; justify-content: center; align-items: flex-end;
+  padding: calc(var(--h) * .16) 0 var(--board);
+  perspective: 1300px; perspective-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+/* The boxes keep their width and the lions give way. Past one row, the boxes wrap onto more boards. */
+.shelf-boxes {
+  flex: 0 0 auto; max-width: calc(100% - var(--h) * 1.1); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+  row-gap: var(--board); list-style: none; margin: 0; padding: 0 2px; transform-style: preserve-3d;
+  background: repeating-linear-gradient(to bottom, transparent 0 var(--h), #ebe4d4 var(--h) calc(var(--h) + var(--board)));
+}
+.shelf-slot { position: relative; width: var(--d); height: var(--h); transform-style: preserve-3d; }
+.shelf-box {
+  display: block; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
+}
+.shelf-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.carton {
+  position: absolute; top: 0; left: 50%; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
+  transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--w) / -2)) rotateY(90deg);
+}
+.face { position: absolute; display: block; top: 0; left: 0; margin: 0; background: var(--box); backface-visibility: hidden; }
+img.face { object-fit: fill; }
+.f-front, .f-back { width: var(--w); height: var(--h); }
+.f-front { transform: translateZ(calc(var(--d) / 2)); }
+.f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.f-left, .f-right { width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); }
+.f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.f-top, .f-bottom { width: var(--w); height: var(--d); top: calc((var(--h) - var(--d)) / 2); }
+.f-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.shelf-box:hover .carton:not([style]) { transform: translate3d(0, -3px, calc(var(--w) / -2 + 10px)) rotateY(90deg); }
+.carton { transition: transform .18s ease; pointer-events: none; }
+/* Clicks go to the spine's own button; a box that is out takes clicks wherever it's drawn. */
+.is-out .carton { pointer-events: auto; }
+
+.bookend { flex: 0 1 calc(var(--h) * 1.02); min-width: calc(var(--h) * .55); width: calc(var(--h) * 1.02); height: auto; margin: 0 -2px; position: relative; }
+.bookend-r { transform: scaleX(-1); }
+.shelf-board { position: absolute; left: 0; right: 0; bottom: 0; height: var(--board); transform-style: preserve-3d; pointer-events: none; }
+.board-top, .board-edge { position: absolute; left: 0; right: 0; display: block; }
+.board-top {
+  bottom: 100%; height: calc(var(--w) * .9); transform-origin: 50% 100%; transform: rotateX(90deg);
+  background: repeating-linear-gradient(90deg, #e4dccb 0 22px, #ddd4c1 22px 23px, #e4dccb 23px 61px);
+  border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink);
+}
+.board-edge { inset: 0; background: #ebe4d4; border: 1.5px solid var(--ink); box-shadow: 0 6px 10px -6px rgba(22, 22, 22, .35); }
+.shelf-caption { min-height: 1.6em; margin-top: 12px; text-align: center; font-family: var(--sans); font-size: .78rem; font-weight: 700; }
+.shelf-caption a { text-decoration-color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  .shelf { --h: 128px; --board: 10px; }
+  .shelf-row { perspective: 900px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carton { transition: none; }
+}
