@@ -378,22 +378,26 @@
     ]
   },
   "feature": {
-    "game": "inkspring",
     "page": "B1",
     "label": "The Weekend Feature",
-    "slug": "announcer",
-    "kicker": "Love Letters",
-    "headline": "He’s Heating Up: Teaching a Game Boy to Shout Like NBA&nbsp;Jam",
-    "deck": "Tim Kitzrow’s calls made a generation of kids turn around in the arcade. Inkspring can’t fit his voice on a cartridge, so its announcer sings the words instead, in under a kilobyte.",
-    "byline": "From the Games Desk",
-    "index_line": "Boomshakalaka in under a kilobyte",
-    "_body": "The article lives in data/features/<slug>.html. The front page prints its first `lede` paragraphs and the hero figure, then jumps to features/<slug>/.",
-    "lede": 2,
-    "hero": {
-      "src": "assets/features/announcer/boom-shakalaka.png", "width": 1280, "height": 920, "smooth": true,
-      "alt": "A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call.",
-      "caption": "“BOOM SHAKALAKA!” as Inkspring writes it (top) and as the speaker plays it (bottom)."
-    },
+    "_stories": "Every Weekend Feature, newest or oldest first. B1 on the front always shows the one with the latest `date`: its headline, hero image (or `banner`, if given, a wide promotional image used instead) and first `lede` paragraphs (default 1), then a jump to features/<slug>/. The article itself lives in data/features/<slug>.html; `{root}` in it is the path back to the site root. Each story gets its own page.",
+    "stories": [
+      {
+        "slug": "announcer",
+        "date": "2026-12-04",
+        "game": "inkspring",
+        "kicker": "Love Letters",
+        "headline": "He’s Heating Up: Teaching a Game Boy to Shout Like NBA&nbsp;Jam",
+        "deck": "Tim Kitzrow’s calls made a generation of kids turn around in the arcade. Inkspring can’t fit his voice on a cartridge, so its announcer sings the words instead, in under a kilobyte.",
+        "byline": "From the Games Desk",
+        "index_line": "Boomshakalaka in under a kilobyte",
+        "hero": {
+          "src": "assets/features/announcer/boom-shakalaka.png", "width": 1280, "height": 920, "smooth": true,
+          "alt": "A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call.",
+          "caption": "“BOOM SHAKALAKA!” as Inkspring writes it (top) and as the speaker plays it (bottom)."
+        }
+      }
+    ],
     "sidebar": {
       "page": "B2",
       "index_line": "Color-blind modes and grayscale",

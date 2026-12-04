@@ -6,7 +6,7 @@
   manuals/index.html             the Manuals section front
   manuals/<slug>/index.html      each game's manual (M1, M2, ...), from data/manuals/<slug>.html
   special-features/index.html    the Special Features section, with its box shelf
-  features/<slug>/index.html     the Weekend Feature (B1), from `feature` and data/features/<slug>.html
+  features/<slug>/index.html     each Weekend Feature, from `feature.stories` and data/features/<slug>.html; B1 shows the latest
   minis/index.html               the Minis section front (N), from `minis` in data/games.json
   minis/<slug>/index.html        a browser player for each mini, from src/mini.template.html
   minis/<slug>/gbstudio.json     that player's settings; the ROM beside it is checked in as game.gbc
@@ -392,17 +392,25 @@ def feature_body(f, root=""):
     return body.replace("<p>", '<p class="dropcap">', 1)
 
 
+def latest_story(data):
+    """The Weekend Feature on the front is always the newest story, carrying the section's page and label."""
+    f = data["feature"]
+    story = max(f["stories"], key=lambda x: x["date"])
+    return {**story, "page": f["page"], "label": f["label"], "sidebar": f["sidebar"]}
+
+
 def feature_url(f, root=""):
     return f"{root}features/{f['slug']}/"
 
 
 def feature(data, by_slug):
-    """B1 on the front: the feature's headline, its hero figure and opening paragraphs, then a jump to the
-    full article. The Accessibility sidebar (B2) sits under it."""
-    f = data["feature"]
+    """B1 on the front always shows the latest Weekend Feature: its headline, its photo (a wide `banner`
+    when the story has one, else the hero figure) and opening paragraph, then a jump to the full article.
+    The Accessibility sidebar (B2) sits under it."""
+    f = latest_story(data)
     game = by_slug[f["game"]]
-    lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 2)]
-    hero = f["hero"]
+    lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 1)]
+    hero = f.get("banner") or f["hero"]
     s = f["sidebar"]
     text = "\n".join(f"            <p>{t}</p>" for t in s["text"][:1])
     access = "\n".join(f'''              <li><a href="{game_url(g)}">{g["title"]}</a>
@@ -447,9 +455,9 @@ def feature(data, by_slug):
       </section>'''
 
 
-def feature_page(data, games):
+def feature_page(data, games, story):
     """features/<slug>/: the whole Weekend Feature, one readable column with its figures and clips."""
-    f = data["feature"]
+    f = {**story, "page": data["feature"]["page"], "label": data["feature"]["label"]}
     root = "../../"
     game = next(g for g in games if g["slug"] == f["game"])
     plain = re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"])
@@ -1001,7 +1009,7 @@ def build_front(data):
     released = [g for g in games if playable(g)]
     coming = [g for g in games if not playable(g)]
 
-    f = data["feature"]
+    f = latest_story(data)
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
     index += [("#feature", f["index_line"], f["page"]), ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box on one shelf", "C2"),
@@ -1062,7 +1070,8 @@ def build():
     pages["special-features/index.html"] = special_features(data, games)
     pages["play-on-hardware/index.html"] = hardware_page(games)
     pages["minis/index.html"] = minis_index(data, games)
-    pages[f"features/{data['feature']['slug']}/index.html"] = feature_page(data, games)
+    for story in data["feature"]["stories"]:
+        pages[f"features/{story['slug']}/index.html"] = feature_page(data, games, story)
     for item in data["minis"]["items"]:
         pages[f"minis/{item['slug']}/index.html"] = mini_page(data, games, item)
         pages[f"minis/{item['slug']}/gbstudio.json"] = mini_config(item)
