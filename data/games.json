@@ -378,35 +378,22 @@
     ]
   },
   "feature": {
-    "game": "prism",
+    "game": "inkspring",
     "page": "B1",
     "label": "The Weekend Feature",
-    "headline": "Miss a Box, Play for Another Chance",
-    "deck": "Submit a bad grid in Insane, or run out the clock, and Prism Sudoku deals one of three minigames. Win and your Sudoku comes back with time to fix it.",
-    "index_line": "Three ways to earn another chance",
-    "items": [
-      {
-        "kicker": "Block Run", "ink": "c",
-        "src": "assets/prism/block-round-one.png", "width": 160, "height": 144,
-        "alt": "Block Run, a falling-block game. The opening straight piece hovers above a row with a four-cell gap.",
-        "headline": "Clear a Line for Every Box You Left Undone",
-        "text": "Move, rotate and drop. The goal is one line per unfinished or incorrect 3×3 box, plus one for each challenge you’ve already cleared this attempt. The opening straight piece fits the gap for 105 points."
-      },
-      {
-        "kicker": "Minesweeper", "ink": "m",
-        "src": "assets/prism/mines-open.png", "width": 160, "height": 144,
-        "alt": "Minesweeper on a nine by nine field with four squares already open in one corner and ten mines to find.",
-        "headline": "Four Open Squares and a Field of Ten Mines",
-        "text": "One corner of the 9×9 field starts open, so your first move is a deduction and not a guess. Uncover three safe squares per unfinished box, plus two for each earlier win, up to 36."
-      },
-      {
-        "kicker": "Prism Ski", "ink": "y",
-        "src": "assets/prism/ski-slope.png", "width": 160, "height": 144,
-        "alt": "Prism Ski. A skier in red heads downhill toward two pine trees with 450 meters to go.",
-        "headline": "Fifty Meters a Box, Mind the Trees",
-        "text": "Steer left and right to dodge the pines. Hold Down to tuck and ski at double speed. With all nine boxes unfinished the first run is 450 meters. Hit a tree and the attempt is over."
-      }
-    ],
+    "slug": "announcer",
+    "kicker": "Love Letters",
+    "headline": "He’s Heating Up: Teaching a Game Boy to Shout Like NBA&nbsp;Jam",
+    "deck": "Tim Kitzrow’s calls made a generation of kids turn around in the arcade. Inkspring can’t fit his voice on a cartridge, so its announcer sings the words instead, in under a kilobyte.",
+    "byline": "From the Games Desk",
+    "index_line": "Boomshakalaka in under a kilobyte",
+    "_body": "The article lives in data/features/<slug>.html. The front page prints its first `lede` paragraphs and the hero figure, then jumps to features/<slug>/.",
+    "lede": 2,
+    "hero": {
+      "src": "assets/features/announcer/boom-shakalaka.png", "width": 1280, "height": 920, "smooth": true,
+      "alt": "A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call.",
+      "caption": "“BOOM SHAKALAKA!” as Inkspring writes it (top) and as the speaker plays it (bottom)."
+    },
     "sidebar": {
       "page": "B2",
       "index_line": "Color-blind modes and grayscale",
