@@ -3,6 +3,7 @@
   "games": [
     {
       "slug": "prism",
+      "tagline": "The puzzle in nine colors.",
       "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Prism Sudoku",
       "section": "Sudoku",
@@ -70,6 +71,7 @@
     },
     {
       "slug": "inkspring",
+      "tagline": "Five letters. Six guesses.",
       "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Inkspring",
       "section": "Word Game",
@@ -135,6 +137,7 @@
     },
     {
       "slug": "honey-tilt",
+      "tagline": "Shoot the letters. Bank the word.",
       "manual": { "from": "First ball", "to": "Get it running" },
       "title": "Honey Tilt",
       "section": "Word Pinball",
@@ -197,6 +200,7 @@
     },
     {
       "slug": "cypher-grid-zero",
+      "tagline": "Push the letters. Dodge the patrol.",
       "title": "Cypher Grid Zero",
       "section": "Tactical Crossword",
       "ink": "k",

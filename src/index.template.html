@@ -81,6 +81,14 @@
 
 {{feature}}
 
+      <!-- THE MINIS -->
+      <section class="more-games" id="more-games" aria-labelledby="more-games-hed">
+        <h2 class="rail-hed" id="more-games-hed">More Games <span class="folio">The Minis, Section N</span></h2>
+        <div class="more-grid">
+{{more_games}}
+        </div>
+      </section>
+
       <!-- BOX SCORE -->
       <section class="scores" id="scores">
         <header class="section-head">
@@ -92,19 +100,7 @@
         </div>
       </section>
 
-      <!-- THE COLLECTION: every box on one shelf, then the minis -->
-      <section class="collection" aria-label="Every game">
-        <color-pages-shelf id="box-shelf">
-          <a href="./web-spin/index.html">Explore the game boxes</a>
-        </color-pages-shelf>
-
-        <div class="more-games" id="more-games">
-          <h2 class="rail-hed">More Games <span class="folio">The Minis, Section N</span></h2>
-          <div class="more-grid">
-{{more_games}}
-          </div>
-        </div>
-      </section>
+{{access}}
 
     </main>
 
@@ -121,6 +117,5 @@
   </div>
 
   <script src="script.js?v={{v_script}}" defer></script>
-  <script src="./web-spin/box-shelf.js?v={{v_shelf}}" defer></script>
 </body>
 </html>

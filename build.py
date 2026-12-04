@@ -291,15 +291,6 @@ def story(game, plate_no, layout="lead"):
           </div>
         </article>'''
 
-    keys = "\n".join(
-        f'              <li><span class="tile t-{tone}">{mark}</span><span>{text}</span></li>'
-        for mark, tone, text in game["keybox"]["rows"])
-    f = game["figure"]
-    side = "" if pairs_with_plate(game) else f'''
-          <figure>
-            {img(f)}
-            <figcaption>{f["caption"]}</figcaption>
-          </figure>'''
     article = f'''<article class="story">
           {head}
           <div class="copy cols-2">
@@ -313,36 +304,50 @@ def story(game, plate_no, layout="lead"):
 
         {second}
 
-        <aside class="briefs" aria-label="{attr(game["title"])} at a glance">{side}
-          <div class="clue-key">
-            <h3>{game["keybox"]["title"]}</h3>
-            <ul>
-{keys}
-            </ul>
-          </div>
-        </aside>
+{box_card(game)}
       </section>'''
 
 
-def front_stories(games):
-    """Lay the front out like a paper: a lead, a mirrored second story, then the rest in pairs,
-    the first pair with pictures on top and the next with small pictures beside the copy."""
-    out, i, pair_no = [], 0, 0
-    for i, g in enumerate(games[:2]):
-        out.append(story(g, i + 1, "lead" if i == 0 else "mirror"))
-    rest = games[2:]
-    for j in range(0, len(rest), 2):
-        two = rest[j:j + 2]
-        if len(two) == 1:
-            out.append(story(two[0], j + 3, "lead"))
-            break
-        layout = "half" if pair_no % 2 == 0 else "thumb"
-        pair_no += 1
-        halves = "\n".join(story(g, j + 3 + k, layout) for k, g in enumerate(two))
-        out.append(f'''      <section class="story-pair">
-{halves}
-      </section>''')
-    return "\n\n".join(out)
+def first_release(game):
+    """The date a game first came out: its oldest GitHub release, else its listed release date."""
+    rel = [r for r in releases_of(game) if not r["prerelease"]] if game.get("repo") else []
+    return min(r["date"] for r in rel) if rel else game.get("released")
+
+
+def box_card(game):
+    """A front story's sidebar: the game's 3D box, cut out of its render, with the name, the tagline
+    from the box, when it first came out, and links to its page, its repository and its player.
+    Greg asked for these three links here (2026-12-04), the one exception to the front's no-buttons rule."""
+    slug_dir = game["cover"]["src"].split("/")[1]
+    box3d = ROOT / "assets" / slug_dir / "box-3d.webp"
+    if box3d.exists():
+        art = (f'<img class="art" src="assets/{slug_dir}/box-3d.webp?v={version_of(box3d.relative_to(ROOT))}" '
+               f'width="600" height="816" alt="{attr(game["title"])} box art" loading="lazy">')
+    else:
+        art = f'<img class="art flat" src="{art_png(game, "box")}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">'
+    first = first_release(game)
+    links = [f'<a href="{game_url(game)}">Game page<span class="visually-hidden">: {attr(game["title"])}</span></a>']
+    if game.get("repo"):
+        links.append(f'<a href="{repo_url(game)}">GitHub</a>')
+    if playable(game) and game.get("play"):
+        links.append(f'<a href="{attr(game["play"])}">Play in browser</a>')
+    when = f'First released {long_date(first)}' if first and playable(game) else STATUS[status(game)]
+    return f'''        <aside class="briefs box-card" aria-label="{attr(game["title"])} at a glance">
+          <a class="box-card-art" href="{game_url(game)}" tabindex="-1">{art}</a>
+          <h3 class="box-card-name"><a href="{game_url(game)}">{game["title"]}</a></h3>
+{f'          <p class="box-card-tag">{game["tagline"]}</p>{chr(10)}' if game.get("tagline") else ""}          <p class="box-card-date">{when}</p>
+          <ul class="box-card-links">
+{chr(10).join(f"            <li>{l}</li>" for l in links)}
+          </ul>
+        </aside>'''
+
+
+def front_stories(games, count=2):
+    """The front prints the newest game news: the `count` games with the most recent releases,
+    a lead and a mirrored second story. Older news lives on each game's page."""
+    news = [g for g in games if latest_release(g)] or [g for g in games if playable(g)]
+    news = sorted(news, key=lambda g: (latest_release(g) or {}).get("date") or g.get("released") or "", reverse=True)
+    return "\n\n".join(story(g, i + 1, "lead" if i == 0 else "mirror") for i, g in enumerate(news[:count]))
 
 
 def card(game):
@@ -431,8 +436,9 @@ def feature_story(f, game, shown):
 
 
 def feature(data, by_slug):
-    """B1 on the front. Every Weekend Feature is printed; script.js shows one at random on each load.
-    Without script the latest one shows. The Accessibility sidebar (B2) sits under them."""
+    """B1 and B2 on the front, as (feature, accessibility). Every Weekend Feature is printed; script.js
+    shows one at random on each load, and without script the latest one shows. Accessibility (B2)
+    closes the front page."""
     f = latest_story(data)
     sec = data["feature"]
     stories = "\n".join(
@@ -455,11 +461,12 @@ def feature(data, by_slug):
     return f'''      <!-- {f["page"]} WEEKEND FEATURE: one story at random on each load (script.js) -->
       <section class="supplement" id="feature">
 {stories}
-
+      </section>''', f'''      <!-- {s["page"]} ACCESSIBILITY -->
+      <section class="supplement access-row" aria-labelledby="access-hed">
         <div class="feature-row">
           <article class="access" id="access">
             <p class="kicker k-k">{s["kicker"]}</p>
-            <h3 class="hed hed-md">{s["headline"]}</h3>
+            <h3 class="hed hed-md" id="access-hed">{s["headline"]}</h3>
 {text}
           </article>
 {figs}
@@ -1053,9 +1060,9 @@ def build_front(data):
 
     f = latest_story(data)
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
-    index += [("#feature", f["index_line"], f["page"]), ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
-              ("#scores", "The box scores", "C1"), ("#box-shelf", "Every box on one shelf", "C2"),
-              ("#more-games", "More games: the minis", "C3"),
+    index += [("#feature", f["index_line"], f["page"]),
+              ("#more-games", "More games: the minis", "C1"), ("#scores", "The box scores", "C2"),
+              ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
               ("special-features/", data["special_features"]["index_line"], "S1")]
 
@@ -1073,6 +1080,7 @@ def build_front(data):
               <span>{m["headline"]}</span>
             </a>''' for m in data["minis"]["items"])
 
+    feature_html, access_html = feature(data, by_slug)
     return fill(TEMPLATE.read_text(encoding="utf-8"), {
         "meta_description": attr(meta),
         "og_description": attr(og),
@@ -1083,14 +1091,14 @@ def build_front(data):
         "index": "\n".join(f'            <li><a href="{attr(u)}">{t}</a><span>{p}</span></li>' for u, t, p in index),
         "around_town": around_town(games),
         "stories": front_stories(games),
-        "feature": feature(data, by_slug),
+        "feature": feature_html,
+        "access": access_html,
         "box_score_hed": "Every Cartridge, by the Numbers",
         "box_scores": "\n".join(box_score(g) for g in games),
         "more_games": more,
         "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
-        "v_shelf": version_of("web-spin/box-shelf.js", "web-spin/box-shelf.css"),
     })
 
 
