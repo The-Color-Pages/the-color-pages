@@ -34,7 +34,7 @@ PAGE_TEMPLATE = ROOT / "src" / "page.template.html"
 MINI_TEMPLATE = ROOT / "src" / "mini.template.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i"}
+FRAME = {"c": "", "m": " frame-m", "y": " frame-y", "k": " frame-k", "o": " frame-o", "i": " frame-i", "g": " frame-g"}
 # Every game is released, in beta, in pre-release or coming soon. Released and beta games can be
 # played and downloaded; they are the only ones with a square in Today's Games. The rest are listed
 # in Around Town, with the beta games.
@@ -507,7 +507,7 @@ def feature_page(data, games, story):
 BOX_DIRS = ("assets/{slug}/box", "web-spin/assets/{slug}", "web-spin/assets/{repo}", "special-features/assets/{slug}")
 BOX_FACES = (("front", "f-front"), ("back", "f-back"), ("spine-left", "f-left"),
              ("spine-right", "f-right"), ("top", "f-top"), ("bottom", "f-bottom"))
-INK_HEX = {"c": "#00aeef", "m": "#ec008c", "y": "#ffe600", "k": "#161616", "o": "#f7941d", "i": "#2e3192"}
+INK_HEX = {"c": "#00aeef", "m": "#ec008c", "y": "#ffe600", "k": "#161616", "o": "#f7941d", "i": "#2e3192", "g": "#244d41"}
 
 
 def box_dir(game):
@@ -934,7 +934,11 @@ def emulator_art_section(game, root):
     art = game.get("emulator_art")
     if not art:
         return ""
-    original = art["original"]
+    original = art.get("original")
+    red_links = ""
+    if original:
+        red_links = f'''
+          <p>Original red edition · <a href="{root}{attr(original['box'])}">Turn the box</a> · <a href="{root}{attr(original['cartridge'])}">Spin the cartridge</a> · <a href="{root}{attr(original['front'])}" download="{attr(art['rom_stem'])}.png">Download box front (PNG)</a></p>'''
     return f'''
 
       <section class="game-more" id="emulator-art" aria-labelledby="emulator-art-hed">
@@ -947,8 +951,7 @@ def emulator_art_section(game, root):
             <a class="btn" href="{root}{attr(art["pack"])}" download>Download artwork (ZIP)</a>
             <a class="btn btn-ghost" href="{root}cartridges/#{attr(art["cartridge"])}">Spin the cartridge</a>
             <a class="btn btn-ghost" href="{root}play-on-hardware/#emulators">Get an emulator</a>
-          </p>
-          <p>Original red edition · <a href="{root}{attr(original['box'])}">Turn the box</a> · <a href="{root}{attr(original['cartridge'])}">Spin the cartridge</a> · <a href="{root}{attr(original['front'])}" download="Lefty-Taxi.png">Download box front (PNG)</a></p>
+          </p>{red_links}
         </div>
       </section>'''
 

@@ -27,7 +27,10 @@
       editions: [{ id: "blue-rx", name: "Blue RX", folder: "lefty-taxi-blue-rx" },
                  { id: "red", name: "Original red", folder: "lefty-taxi" }],
       back: "Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.",
-      facts: ["On the meter — Clock in for 75 seconds. Every delivery buys you more time.", "Close call — Slip past oncoming traffic for a three-dollar bonus."] }
+      facts: ["On the meter — Clock in for 75 seconds. Every delivery buys you more time.", "Close call — Slip past oncoming traffic for a three-dollar bonus."] },
+    { slug: "air-and-fir", title: "Air & Fir", ink: "#244D41", line: "Special Features", dir: "../special-features/assets",
+      back: "Leave the city at nine, follow the Hudson to the nursery and bring a tree home for the Christmas portrait. The photographer loses the light at 16:20.",
+      facts: ["At the nursery — Arrive early for the widest choice of trees.", "On the return — Ease off in the bends to steady the crown."] }
   ];
   const faces = [
     ["front", "front"], ["back", "back"], ["side left", "spine-left"],

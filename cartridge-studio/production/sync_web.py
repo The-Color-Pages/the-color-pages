@@ -10,6 +10,7 @@ from editions import EDITION_SLUGS, PRODUCTION, catalog, edition
 
 BLUE_RX = Path("artwork/lefty-taxi/rx-oval-light/cartridge")
 BLUE_SLUG = "lefty-taxi-blue-rx"
+AIR_AND_FIR = Path("artwork/air-and-fir/cartridge")
 
 
 def website_catalog():
@@ -22,13 +23,19 @@ def website_catalog():
         "build": "Dec 5 pre-release · b2680ba4", "romKiB": 256,
         "modelUrl": "../" + (BLUE_RX / "lefty-taxi.glb").as_posix(), "alternate": original,
     })
+    entries.append({
+        "title": "Air & Fir", "series": "Special Features", "slug": "air-and-fir",
+        "shell": "#ADE8C6", "finish": "Fir glass", "opaqueFinish": "Fir enamel",
+        "mapper": "MBC5", "romKiB": 256, "ramKiB": 32, "headerType": "0x1E",
+        "features": "Rumble · battery-backed RAM", "build": "Dec 5 pre-release · a5d92fb",
+        "modelUrl": "../" + (AIR_AND_FIR / "air-and-fir.glb").as_posix(),
+    })
     return entries
 
 
 def sync():
     studio = PRODUCTION.parent
     target = studio.parent / "cartridges"
-    source_art = studio.parent / BLUE_RX
     files = [(studio / "mapper-reference/mapper-guide.pdf", target / "mapper-guide.pdf")]
     for slug in EDITION_SLUGS:
         files.append((studio / "models" / f"{slug}.glb", target / "models" / f"{slug}.glb"))
@@ -36,9 +43,15 @@ def sync():
         for folder in folders:
             files.append((studio / "web" / folder / f"{slug}.webp",
                           target / "posters" / folder / f"{slug}.webp"))
-    posters = [(source_art / f"lefty-taxi-{style}.png", target / "posters" / folder / f"{BLUE_SLUG}.webp")
-               for style, folder in (("clear", ""), ("opaque", "opaque"), ("board", "boards"))]
-    for source in [source_art / "lefty-taxi.glb", *(src for src, _ in files + posters)]:
+    editions = [(BLUE_RX, "lefty-taxi", BLUE_SLUG), (AIR_AND_FIR, "air-and-fir", "air-and-fir")]
+    posters = []
+    for directory, name, slug in editions:
+        source_art = studio.parent / directory
+        if not (source_art / f"{name}.glb").is_file():
+            raise FileNotFoundError(source_art / f"{name}.glb")
+        for style, folder in (("clear", ""), ("opaque", "opaque"), ("board", "boards")):
+            posters.append((source_art / f"{name}-{style}.png", target / "posters" / folder / f"{slug}.webp"))
+    for source, _ in files + posters:
         if not source.is_file():
             raise FileNotFoundError(source)
     for source, destination in files:

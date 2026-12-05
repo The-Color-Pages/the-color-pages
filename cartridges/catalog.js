@@ -125,5 +125,20 @@ window.cartridgeCatalog = [
     "features": "Rumble · battery-backed RAM",
     "build": "Local cartridge build",
     "hardwareNote": null
+  },
+  {
+    "title": "Air & Fir",
+    "series": "Special Features",
+    "slug": "air-and-fir",
+    "shell": "#ADE8C6",
+    "finish": "Fir glass",
+    "opaqueFinish": "Fir enamel",
+    "mapper": "MBC5",
+    "romKiB": 256,
+    "ramKiB": 32,
+    "headerType": "0x1E",
+    "features": "Rumble · battery-backed RAM",
+    "build": "Dec 5 pre-release · a5d92fb",
+    "modelUrl": "../artwork/air-and-fir/cartridge/air-and-fir.glb"
   }
 ];
