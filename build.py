@@ -556,14 +556,20 @@ def shelf_caption(game):
         return f'          <p id="contents-{slug}" data-box="{slug}" hidden><a href="{game_url(game)}">{title}</a> box art</p>'
     manual = (f'<a href="{manual_url(game)}">Read manual</a>' if has_manual(game)
               else '<span class="shelf-coming">Manual coming</span>')
+    # "Switch to cartridge" trades the box out front for the 3D cartridge (script.js); without
+    # scripts or WebGL the link opens the cartridge page. The thumbnail shows whichever is put away.
+    d = box_dir(game)
+    front = f"{d}/front.webp?v={version_of(d + '/front.webp')}" if d else ""
+    released = "true" if game.get("status") == "released" else "false"
     return f'''          <div id="contents-{slug}" class="shelf-contents" data-box="{slug}" hidden>
-            <img class="art" src="{poster}?v={version_of(poster)}" width="960" height="1093" alt="{attr(title)} cartridge" loading="lazy">
+            <img class="art" src="{poster}?v={version_of(poster)}" width="960" height="1093" alt="{attr(title)} cartridge" loading="lazy"
+                 data-box-art="{front}">
             <div>
               <h3>{title}</h3>
               <div class="shelf-links">
-                <a href="cartridges/#{cartridge}">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#{cartridge}" data-model="cartridges/models/{cartridge}.glb?v={version_of(f'cartridges/models/{cartridge}.glb')}" data-released="{released}">Switch to cartridge</a>
                 {manual}
-                <a href="{game_url(game)}">Game story</a>
+                <a href="{game_url(game)}">Game page</a>
               </div>
             </div>
           </div>'''
@@ -602,6 +608,10 @@ def shelf(games):
             </ol>
             <img class="bookend bookend-r" src="assets/shelf/lion.svg" width="240" height="200" alt="">
             <div class="shelf-board" aria-hidden="true"><i class="board-top"></i><i class="board-edge"></i></div>
+            <div class="shelf-cart" hidden data-runtime="cartridges/runtime/three-viewer.min.js?v={version_of('cartridges/runtime/three-viewer.min.js')}" data-script="cartridges/shelf-cartridge.js?v={version_of('cartridges/shelf-cartridge.js')}">
+              <img class="shelf-cart-still" alt="">
+              <canvas aria-label="Cartridge. Drag to turn it." tabindex="0"></canvas>
+            </div>
           </div>
           <div class="shelf-caption" aria-live="polite">
 {chr(10).join(captions)}

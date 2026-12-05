@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=f6225cf64e">
+  <link rel="stylesheet" href="styles.css?v=5811b88eaf">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -870,71 +870,81 @@
             </ol>
             <img class="bookend bookend-r" src="assets/shelf/lion.svg" width="240" height="200" alt="">
             <div class="shelf-board" aria-hidden="true"><i class="board-top"></i><i class="board-edge"></i></div>
+            <div class="shelf-cart" hidden data-runtime="cartridges/runtime/three-viewer.min.js?v=d1beb4f2f2" data-script="cartridges/shelf-cartridge.js?v=61a2c3e863">
+              <img class="shelf-cart-still" alt="">
+              <canvas aria-label="Cartridge. Drag to turn it." tabindex="0"></canvas>
+            </div>
           </div>
           <div class="shelf-caption" aria-live="polite">
           <div id="contents-prism" class="shelf-contents" data-box="prism" hidden>
-            <img class="art" src="cartridges/posters/prism-sudoku.webp?v=cfa91ff95b" width="960" height="1093" alt="Prism Sudoku cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/prism-sudoku.webp?v=cfa91ff95b" width="960" height="1093" alt="Prism Sudoku cartridge" loading="lazy"
+                 data-box-art="web-spin/assets/prism-sudoku/front.webp?v=f0a5bc4dae">
             <div>
               <h3>Prism Sudoku</h3>
               <div class="shelf-links">
-                <a href="cartridges/#prism-sudoku">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#prism-sudoku" data-model="cartridges/models/prism-sudoku.glb?v=af0fcc606c" data-released="true">Switch to cartridge</a>
                 <a href="manuals/prism/">Read manual</a>
-                <a href="games/prism/">Game story</a>
+                <a href="games/prism/">Game page</a>
               </div>
             </div>
           </div>
           <div id="contents-inkspring" class="shelf-contents" data-box="inkspring" hidden>
-            <img class="art" src="cartridges/posters/inkspring.webp?v=98919bd1ad" width="960" height="1093" alt="Inkspring cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/inkspring.webp?v=98919bd1ad" width="960" height="1093" alt="Inkspring cartridge" loading="lazy"
+                 data-box-art="web-spin/assets/inkspring/front.webp?v=017d575b0b">
             <div>
               <h3>Inkspring</h3>
               <div class="shelf-links">
-                <a href="cartridges/#inkspring">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#inkspring" data-model="cartridges/models/inkspring.glb?v=f829d71c39" data-released="true">Switch to cartridge</a>
                 <a href="manuals/inkspring/">Read manual</a>
-                <a href="games/inkspring/">Game story</a>
+                <a href="games/inkspring/">Game page</a>
               </div>
             </div>
           </div>
           <div id="contents-honey-tilt" class="shelf-contents" data-box="honey-tilt" hidden>
-            <img class="art" src="cartridges/posters/opaque/honey-tilt-v1.webp?v=1bf02c9b02" width="960" height="1093" alt="Honey Tilt cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/opaque/honey-tilt-v1.webp?v=1bf02c9b02" width="960" height="1093" alt="Honey Tilt cartridge" loading="lazy"
+                 data-box-art="web-spin/assets/honey-tilt/front.webp?v=1d36a1b4bc">
             <div>
               <h3>Honey Tilt</h3>
               <div class="shelf-links">
-                <a href="cartridges/#honey-tilt-v1">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#honey-tilt-v1" data-model="cartridges/models/honey-tilt-v1.glb?v=0a3d3ad293" data-released="false">Switch to cartridge</a>
                 <a href="manuals/honey-tilt/">Read manual</a>
-                <a href="games/honey-tilt/">Game story</a>
+                <a href="games/honey-tilt/">Game page</a>
               </div>
             </div>
           </div>
           <div id="contents-cypher-grid-zero" class="shelf-contents" data-box="cypher-grid-zero" hidden>
-            <img class="art" src="cartridges/posters/opaque/cypher-grid-zero.webp?v=be9d72e7ec" width="960" height="1093" alt="Cypher Grid Zero cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/opaque/cypher-grid-zero.webp?v=be9d72e7ec" width="960" height="1093" alt="Cypher Grid Zero cartridge" loading="lazy"
+                 data-box-art="web-spin/assets/cypher-grid-zero/front.webp?v=914c352433">
             <div>
               <h3>Cypher Grid Zero</h3>
               <div class="shelf-links">
-                <a href="cartridges/#cypher-grid-zero">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#cypher-grid-zero" data-model="cartridges/models/cypher-grid-zero.glb?v=0953e609f5" data-released="false">Switch to cartridge</a>
                 <span class="shelf-coming">Manual coming</span>
-                <a href="games/cypher-grid-zero/">Game story</a>
+                <a href="games/cypher-grid-zero/">Game page</a>
               </div>
             </div>
           </div>
           <div id="contents-excitebird" class="shelf-contents" data-box="excitebird" hidden>
-            <img class="art" src="cartridges/posters/opaque/excitebird.webp?v=c85349eaae" width="960" height="1093" alt="Excitebird cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/opaque/excitebird.webp?v=c85349eaae" width="960" height="1093" alt="Excitebird cartridge" loading="lazy"
+                 data-box-art="special-features/assets/excitebird/front.webp?v=9134150b3b">
             <div>
               <h3>Excitebird</h3>
               <div class="shelf-links">
-                <a href="cartridges/#excitebird">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#excitebird" data-model="cartridges/models/excitebird.glb?v=3d64a3346d" data-released="false">Switch to cartridge</a>
                 <span class="shelf-coming">Manual coming</span>
-                <a href="games/excitebird/">Game story</a>
+                <a href="games/excitebird/">Game page</a>
               </div>
             </div>
           </div>
           <div id="contents-lefty-taxi" class="shelf-contents" data-box="lefty-taxi" hidden>
-            <img class="art" src="cartridges/posters/opaque/lefty-taxi.webp?v=a5d2437901" width="960" height="1093" alt="Lefty Taxi cartridge" loading="lazy">
+            <img class="art" src="cartridges/posters/opaque/lefty-taxi.webp?v=a5d2437901" width="960" height="1093" alt="Lefty Taxi cartridge" loading="lazy"
+                 data-box-art="special-features/assets/lefty-taxi/front.webp?v=c8dc672e4c">
             <div>
               <h3>Lefty Taxi</h3>
               <div class="shelf-links">
-                <a href="cartridges/#lefty-taxi">Spin cartridge</a>
+                <a class="shelf-switch" href="cartridges/#lefty-taxi" data-model="cartridges/models/lefty-taxi.glb?v=ab73711514" data-released="false">Switch to cartridge</a>
                 <span class="shelf-coming">Manual coming</span>
-                <a href="games/lefty-taxi/">Game story</a>
+                <a href="games/lefty-taxi/">Game page</a>
               </div>
             </div>
           </div>
@@ -984,6 +994,6 @@
     </footer>
   </div>
 
-  <script src="script.js?v=c8a103dba8" defer></script>
+  <script src="script.js?v=92c25e7083" defer></script>
 </body>
 </html>

@@ -161,7 +161,7 @@
       carton.animate(frames, { duration: 900 });
     };
 
-    const putBack = () => {
+    const putBack = (keepCaption = false) => {
       if (!open) return;
       const button = open;
       fadeLamp(button, lampFor(button));
@@ -169,14 +169,90 @@
       drag = null;
       button.setAttribute("aria-pressed", "false");
       button.closest(".shelf-slot").classList.remove("is-out");
-      section.classList.remove("is-inspecting");
       move(button, "home");
       // Back on the shelf, the slot's own hover lift takes over again.
       setTimeout(() => { if (open !== button) button.querySelector(".carton").removeAttribute("style"); }, still.matches ? 0 : 920);
+      if (keepCaption) return;
+      section.classList.remove("is-inspecting");
       captions.forEach((c) => { c.hidden = true; });
     };
 
+    // "Switch to cartridge": the box goes back on the shelf and its cartridge takes its place out
+    // front, in 3D (cartridges/shelf-cartridge.js, loaded the first time). The still shows until
+    // the model is ready, and stays if the browser can't draw it. "Switch to box" trades back.
+    const cart = shelf.querySelector(".shelf-cart");
+    const cartStill = cart?.querySelector(".shelf-cart-still");
+    const cartCanvas = cart?.querySelector("canvas");
+    let cartFor = null, viewer = null;
+    const load = (src) => new Promise((done, fail) => {
+      const script = document.createElement("script");
+      script.src = src; script.onload = done; script.onerror = fail;
+      document.head.append(script);
+    });
+    const getViewer = () => viewer || (viewer = load(cart.dataset.runtime)
+      .then(() => load(cart.dataset.script))
+      .then(() => window.createShelfCartridge(cartCanvas))
+      .catch(() => null));
+    const placeCart = () => {
+      const r = row.getBoundingClientRect();
+      const h = Math.min(window.innerWidth < 721 ? 300 : 360, window.innerHeight * 0.6, r.width * 0.75 * 122 / 96);
+      cart.style.setProperty("--cart-h", `${Math.round(h)}px`);
+    };
+    const captionFor = (button) => captions.find((c) => c.dataset.box === button.dataset.box);
+    const setSwitch = (caption, toBox) => {
+      const link = caption?.querySelector(".shelf-switch");
+      const art = caption?.querySelector(".art");
+      if (!link) return;
+      link.textContent = toBox ? "Switch to box" : "Switch to cartridge";
+      if (art && art.dataset.boxArt) {
+        if (!art.dataset.cartArt) art.dataset.cartArt = art.getAttribute("src");
+        art.src = toBox ? art.dataset.boxArt : art.dataset.cartArt;
+        art.alt = art.alt.replace(/ (cartridge|box)$/, toBox ? " box" : " cartridge");
+      }
+    };
+    const hideCart = () => {
+      if (!cartFor) return;
+      setSwitch(captionFor(cartFor), false);
+      cartFor = null;
+      cart.hidden = true;
+      cart.classList.remove("is-ready");
+      viewer?.then((v) => v?.hide());
+    };
+    const showCart = (button) => {
+      const caption = captionFor(button);
+      const link = caption?.querySelector(".shelf-switch");
+      if (!cart || !link) return false;
+      putBack(true);
+      cartFor = button;
+      setSwitch(caption, true);
+      cartStill.src = caption.querySelector(".art").dataset.cartArt || caption.querySelector(".art").src;
+      cartStill.alt = `${caption.querySelector("h3").textContent} cartridge`;
+      placeCart();
+      cart.classList.remove("is-ready");
+      cart.hidden = false;
+      getViewer()
+        .then((v) => v && v.show(link.dataset.model, link.dataset.released === "true"))
+        .then((drawn) => { if (drawn && cartFor === button) cart.classList.add("is-ready"); })
+        .catch(() => {});
+      return true;
+    };
+    const closeAll = () => {
+      if (cartFor) {
+        hideCart();
+        section.classList.remove("is-inspecting");
+        captions.forEach((c) => { c.hidden = true; });
+      }
+      putBack();
+    };
+    cartCanvas?.addEventListener("keydown", (event) => {
+      const arrows = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] };
+      if (!arrows[event.key]) return;
+      event.preventDefault();
+      viewer?.then((v) => v?.turn(...arrows[event.key]));
+    });
+
     const takeDown = (button) => {
+      hideCart();
       putBack();
       fadeLamp(button, lampFor(button));
       open = button;
@@ -220,14 +296,22 @@
     shelf.addEventListener("dragstart", (event) => event.preventDefault());
 
     shelf.addEventListener("click", (event) => {
+      const swap = event.target.closest(".shelf-switch");
+      if (swap) {
+        if (cartFor) { event.preventDefault(); takeDown(cartFor); }
+        else if (open && showCart(open)) event.preventDefault();
+        return;
+      }
       if (event.target.closest(".shelf-caption")) return;
+      // Dragging the cartridge turns it; clicks on it don't put anything away.
+      if (cart && cart.contains(event.target)) return;
       if (dragged) { dragged = false; return; }
       const button = event.target.closest(".shelf-box");
-      if (!button) return putBack();
+      if (!button) return closeAll();
       if (button === open) putBack(); else takeDown(button);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && open) { const b = open; putBack(); b.focus(); return; }
+      if (event.key === "Escape" && (open || cartFor)) { const b = open || cartFor; closeAll(); b.focus(); return; }
       // With the box out and its spine focused, the arrow keys turn it a quarter at a time.
       const arrows = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, 20], ArrowDown: [0, -20] };
       if (open && document.activeElement === open && arrows[event.key]) {
@@ -235,8 +319,9 @@
         turn(...arrows[event.key]);
       }
     });
-    document.addEventListener("click", (event) => { if (open && !shelf.contains(event.target)) putBack(); });
+    document.addEventListener("click", (event) => { if ((open || cartFor) && !shelf.contains(event.target)) closeAll(); });
     window.addEventListener("resize", () => {
+      if (cartFor) placeCart();
       if (open) { open.querySelector(".carton").style.transform = poses(open).front; light(open); }
     });
     if (location.hash === "#shelf") {
