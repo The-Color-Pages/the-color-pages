@@ -71,7 +71,9 @@ Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.
 
 ## The Box Shelf
 
-`#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, open the available manual or read the game story. `cartridges/` contains the interactive viewer, six GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
+`#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, open the available manual or read the game story. `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
+
+The cartridge viewer offers clear plastic, opaque plastic and the exposed board for builds with a verified mapper. Honey Tilt includes the [daily-hives browser build](https://gastevens.github.io/your-honey-tilt/) with MBC3 and the [v1.0.0 download](https://github.com/gastevens/your-honey-tilt/releases/tag/v1.0.0) with MBC5. The viewer reads its build metadata from `cartridges/catalog.js`. An unspecified mapper defaults to opaque. The [illustrated mapper guide](cartridges/mapper-guide.pdf) covers the reference boards.
 
 `web-spin/` holds the standalone box viewer, a web component that lets visitors turn each game's box in 3D. It loads its own stylesheet and WebP faces relative to `box-shelf.js`, picks up the page's fonts and colors, and falls back to a link to `web-spin/index.html` (still images) when it can't run. To add a box, drop six faces and a poster into `web-spin/assets/<slug>/` and add the game to the list at the top of `box-shelf.js`.
 

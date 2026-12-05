@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cartridge viewer · The Color Pages</title>
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="viewer.css?v=mapper-1">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
   <script defer src="runtime/three-viewer.min.js"></script>
-  <script defer src="catalog.js"></script>
-  <script defer src="viewer.js"></script>
+  <script defer src="catalog.js?v=mapper-1"></script>
+  <script defer src="inspection.js?v=mapper-1"></script>
+  <script defer src="viewer.js?v=mapper-1"></script>
 </head>
 <body>
   <header>
@@ -28,6 +29,19 @@
         <div><div id="series" class="small"></div><h1 id="title">Cartridge viewer</h1></div>
         <div id="finish" class="finish"></div>
       </div>
+      <div id="build-switch" hidden>
+        <label for="build-choice">Game build</label>
+        <select id="build-choice"></select>
+      </div>
+      <div class="inspection-bar">
+        <fieldset id="inspection">
+          <legend>Cartridge display</legend>
+          <label><input type="radio" name="appearance" value="clear"><span>Clear</span></label>
+          <label><input type="radio" name="appearance" value="opaque"><span>Opaque</span></label>
+          <label><input type="radio" name="appearance" value="board"><span>Board only</span></label>
+        </fieldset>
+        <a class="guide-link" href="./mapper-guide.pdf">Mapper guide <small>PDF</small></a>
+      </div>
       <div id="stage">
         <img id="poster" alt="" hidden>
         <canvas id="model" tabindex="0" aria-label="Rotate cartridge with arrow keys. Use plus or minus to zoom." hidden></canvas>
@@ -41,8 +55,11 @@
           <button type="button" id="zoomin" aria-label="Zoom in" disabled>+</button>
         </div>
       </div>
+      <dl id="specs" aria-label="Build hardware"></dl>
+      <p id="hardware-note" hidden></p>
+      <p id="layout-note" hidden>The board layout is illustrative. Mapper and memory sizes follow this build’s ROM header.</p>
       <noscript>
-        <style>#stage,.toolbar,aside{display:none}main{display:block}</style>
+        <style>#stage,.toolbar,aside,#inspection,#specs{display:none}main{display:block}</style>
         <p>Enable JavaScript to rotate a cartridge, or choose a front view.</p>
         <ul>
           <li><a href="posters/inkspring.webp">Inkspring</a></li>

@@ -527,7 +527,7 @@ def shelf_caption(game):
     manual = (f'<a href="{manual_url(game)}">Read manual</a>' if has_manual(game)
               else '<span class="shelf-coming">Manual coming</span>')
     return f'''          <div id="contents-{slug}" class="shelf-contents" data-box="{slug}" hidden>
-            <img class="art" src="{poster}" width="960" height="1093" alt="{attr(title)} cartridge" loading="lazy">
+            <img class="art" src="{poster}?v={version_of(poster)}" width="960" height="1093" alt="{attr(title)} cartridge" loading="lazy">
             <div>
               <h3>{title}</h3>
               <div class="shelf-links">

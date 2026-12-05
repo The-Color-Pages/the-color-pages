@@ -8,10 +8,14 @@
   const status = get('status');
   const buttons = ['front', 'rear', 'zoomout', 'zoomin'].map(get);
   let download;
-  let active, request = 0, model, renderer, scene, camera, controls, modelHeight, modelWidth, distance;
+  let active, activeEntry, request = 0, model, renderer, scene, camera, controls, modelHeight, modelWidth, distance;
   let modelReady = false;
   const T = window.Cartridge3D;
   const loader = T && new T.GLTFLoader();
+
+  // Reuse the page's asset revision for models and stills at pre-existing URLs.
+  const revision = document.currentScript ? new URL(document.currentScript.src).search : '';
+  const inspection = window.createCartridgeInspection('posters/', draw, revision);
 
   function draw() {
     if (renderer && modelReady) renderer.render(scene, camera);
@@ -66,14 +70,17 @@
   }
 
   function setup() {
-    renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+    const options = {antialias: true, alpha: true};
+    const context = canvas.getContext('webgl2', options);
+    if (!context) return;
+    renderer = new T.WebGLRenderer({canvas, context, ...options});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.setClearColor(0, 0);
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.07;
     renderer.transmissionResolutionScale = .7;
     scene = new T.Scene();
-    // Include the paper sweep in the transmission pass for the two clear shells.
+    // The transmission pass needs a paper backdrop behind the transparent shells.
     const paper = document.createElement('canvas');
     paper.width = paper.height = 256;
     const paint = paper.getContext('2d');
@@ -118,8 +125,10 @@
     for (const geometry of geometries) geometry.dispose();
   }
 
-  async function select(slug) {
-    const game = games.find(item => item.slug === slug) || games[0];
+  async function select(slug, preferredMode) {
+    const entry = games.find(item => item.slug === slug || item.alternate?.slug === slug) || games[0];
+    const game = entry.alternate?.slug === slug ? entry.alternate : entry;
+    activeEntry = entry;
     const ticket = ++request;
     download?.abort();
     active = game;
@@ -129,22 +138,27 @@
     distance = undefined;
     get('title').textContent = game.title;
     get('series').textContent = game.series;
-    get('finish').textContent = game.finish;
     document.title = game.title + ' cartridge · The Color Pages';
-    const shelfSlug = game.slug === 'prism-sudoku' ? 'prism' : game.slug;
+    const shelfSlug = entry.slug === 'prism-sudoku' ? 'prism' : entry.slug;
     get('shelf-link').href = '../?box=' + shelfSlug + '#shelf';
-    get('mobile-choice').value = game.slug;
-    for (const item of get('games').children) item.setAttribute('aria-pressed', item.value === game.slug);
-    poster.alt = game.title + ' cartridge, front view';
-    poster.src = 'posters/' + game.slug + '.webp';
+    get('mobile-choice').value = entry.slug;
+    for (const item of get('games').children) item.setAttribute('aria-pressed', item.value === entry.slug);
+    const builds = get('build-choice');
+    builds.replaceChildren();
+    get('build-switch').hidden = !entry.alternate;
+    if (entry.alternate) {
+      builds.append(new Option(entry.build, entry.slug), new Option(entry.alternate.build, entry.alternate.slug));
+      builds.value = game.slug;
+    }
     poster.hidden = false;
+    inspection.select(game, preferredMode);
     canvas.hidden = true;
     buttons.forEach(button => { button.disabled = true; });
-    if (!renderer) { status.textContent = 'Front render · 3D viewing requires WebGL 2.'; return; }
+    if (!renderer) { status.textContent = 'Still image · 3D viewing requires WebGL 2.'; return; }
     status.textContent = 'Loading cartridge…';
     try {
       download = new AbortController();
-      const response = await fetch('models/' + game.slug + '.glb', {signal: download.signal});
+      const response = await fetch('models/' + game.slug + '.glb' + revision, {signal: download.signal});
       if (!response.ok) throw new Error('The model file could not be loaded.');
       const bytes = await response.arrayBuffer();
       if (ticket !== request) return;
@@ -157,6 +171,7 @@
       modelHeight = size.y;
       modelWidth = size.x;
       scene.add(model);
+      inspection.attach(model);
       modelReady = true;
       resize();
       setCamera();
@@ -169,14 +184,16 @@
       if (ticket !== request) return;
       modelReady = false;
       console.warn('Cartridge viewer:', error.message);
-      status.textContent = 'Front render · 3D model unavailable.';
+      status.textContent = 'Still image · 3D model unavailable.';
     }
   }
 
   function choose(slug) {
     if (slug === active?.slug) return;
-    history.replaceState(null, '', '#' + slug);
-    select(slug);
+    try { history.replaceState(null, '', '#' + slug); }
+    catch { location.hash = slug; return; }
+    const sameGame = activeEntry && (slug === activeEntry.slug || slug === activeEntry.alternate?.slug);
+    select(slug, sameGame ? inspection.mode : undefined);
   }
 
   for (const game of games) {
@@ -187,10 +204,11 @@
     swatch.className = 'swatch';
     swatch.style.background = game.shell;
     button.append(swatch, document.createTextNode(game.title));
-    button.addEventListener('click', () => choose(game.slug));
+    button.addEventListener('click', () => { if (game !== activeEntry) choose(game.slug); });
     get('games').append(button);
     get('mobile-choice').append(new Option(game.title, game.slug));
   }
+  get('build-choice').addEventListener('change', event => choose(event.target.value));
   get('mobile-choice').addEventListener('change', event => choose(event.target.value));
   window.addEventListener('hashchange', () => select(location.hash.slice(1)));
   get('front').addEventListener('click', () => setCamera(false));
@@ -214,9 +232,10 @@
     canvas.hidden = true;
     poster.hidden = false;
     buttons.forEach(button => { button.disabled = true; });
-    status.textContent = 'Front render · graphics context interrupted.';
+    inspection.updatePoster();
+    status.textContent = 'Still image · graphics context interrupted.';
   });
-  canvas.addEventListener('webglcontextrestored', () => { if (active) select(active.slug); });
+  canvas.addEventListener('webglcontextrestored', () => { if (active) select(active.slug, inspection.mode); });
   try { if (T) setup(); }
   catch (error) { renderer = null; console.warn('3D graphics unavailable:', error.message); }
   select(location.hash.slice(1) || games[0].slug);
