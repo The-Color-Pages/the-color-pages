@@ -1,3 +1,5 @@
 .claude/
 .DS_Store
 __pycache__/
+# Playtest downloads for the private Lefty Taxi build.
+/artwork/lefty-taxi/rx-oval-light/downloads/

@@ -513,7 +513,7 @@ INK_HEX = {"c": "#00aeef", "m": "#ec008c", "y": "#ffe600", "k": "#161616", "o": 
 def box_dir(game):
     repo = (game.get("repo") or game["slug"]).removeprefix("your-")
     for d in BOX_DIRS:
-        d = d.format(slug=game["slug"], repo=repo)
+        d = d.format(slug=game.get("box_slug", game["slug"]), repo=repo)
         if (ROOT / d / "front.webp").exists() and (ROOT / d / "spine-left.webp").exists():
             return d
     return None
@@ -549,13 +549,16 @@ def cartridge_status(games):
 def shelf_caption(game):
     slug, title = game["slug"], game["title"]
     cartridge = game.get("cartridge_slug", slug)
+    model = game.get("cartridge_model", f"cartridges/models/{cartridge}.glb")
     # Only a released game shows its clear shell and board; beta and unreleased games stay opaque.
     finish = "" if game.get("status") == "released" else "opaque/"
     poster = f"cartridges/posters/{finish}{cartridge}.webp"
-    if not (ROOT / poster).is_file() or not (ROOT / f"cartridges/models/{cartridge}.glb").is_file():
+    if not (ROOT / poster).is_file() or not (ROOT / model).is_file():
         return f'          <p id="contents-{slug}" data-box="{slug}" hidden><a href="{game_url(game)}">{title}</a> box art</p>'
     manual = (f'<a href="{manual_url(game)}">Read manual</a>' if has_manual(game)
               else '<span class="shelf-coming">Manual coming</span>')
+    original = game.get("emulator_art", {}).get("original")
+    red_link = f' <a href="{attr(original["box"])}">Original red box</a>' if original else ""
     # "Switch to cartridge" trades the box out front for the 3D cartridge (script.js); without
     # scripts or WebGL the link opens the cartridge page. The thumbnail shows whichever is put away.
     d = box_dir(game)
@@ -567,9 +570,9 @@ def shelf_caption(game):
             <div>
               <h3>{title}</h3>
               <div class="shelf-links">
-                <a class="shelf-switch" href="cartridges/#{cartridge}" data-model="cartridges/models/{cartridge}.glb?v={version_of(f'cartridges/models/{cartridge}.glb')}" data-released="{released}">Switch to cartridge</a>
+                <a class="shelf-switch" href="cartridges/#{cartridge}" data-model="{attr(model)}?v={version_of(model)}" data-released="{released}">Switch to cartridge</a>
                 {manual}
-                <a href="{game_url(game)}">Game page</a>
+                <a href="{game_url(game)}">Game page</a>{red_link}
               </div>
             </div>
           </div>'''
@@ -922,7 +925,32 @@ def changelog(game):
 
 def art_png(game, kind):
     """Full-size PNGs of the cover illustration and the box front, sized for emulator front-ends."""
+    if kind in game.get("emulator_art", {}):
+        return game["emulator_art"][kind]
     return f'assets/{game["cover"]["src"].split("/")[1]}/{kind}-art.png'
+
+
+def emulator_art_section(game, root):
+    art = game.get("emulator_art")
+    if not art:
+        return ""
+    original = art["original"]
+    return f'''
+
+      <section class="game-more" id="emulator-art" aria-labelledby="emulator-art-hed">
+        <div>{img(art["preview"], root=root, cls="art")}</div>
+        <div>
+          <p class="section-label">Emulator artwork</p>
+          <h2 class="hed hed-md" id="emulator-art-hed">{attr(art["edition"])}</h2>
+          <p>{attr(art["description"])}</p>
+          <p class="actions">
+            <a class="btn" href="{root}{attr(art["pack"])}" download>Download artwork (ZIP)</a>
+            <a class="btn btn-ghost" href="{root}cartridges/#{attr(art["cartridge"])}">Spin the cartridge</a>
+            <a class="btn btn-ghost" href="{root}play-on-hardware/#emulators">Get an emulator</a>
+          </p>
+          <p>Original red edition · <a href="{root}{attr(original['box'])}">Turn the box</a> · <a href="{root}{attr(original['cartridge'])}">Spin the cartridge</a> · <a href="{root}{attr(original['front'])}" download="Lefty-Taxi.png">Download box front (PNG)</a></p>
+        </div>
+      </section>'''
 
 
 def game_page(game, games):
@@ -969,7 +997,7 @@ def game_page(game, games):
 
         <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
           <figure class="box-art">
-            <img class="art" src="{root}{art_png(game, "box")}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
+            <img class="art" src="{root}{game.get("emulator_art", {}).get("box_preview", art_png(game, "box"))}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
             <figcaption>{attr(game["title"])} box art <a class="credit" href="{root}{art_png(game, "box")}" download="{attr(game["title"])} box art.png">PNG for emulators</a></figcaption>
           </figure>{side}
           <div class="clue-key">
@@ -979,7 +1007,7 @@ def game_page(game, games):
             </ul>
           </div>
         </aside>
-      </section>
+      </section>{emulator_art_section(game, root)}
 
       <section class="game-more">
         <div class="game-score">
@@ -1081,7 +1109,7 @@ def special_features(data, games):
     root = "../"
     sf = data["special_features"]
     line = [g for g in games if g.get("line") == "special"]
-    stills = "\n".join(f'''          <figure><img src="assets/{g["slug"]}/poster.webp" alt="{attr(g["title"])} box art" width="540" height="648" loading="lazy"><figcaption>{g["title"]} box art</figcaption></figure>'''
+    stills = "\n".join(f'''          <figure><img src="assets/{g.get("box_slug", g["slug"])}/poster.webp" alt="{attr(g["title"])} box art" width="540" height="648" loading="lazy"><figcaption>{g["title"]} box art</figcaption></figure>'''
                        for g in line)
     stories = []
     for g in line:
