@@ -24,6 +24,8 @@
       back: "Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.",
       facts: ["Stage Tour — Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.", "Wing token — Catch a wing to glide. Each tap of A gives you another wingbeat."] },
     { slug: "lefty-taxi", title: "Lefty Taxi", ink: "#f7941d", line: "Special Features", dir: "../special-features/assets",
+      editions: [{ id: "blue-rx", name: "Blue RX", folder: "lefty-taxi-blue-rx" },
+                 { id: "red", name: "Original red", folder: "lefty-taxi" }],
       back: "Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.",
       facts: ["On the meter — Clock in for 75 seconds. Every delivery buys you more time.", "Close call — Slip past oncoming traffic for a three-dollar bonus."] }
   ];
@@ -31,7 +33,8 @@
     ["front", "front"], ["back", "back"], ["side left", "spine-left"],
     ["side right", "spine-right"], ["end top", "top"], ["end bottom", "bottom"]
   ];
-  const imageURL = (game, face) => new URL(`${game.dir || "assets"}/${game.slug}/${face}.webp`, base).href;
+  const imageURL = (game, face, edition) =>
+    new URL(`${game.dir || "assets"}/${edition?.folder || game.slug}/${face}.webp`, base).href;
   const defaultYaw = 23, defaultPitch = -14;
   const clampPitch = value => Math.max(-90, Math.min(90, value));
 
@@ -62,6 +65,7 @@
             <h2 id="shelf-heading"></h2>
             <p class="intro">Choose a game to explore its box.</p>
             <div class="games" role="group" aria-label="Choose a game"></div>
+            <label class="edition" hidden>Box edition <select></select></label>
             <details>
               <summary>Read the box back</summary>
               <p class="description"></p><ul class="facts"></ul>
@@ -118,13 +122,17 @@
       for (const button of root.querySelectorAll("[data-view]")) {
         button.addEventListener("click", () => this.goTo(button.dataset.view));
       }
+      const editions = $(".edition select");
+      editions.addEventListener("change", () => this.select(this.game, editions.value));
       this.stage.addEventListener("pointerdown", event => this.startDrag(event));
       this.stage.addEventListener("pointermove", event => this.drag(event));
       for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) {
         this.stage.addEventListener(event, () => this.endDrag());
       }
       this.stage.addEventListener("keydown", event => this.key(event));
-      this.select(this.games[0]);
+      const query = new URLSearchParams(location.search);
+      const first = this.games.find(game => game.slug === query.get("box")) || this.games[0];
+      this.select(first, query.get("edition"));
     }
 
     activate() {
@@ -133,9 +141,17 @@
       this.loadFaces();
     }
 
-    select(game) {
-      if (game === this.game) return;
+    select(game, editionId) {
+      const edition = game.editions?.find(item => item.id === editionId) || game.editions?.[0];
+      if (game === this.game && edition === this.edition) return;
       this.endDrag();
+      const picker = this.$(".edition select");
+      if (this.game !== game) {
+        picker.replaceChildren(...(game.editions || []).map(item => new Option(item.name, item.id)));
+        this.$(".edition").hidden = !game.editions;
+      }
+      if (edition) picker.value = edition.id;
+      this.edition = edition;
       this.game = game;
       this.request = Symbol();
       this.yaw = defaultYaw;
@@ -143,9 +159,10 @@
       this.updatePose(false);
       this.ready(false);
       const $ = this.$;
-      this.stage.setAttribute("aria-label", game.title + " box art");
-      $(".poster").alt = `${game.title} box art`;
-      $(".poster").src = imageURL(game, "poster");
+      const label = [game.title, edition?.name, "box art"].filter(Boolean).join(" ");
+      this.stage.setAttribute("aria-label", label);
+      $(".poster").alt = label;
+      $(".poster").src = imageURL(game, "poster", edition);
       $(".feedback").hidden = true;
       $(".sr").textContent = "";
       $(".description").textContent = game.back;
@@ -172,7 +189,7 @@
           return new Promise((resolve, reject) => {
             image.onload = () => resolve(image);
             image.onerror = reject;
-            image.src = imageURL(game, file);
+            image.src = imageURL(game, file, this.edition);
           });
         }));
         if (request !== this.request) return;

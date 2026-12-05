@@ -318,6 +318,27 @@
     {
       "slug": "lefty-taxi",
       "title": "Lefty Taxi",
+      "box_slug": "lefty-taxi-blue-rx",
+      "cartridge_slug": "lefty-taxi-blue-rx",
+      "cartridge_model": "artwork/lefty-taxi/rx-oval-light/cartridge/lefty-taxi.glb",
+      "emulator_art": {
+        "edition": "Blue RX edition",
+        "cover": "artwork/lefty-taxi/rx-oval-light/illustration.png",
+        "box": "artwork/lefty-taxi/rx-oval-light/lefty-taxi-cover.png",
+        "box_preview": "special-features/assets/lefty-taxi-blue-rx/front.webp",
+        "original": {
+          "box": "special-features/?box=lefty-taxi&edition=red#special-features",
+          "cartridge": "cartridges/#lefty-taxi-red",
+          "front": "assets/lefty-taxi/box-art.png"
+        },
+        "preview": {
+          "src": "assets/lefty-taxi/blue-rx/cartridges.webp", "width": 1030, "height": 590,
+          "alt": "Clear blue and lacquered blue Lefty Taxi cartridges. Both labels show the blue coupe with its ivory left-arrow roof light."
+        },
+        "pack": "assets/lefty-taxi/blue-rx/Lefty-Taxi-artwork.zip",
+        "description": "Choose the flat box front, angled box, cover illustration or either cartridge for your emulator library. Each PNG is named Lefty-Taxi to match the game file.",
+        "cartridge": "lefty-taxi-blue-rx"
+      },
       "section": "Arcade Driving",
       "ink": "o",
       "line": "special",
@@ -343,12 +364,12 @@
         "credit": "From the work in progress"
       },
       "cover": {
-        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640, "smooth": true
+        "src": "assets/lefty-taxi/blue-rx/cover.webp", "width": 960, "height": 640, "smooth": true
       },
       "figure": {
-        "src": "assets/lefty-taxi/cover-art.jpg", "width": 960, "height": 640,
+        "src": "assets/lefty-taxi/blue-rx/cover.webp", "width": 960, "height": 640,
         "smooth": true,
-        "alt": "Lefty Taxi cover art",
+        "alt": "The blue Lefty RX coupe corners by the harbor with a left-turn arrow on its ivory roof light.",
         "caption": "Lefty Taxi cover art"
       },
       "keybox": {
@@ -368,7 +389,7 @@
         "Modes": "To come",
         "Link cable": "To come",
         "Save": "To come",
-        "Cartridge": "128 KiB MBC5",
+        "Cartridge": "256 KiB MBC5 with rumble",
         "Platforms": "To come",
         "more": []
       }

@@ -126,7 +126,7 @@
   }
 
   async function select(slug, preferredMode) {
-    const entry = games.find(item => item.slug === slug || item.alternate?.slug === slug) || games[0];
+    const entry = games.find(item => item.slug === slug || item.alternate?.slug === slug || item.box === slug) || games[0];
     const game = entry.alternate?.slug === slug ? entry.alternate : entry;
     activeEntry = entry;
     const ticket = ++request;
@@ -147,7 +147,10 @@
     builds.replaceChildren();
     get('build-switch').hidden = !entry.alternate;
     if (entry.alternate) {
-      builds.append(new Option(entry.build, entry.slug), new Option(entry.alternate.build, entry.alternate.slug));
+      get('build-label').textContent = entry.edition ? 'Cartridge edition' : 'Game build';
+      for (const version of [entry, entry.alternate]) {
+        builds.append(new Option(version.edition || version.build, version.slug));
+      }
       builds.value = game.slug;
     }
     poster.hidden = false;
@@ -159,7 +162,8 @@
     status.textContent = 'Loading cartridge…';
     try {
       download = new AbortController();
-      const response = await fetch('models/' + game.slug + '.glb' + revision, {signal: download.signal});
+      const modelUrl = game.modelUrl || 'models/' + (game.assetSlug || game.slug) + '.glb';
+      const response = await fetch(modelUrl + revision, {signal: download.signal});
       if (!response.ok) throw new Error('The model file could not be loaded.');
       const bytes = await response.arrayBuffer();
       if (ticket !== request) return;

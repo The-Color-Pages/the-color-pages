@@ -9,10 +9,10 @@
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
   <script defer src="runtime/three-viewer.min.js"></script>
-  <script defer src="catalog.js?v=mapper-3"></script>
+  <script defer src="catalog.js?v=blue-rx-2"></script>
   <script defer src="status.js?v=mapper-3"></script>
-  <script defer src="inspection.js?v=mapper-2"></script>
-  <script defer src="viewer.js?v=mapper-3"></script>
+  <script defer src="inspection.js?v=blue-rx-2"></script>
+  <script defer src="viewer.js?v=blue-rx-2"></script>
 </head>
 <body>
   <header>
@@ -31,7 +31,7 @@
         <div id="finish" class="finish"></div>
       </div>
       <div id="build-switch" hidden>
-        <label for="build-choice">Game build</label>
+        <label id="build-label" for="build-choice">Game build</label>
         <select id="build-choice"></select>
       </div>
       <div class="inspection-bar">
@@ -68,7 +68,7 @@
           <li><a href="posters/prism-sudoku.webp">Prism Sudoku</a></li>
           <li><a href="posters/opaque/honey-tilt-v1.webp">Honey Tilt</a></li>
           <li><a href="posters/opaque/cypher-grid-zero.webp">Cypher Grid Zero</a></li>
-          <li><a href="posters/opaque/lefty-taxi.webp">Lefty Taxi</a></li>
+          <li>Lefty Taxi · <a href="posters/opaque/lefty-taxi-blue-rx.webp">Blue RX</a> · <a href="posters/opaque/lefty-taxi.webp">Original red</a></li>
           <li><a href="posters/opaque/excitebird.webp">Excitebird</a></li>
         </ul>
       </noscript>

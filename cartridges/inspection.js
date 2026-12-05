@@ -36,7 +36,7 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
     let subdir = '';
     if (active.mapper && mode === 'opaque') subdir = 'opaque/';
     if (mode === 'board') subdir = 'boards/';
-    const src = posterRoot + subdir + active.slug + '.webp' + revision;
+    const src = posterRoot + subdir + (active.assetSlug || active.slug) + '.webp' + revision;
     if (poster.getAttribute('src') !== src) poster.src = src;
     poster.alt = active.title + (mode === 'board'
       ? ' circuit board with ' + active.mapper.toUpperCase() + ' mapper'
