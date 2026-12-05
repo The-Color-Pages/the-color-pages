@@ -94,6 +94,7 @@
       if (!open) return;
       const button = open;
       open = null;
+      drag = null;
       button.setAttribute("aria-pressed", "false");
       button.closest(".shelf-slot").classList.remove("is-out");
       section.classList.remove("is-inspecting");
@@ -139,8 +140,9 @@
       turn(dx * 0.55, -dy * 0.35);
     });
     const endDrag = (event) => { if (drag && event.pointerId === drag.id) drag = null; };
-    shelf.addEventListener("pointerup", endDrag);
-    shelf.addEventListener("pointercancel", endDrag);
+    // Releases anywhere end a drag, even outside the shelf.
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     shelf.addEventListener("dragstart", (event) => event.preventDefault());
 
     shelf.addEventListener("click", (event) => {
