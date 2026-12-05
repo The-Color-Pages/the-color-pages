@@ -1,0 +1,158 @@
+{
+  "title": "Inkspring",
+  "folio": "M2",
+  "ink": "#9f005d",
+  "subtitle": "Five letters. Six guesses.",
+  "cover": "assets/inkspring/cover-art.jpg",
+  "pages": [
+    {
+      "title": "Set your first word",
+      "kicker": "At the keyboard",
+      "intro": "You have six guesses to find a five-letter word.",
+      "image": "assets/captures/inkspring/daily-solved-fire-key.png",
+      "caption": "CRANE finds an A. TAILS puts A and I in place. HAIKU solves the Daily in three.",
+      "rows": [
+        [
+          "D-pad",
+          "Move to a letter on the keyboard."
+        ],
+        [
+          "A / B",
+          "A types the letter. B erases the last one."
+        ],
+        [
+          "Start",
+          "Send a full word. A word outside the list costs no guess."
+        ]
+      ]
+    },
+    {
+      "title": "Read the ink",
+      "kicker": "Three clues",
+      "intro": "Read the mark on each tile before you type again.",
+      "image": "assets/inkspring/black-and-white.png",
+      "caption": "In black and white, ABACK has a white A on black in the third slot. Keep that A there.",
+      "rows": [
+        [
+          "Tick",
+          "Mint means the letter is in the right spot."
+        ],
+        [
+          "Slash",
+          "Gold means the letter belongs in another spot."
+        ],
+        [
+          "Bar",
+          "Slate means that copy of the letter is absent."
+        ]
+      ]
+    },
+    {
+      "title": "Pick a run",
+      "kicker": "Game modes",
+      "intro": "Start with the Daily, then try a longer run.",
+      "image": "assets/captures/inkspring/mode-list.png",
+      "caption": "The sun marks Daily Puzzle. Marathon and Time Attack are the next two entries.",
+      "rows": [
+        [
+          "Daily Puzzle",
+          "All four profiles share the word for that date."
+        ],
+        [
+          "Marathon",
+          "Each solve raises the next word’s multiplier by 0.25. A miss ends the run."
+        ],
+        [
+          "Time Attack",
+          "Pick 3, 5 or 10 minutes. After a miss, the next word is still in play."
+        ]
+      ]
+    },
+    {
+      "title": "Keep the chain alive",
+      "kicker": "The score strip",
+      "intro": "Find a fresh clue on consecutive guesses to build a scoring chain.",
+      "image": "assets/captures/inkspring/marathon-results.png",
+      "caption": "EJECT is the third word in a row. The results sheet calls out BOOM SHAKALAKA!",
+      "rows": [
+        [
+          "10 points",
+          "Find a new letter in the wrong spot."
+        ],
+        [
+          "20 points",
+          "Lock a letter into a new correct spot."
+        ],
+        [
+          "On fire",
+          "Three scoring guesses in a row light the key. A fourth brings a taller flame."
+        ]
+      ]
+    },
+    {
+      "title": "Race a rival",
+      "kicker": "Deathmatch",
+      "intro": "Both players race the same words on one clock.",
+      "image": "assets/captures/inkspring/deathmatch-raiden-rival.png",
+      "caption": "The rival portrait and countdown sit beside the board. This match has a five-word goal.",
+      "rows": [
+        [
+          "Opponent",
+          "Pick a computer rival or link two handhelds running the same version."
+        ],
+        [
+          "Shove",
+          "A scoring guess types a stray letter into the other player’s row."
+        ],
+        [
+          "Keycard",
+          "Play a framed letter to pocket its card. Play the matching arch to fire."
+        ]
+      ]
+    },
+    {
+      "title": "Climb the mountain",
+      "kicker": "Wordle Kombat",
+      "intro": "Solve ten words in Time Attack on one profile to open Wordle Kombat.",
+      "image": "assets/captures/inkspring/kombat-intro.png",
+      "caption": "The opening brief gives you four health and shows how to earn one back.",
+      "rows": [
+        [
+          "Enter",
+          "Press B on the title screen or pick Wordle Kombat from the modes."
+        ],
+        [
+          "Health",
+          "A guess that reveals no clues costs one health. Find a new letter to heal."
+        ],
+        [
+          "Summit",
+          "Solve the enemy’s word to climb. The Editor waits on the eighth square."
+        ]
+      ]
+    }
+  ],
+  "reference_title": "Keyboard card",
+  "reference": [
+    [
+      "Move",
+      "D-pad on the handheld, arrow keys in the browser."
+    ],
+    [
+      "A / B",
+      "Type and erase. On a keyboard, use Z and X."
+    ],
+    [
+      "Start",
+      "Submit the word. Enter does the same in the browser."
+    ],
+    [
+      "Select",
+      "Hold for Turbo while the meter lasts. Use Shift on a keyboard."
+    ],
+    [
+      "Game menu",
+      "Hold Select and press Start. Choose How to play for the full guide."
+    ]
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Honey Tilt",
+  "folio": "M3",
+  "ink": "#775006",
+  "subtitle": "Shoot the letters. Bank the word.",
+  "cover": "assets/honey-tilt/cover-art.jpg",
+  "pages": [
+    {
+      "title": "Pick a hive",
+      "kicker": "The scorecard",
+      "intro": "Each hive gives you seven letters and a fresh list of words to bank.",
+      "image": "assets/honey-tilt/manual/hive-card.png",
+      "caption": "Brass Arcade opens with 113 words to find. Its gold letter is A.",
+      "rows": [
+        ["Choose", "Press Start at the title. Use Left or Right to browse the eight hives."],
+        ["Set the table", "Up or Down switches between live pinball and auto-catch. Press A to play."]
+      ]
+    },
+    {
+      "title": "Plunge and flip",
+      "kicker": "Live pinball",
+      "intro": "The spring on the right rail puts the ball in play.",
+      "image": "assets/honey-tilt/manual/launched.png",
+      "caption": "The ball has cleared the right rail and is passing over the L bumper.",
+      "rows": [
+        ["Launch", "Hold A to draw the plunger back. Release A to send the ball up the rail."],
+        ["Return", "Use D-pad Left for the left flipper and A for the right. Flip near the tip to change the angle."],
+        ["Drain", "Plunge again when the ball returns to the rail. Your draft carries over."]
+      ]
+    },
+    {
+      "title": "Spell BALL",
+      "kicker": "First word",
+      "intro": "On Brass Arcade you can score your first word using just three bumpers.",
+      "image": "assets/honey-tilt/play.png",
+      "caption": "BALL is spelled across the top. The score is still zero until a bank shot lands.",
+      "rows": [
+        ["B, then A", "Use Right or Up to cycle the lit letter. Hit B first, then the gold A."],
+        ["L, then L", "Light L and strike its bumper twice. Letters can repeat."],
+        ["Bank it", "Press Down to stop collecting letters. Shoot the red cup at the upper left."]
+      ]
+    },
+    {
+      "title": "Nudge the cabinet",
+      "kicker": "The outer ring",
+      "intro": "A nudge lets you take another angle on a hard-to-reach letter.",
+      "image": "assets/honey-tilt/manual/nudge.png",
+      "caption": "N has moved to the top bumper. The gold A stays in the middle and the draft still reads A.",
+      "rows": [
+        ["Shuffle", "Hold Select for about a third of a second. The ball gets a sideways kick and the six outer letters move."],
+        ["Edit", "Tap B to erase the last letter. Hold B to clear the draft."]
+      ]
+    },
+    {
+      "title": "Line up a bank shot",
+      "kicker": "Auto-catch",
+      "intro": "In auto-catch, the returning ball waits on a flipper while you aim.",
+      "image": "assets/honey-tilt/manual/bank-aim.png",
+      "caption": "BALL is ready. The bank meter runs along the bottom between the flippers.",
+      "rows": [
+        ["Aim", "Cycle the targets with Left or Right. Up aims at the gold letter. Down aims at BANK."],
+        ["Shoot", "Press A. For a bank, time the shot away from the red ends. Gold adds two points."],
+        ["Rim-out", "Your draft stays on the table. Line up the cup and take another shot."]
+      ]
+    },
+    {
+      "title": "Open the word ledger",
+      "kicker": "After the shot",
+      "intro": "Each hive keeps its own list, and each word scores once.",
+      "image": "assets/honey-tilt/manual/ledger.png",
+      "caption": "One word down in Brass Arcade. BALL now has its own line in the ledger.",
+      "rows": [
+        ["Check", "Tap Select at the table to read your banked words. Use Left or Right to turn pages and B to return."],
+        ["Medal", "Bank eight different words in a hive for its medal. Keep playing to fill the ledger."],
+        ["Save", "Each successful bank saves your words and score on the cartridge."]
+      ]
+    }
+  ],
+  "reference_title": "Pocket scorecard",
+  "reference": [
+    ["Valid word", "At least four letters. Use the gold center at least once."],
+    ["4 letters", "One point."],
+    ["5 or more", "One point per letter."],
+    ["Pangram", "Use all seven letters for seven extra points."],
+    ["Sweet bank", "Hit the gold zone in auto-catch for two extra points."],
+    ["Start", "Pause, open the field guide or change modes."]
+  ]
+}

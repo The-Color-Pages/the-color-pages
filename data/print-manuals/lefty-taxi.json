@@ -1,0 +1,142 @@
+{
+  "title": "Lefty Taxi",
+  "folio": "M6",
+  "ink": "#92430D",
+  "subtitle": "One throttle. Ten stops. A city of left turns.",
+  "cover": "artwork/lefty-taxi/rx-oval-light/illustration.png",
+  "pages": [
+    {
+      "title": "Clock in",
+      "kicker": "Dispatch RX-07",
+      "intro": "Two presses of Start take you from the title, through dispatch, to the driver’s seat.",
+      "image": "assets/lefty-taxi/manual/dispatch.png",
+      "caption": "Dispatch pairs the straight arrow with a held A button and the left arrow with a release.",
+      "rows": [
+        [
+          "Pull away",
+          "Tap A a few times to find grip. Hold it once the tires catch."
+        ],
+        [
+          "At a junction",
+          "Hold A to go straight. Release it before the corner to take the next left."
+        ]
+      ]
+    },
+    {
+      "title": "Find the first rider",
+      "kicker": "The museum run",
+      "intro": "Kit is waiting at the museum when the first 99-second shift begins.",
+      "image": "assets/lefty-taxi/manual/first-fare.png",
+      "caption": "The gold arrow points up and left. The meter shows 99 seconds, $0 and zero rides.",
+      "rows": [
+        [
+          "Find Kit",
+          "Follow the arrow at the screen edge. Drive through the waving rider."
+        ],
+        [
+          "Missed turn",
+          "Trace a new route around the block. At a dead end, release A to turn around."
+        ]
+      ]
+    },
+    {
+      "title": "Follow the flag",
+      "kicker": "The fare meter",
+      "intro": "Once Kit climbs in, the dashboard changes from a pickup address to a destination.",
+      "image": "assets/captures/lefty-taxi/city-gameplay.png",
+      "caption": "Kit is heading for the garden. The cab still has 81 seconds on the meter.",
+      "rows": [
+        [
+          "Drop off",
+          "Drive through the checkered flag. The fare goes on your meter."
+        ],
+        [
+          "Watch the tip",
+          "The tip shrinks while the rider waits. A direct left-only route brings in more."
+        ],
+        [
+          "Buy time",
+          "Each delivery adds seconds to the shift, up to a full 99."
+        ]
+      ]
+    },
+    {
+      "title": "Above the docks",
+      "kicker": "The corkscrew",
+      "intro": "Follow the blue-gray deck as it folds back over its own approach.",
+      "image": "assets/lefty-taxi/manual/corkscrew-deck.png",
+      "caption": "The cab follows the arrow left along the raised deck. The dashboard reads UP ON THE SKYWAY.",
+      "rows": [
+        [
+          "Ramps",
+          "Enter from a ramp to get onto the deck. Roads that cross below it stay at street level."
+        ],
+        [
+          "Street hazards",
+          "Cones and oil lie along the centerline. Lift early to move into the right lane."
+        ]
+      ]
+    },
+    {
+      "title": "Across the river",
+      "kicker": "The broken Skyway",
+      "intro": "The unfinished deck ends over water, directly across from the far bank.",
+      "image": "assets/lefty-taxi/manual/skyway-airborne.png",
+      "caption": "The cab clears the yellow chevrons. Its shadow falls on the water below.",
+      "rows": [
+        [
+          "Approach",
+          "Hold A on the run-up. The cab needs speed to clear the missing span."
+        ],
+        [
+          "Short run-up",
+          "If the cab stops at the lip, release A to turn back and try again."
+        ]
+      ]
+    },
+    {
+      "title": "Read your receipt",
+      "kicker": "End of shift",
+      "intro": "When the meter reaches zero, dispatch prints your fares, ride count and best take.",
+      "image": "assets/captures/lefty-taxi/fare-receipt.png",
+      "caption": "Seven completed rides brought in $1,219 on this shift.",
+      "rows": [
+        [
+          "Raise the take",
+          "Longer left-only trips pay a higher base fare. The remaining tip adds to it."
+        ],
+        [
+          "Close call",
+          "Pass close to traffic and clear it for $3. A collision stops the cab and costs a second."
+        ],
+        [
+          "Clock in again",
+          "Press Start at the receipt to begin a fresh shift."
+        ]
+      ]
+    }
+  ],
+  "reference_title": "Cab visor card",
+  "reference": [
+    [
+      "A held",
+      "Accelerate along the centerline."
+    ],
+    [
+      "A released",
+      "Ease right and take the next available left."
+    ],
+    [
+      "No exit",
+      "Release A for a U-turn at a dead end."
+    ],
+    [
+      "Start",
+      "Pause the shift or resume driving."
+    ],
+    [
+      "Select",
+      "Toggle the radio and sound effects."
+    ]
+  ]
+}

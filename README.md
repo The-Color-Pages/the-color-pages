@@ -23,7 +23,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | Front page | `index.html` | `src/index.template.html` and `data/games.json` |
 | A1–A7, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
 | The Manuals, section front | `manuals/` | every game's manual |
-| M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
+| M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` or its illustrated print manuscript |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
 | Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
@@ -44,7 +44,18 @@ python3 tools/sync_games.py
 python3 build.py
 ```
 
-The sync writes `data/manuals/` and `data/releases/`. For a synced manual, give the game a public `repo` and a `manual` block with its README headings. For a manual written for the site, edit `data/manuals/<slug>.html` directly and omit the `manual` block. Use `<h2 id="…">` for each contents entry. Running `python3 build.py` adds the guide to the shelf, game page and Manuals index. A game with no manual file shows “Manual coming.”
+The sync writes `data/manuals/` and `data/releases/`. For a synced manual, give the game a public `repo` and a `manual` block with its README headings. For a manual written for the site, edit `data/manuals/<slug>.html` directly and omit the `manual` block. Use `<h2 id="…">` for each contents entry. When no separate HTML guide exists, the online reader uses the chapters, screenshots and reference card from `data/print-manuals/<slug>.json`. The shelf, game page and Manuals index link to the online reader. A game with neither source shows “Manual coming.”
+
+Each `manual_pdf` entry in `data/games.json` points to the finished print edition under `assets/<slug>/manual/`. Readers can download it directly from the shelf, the Manuals index and the individual guide.
+
+To rebuild the six illustrated booklets from their JSON manuscripts, install ReportLab and Pillow, then run:
+
+```sh
+python3 tools/build_print_manuals.py --fonts /path/to/production/fonts
+python3 build.py
+```
+
+The font folder is the production font kit used for the Air & Fir booklet. The normal website build serves the checked-in PDFs and uses only the Python standard library.
 
 ## Editing a game listing
 
@@ -72,7 +83,7 @@ Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.
 
 ## The Box Shelf
 
-`#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, open the available manual or read the game story. `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
+`#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, read the illustrated manual, download the print PDF or open the game story. `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
 
 The cartridge viewer offers clear plastic, opaque plastic and the exposed board for released games with a verified mapper. Beta and unreleased games, and any build without a mapper, show only the opaque shell, on the homepage shelf too. `build.py` writes each game's `status` from `data/games.json` to `cartridges/status.js`, so a game turns clear when its status becomes `released`. Honey Tilt shows the [v1.0.0 download](https://github.com/gastevens/your-honey-tilt/releases/tag/v1.0.0) with MBC5 first and the [daily-hives browser build](https://gastevens.github.io/your-honey-tilt/) with MBC3 second. The viewer reads its build metadata from `cartridges/catalog.js`. The [illustrated mapper guide](cartridges/mapper-guide.pdf) covers the reference boards.
 

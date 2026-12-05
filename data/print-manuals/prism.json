@@ -1,0 +1,158 @@
+{
+  "title": "Prism Sudoku",
+  "folio": "M1",
+  "ink": "#006582",
+  "subtitle": "The puzzle in nine colors.",
+  "cover": "assets/prism/cover-art.jpg",
+  "pages": [
+    {
+      "title": "Open the library",
+      "kicker": "Puzzle books",
+      "intro": "Press Start, pick a profile, then choose Solo Play in Game Setup.",
+      "image": "assets/captures/prism-sudoku/daily-remix-page.png",
+      "caption": "The Daily page shows day 001. Press Up from Starter to find it.",
+      "rows": [
+        [
+          "Browse",
+          "Up and Down change books. Left and Right turn the pages."
+        ],
+        [
+          "Start a grid",
+          "Press A to begin the selected puzzle. In a book, Start picks an uncleared grid."
+        ],
+        [
+          "Daily",
+          "Use Left or Right to choose a day. Clear days in order to build a streak."
+        ]
+      ]
+    },
+    {
+      "title": "Place all nine pieces",
+      "kicker": "The grid",
+      "intro": "Use each piece once per row, column and outlined three-by-three box.",
+      "image": "assets/captures/prism-sudoku/corner-tab-markers.png",
+      "caption": "The cursor sits on a green 4. White corners mark the other 4s across the grid.",
+      "rows": [
+        [
+          "Place",
+          "Move to an empty square. Press A, pick a piece with the D-pad, then press A."
+        ],
+        [
+          "Erase",
+          "B erases your entry or closes the picker. Starting clues stay put."
+        ],
+        [
+          "Sane",
+          "Repeats are blocked. Select with the picker closed undoes up to 16 moves."
+        ]
+      ]
+    },
+    {
+      "title": "Make a pencil mark",
+      "kicker": "Pencil notes",
+      "intro": "Mark the pieces that could fit an empty cell.",
+      "image": "assets/captures/prism-sudoku/fill-notes-keypad-pips.png",
+      "caption": "Read the pips like a keypad. One is top left and nine is bottom right.",
+      "rows": [
+        [
+          "Mark",
+          "Open the picker with A. Choose a piece and tap Select to toggle its note."
+        ],
+        [
+          "Fill notes",
+          "In Classic, choose Start, then Fill notes."
+        ],
+        [
+          "Narrow it",
+          "Place a piece to clear its notes from that row, column and box."
+        ]
+      ]
+    },
+    {
+      "title": "Against the clock",
+      "kicker": "Insane rules",
+      "intro": "Insane accepts every placement and waits for you to submit the grid.",
+      "image": "assets/captures/prism-sudoku/library-nova-insane-clock.png",
+      "caption": "Nova puzzle 097 allows ten minutes. The book’s time is printed beneath the clear count.",
+      "rows": [
+        [
+          "Check time",
+          "Starter allows 3 minutes, Dawn 4, Tide 6, Ember 8 and Nova 10."
+        ],
+        [
+          "Submit",
+          "Close the picker and press Select. A confirms. B returns to the board."
+        ],
+        [
+          "Time’s up",
+          "A correct grid wins at zero. A blank or wrong cell sends you to a minigame."
+        ]
+      ]
+    },
+    {
+      "title": "Earn another chance",
+      "kicker": "Win-back games",
+      "intro": "Win the minigame to return to the very same grid.",
+      "image": "assets/captures/prism-sudoku/prism-ski-slope.png",
+      "caption": "The counter asks for 450 m. A pair of pines stands directly downhill.",
+      "rows": [
+        [
+          "Prism Ski",
+          "Steer with Left and Right. Hold Down to tuck and tap A to hop a tree."
+        ],
+        [
+          "Other draws",
+          "The game can also deal Block Run, Minesweeper, Free Cell or Mahjong."
+        ],
+        [
+          "Back to work",
+          "The first win buys two minutes. Each later win buys 15 seconds less, down to 45."
+        ]
+      ]
+    },
+    {
+      "title": "Race over a link cable",
+      "kicker": "Link Time Attack",
+      "intro": "Two players get five minutes to solve the same puzzles.",
+      "image": "assets/captures/prism-sudoku/game-setup-v3-2.png",
+      "caption": "Link 2P sits beside Solo Play. Highlight it with Right on the top row.",
+      "rows": [
+        [
+          "Connect",
+          "Use the same build on both handhelds. Choose Link 2P, then Host and Guest."
+        ],
+        [
+          "Box bomb",
+          "A finished box scores 10. A bomb hits the matching row and column on the rival grid."
+        ],
+        [
+          "Finish",
+          "Most puzzles solved wins. Box points settle a tie."
+        ]
+      ]
+    }
+  ],
+  "reference_title": "Solver’s pocket card",
+  "reference": [
+    [
+      "D-pad",
+      "Move around the board or picker."
+    ],
+    [
+      "A / B",
+      "A opens the picker or places a piece. B erases or backs out."
+    ],
+    [
+      "Select",
+      "Mark a note in the picker. On the grid, undo in Sane or submit in Insane."
+    ],
+    [
+      "Start",
+      "Pause. In Sane Classic, try Check or Next step."
+    ],
+    [
+      "Keyboard",
+      "Arrows move. Z is A, X is B, Enter is Start and Shift is Select."
+    ]
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Cypher Grid Zero",
+  "folio": "M4",
+  "ink": "#373a38",
+  "subtitle": "Push the letters. Dodge the patrol.",
+  "cover": "assets/cypher-grid-zero/cover-art.jpg",
+  "pages": [
+    {
+      "title": "Land at Fort Blank",
+      "kicker": "Operation Margin",
+      "intro": "As QUILL, INKWELL’s field agent, take your radio ashore at Fort Blank.",
+      "image": "assets/captures/cypher-grid-zero/operation-margin-title-card.png",
+      "caption": "Landing Beach opens the five-room Operation Margin.",
+      "rows": [
+        ["Story", "Press Start at the title. Choose Story. Press A on the room card."],
+        ["Listen", "Press A to hear Chief Rook’s briefing."],
+        ["Advance", "Fill every entry. Each room adds one circled letter to the codeword."]
+      ]
+    },
+    {
+      "title": "Call for a clue",
+      "kicker": "Radio · 141.12",
+      "intro": "Dr. Gloss clues the nearest unfinished word.",
+      "image": "assets/captures/cypher-grid-zero/radio-gloss-clue.png",
+      "caption": "“An oak drops one.” Look just west of the barn roof.",
+      "rows": [
+        ["Tune", "Start opens Intel. Select opens Radio. Tune with Left or Right and call with A."],
+        ["Listen again", "Call again for the length, then the initial. Hints lower your score and rank."],
+        ["Resume", "Start returns you to the field. Patrols pause during calls."]
+      ]
+    },
+    {
+      "title": "Work the crossing",
+      "kicker": "Letter stones",
+      "intro": "A crossing shares one stone between two words.",
+      "image": "assets/captures/cypher-grid-zero/decoy-in-socket.png",
+      "caption": "In the Relay Yard, the I in BID serves both entries.",
+      "rows": [
+        ["Push", "Stand behind a loose stone. Hold a straight direction to push it one square."],
+        ["Check", "Decoys fit too. Check both clues. A correct word locks into the floor."],
+        ["Reposition", "Use A to enter a hatch. Emerge from another to get behind a stone."]
+      ]
+    },
+    {
+      "title": "Watch the chevrons",
+      "kicker": "On patrol",
+      "intro": "Chevrons mark a guard’s line of sight.",
+      "image": "assets/captures/cypher-grid-zero/sight-chevrons.png",
+      "caption": "The amber arrow points right, away from the hatch.",
+      "rows": [
+        ["Break sight", "Hide behind a wall or loose stone. Tall grass conceals you at a distance."],
+        ["Make room", "A shove draws nearby sentries to that square."],
+        ["Wait it out", "On alert, wait in a service tunnel until the search eases."]
+      ]
+    },
+    {
+      "title": "Paint a blank",
+      "kicker": "The stencil kit",
+      "intro": "Use a stencil kit to letter a blank stone.",
+      "image": "assets/captures/cypher-grid-zero/stencil-letter-wheel.png",
+      "caption": "At Frost Shelf, S is selected on the letter wheel.",
+      "rows": [
+        ["Equip", "Pause, open Items, highlight the kit and press A."],
+        ["Choose", "Face the blank. Press Select, then Left or Right to choose a letter."],
+        ["Paint", "Press A to paint or B to cancel. Push the letter into place."]
+      ]
+    },
+    {
+      "title": "Take a dispatch",
+      "kicker": "High Score",
+      "intro": "Choose High Score at the title menu.",
+      "image": "assets/captures/cypher-grid-zero/high-score-dispatch.png",
+      "caption": "Dial 174 to play these same twelve rooms again.",
+      "rows": [
+        ["Dial", "Left or Right changes the number by one, Up or Down by ten. Press A."],
+        ["Stay clear", "You have three lives. Earn Ghost by clearing a room without alert or capture."],
+        ["Keep the run", "Ghost streaks raise your multiplier. Enter three initials for a top-ten score."]
+      ]
+    }
+  ],
+  "reference_title": "Field controls",
+  "reference": [
+    ["D-pad", "Walk in eight directions. Push a stone straight on."],
+    ["A", "Enter or leave a service hatch. Answer a ringing call."],
+    ["B", "Undo the last action, up to twelve steps back."],
+    ["Select", "Use the equipped item. While paused, cycle the tabs."],
+    ["Start", "Open Intel or return to play."],
+    ["Radio", "Chief Rook 140.85 · Dr. Gloss 141.12"]
+  ]
+}
