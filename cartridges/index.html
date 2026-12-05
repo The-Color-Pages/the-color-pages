@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cartridge viewer · The Color Pages</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script>
+    try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
+  </script>
+  <script defer src="runtime/three-viewer.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="masthead" aria-label="The Color Pages">The <span>C</span><span>o</span><span>l</span><span>o</span><span>r</span> Pages</div>
+    <a id="shelf-link" class="edition" href="../#shelf">← Back to the Box Shelf</a>
+  </header>
+  <main>
+    <aside>
+      <label class="small" for="mobile-choice">Cartridges</label>
+      <nav id="games" aria-label="Choose a cartridge"></nav>
+      <select id="mobile-choice" aria-label="Choose a cartridge"></select>
+    </aside>
+    <section aria-labelledby="title">
+      <div class="heading">
+        <div><div id="series" class="small"></div><h1 id="title">Cartridge viewer</h1></div>
+        <div id="finish" class="finish"></div>
+      </div>
+      <div id="stage">
+        <img id="poster" alt="" hidden>
+        <canvas id="model" tabindex="0" aria-label="Rotate cartridge with arrow keys. Use plus or minus to zoom." hidden></canvas>
+      </div>
+      <div class="toolbar">
+        <span id="status" aria-live="polite">Loading cartridge…</span>
+        <div role="group" aria-label="Cartridge view">
+          <button type="button" id="front" disabled>Front</button>
+          <button type="button" id="rear" disabled>Back</button>
+          <button type="button" id="zoomout" aria-label="Zoom out" disabled>−</button>
+          <button type="button" id="zoomin" aria-label="Zoom in" disabled>+</button>
+        </div>
+      </div>
+      <noscript>
+        <style>#stage,.toolbar,aside{display:none}main{display:block}</style>
+        <p>Enable JavaScript to rotate a cartridge, or choose a front view.</p>
+        <ul>
+          <li><a href="posters/inkspring.webp">Inkspring</a></li>
+          <li><a href="posters/prism-sudoku.webp">Prism Sudoku</a></li>
+          <li><a href="posters/honey-tilt.webp">Honey Tilt</a></li>
+          <li><a href="posters/cypher-grid-zero.webp">Cypher Grid Zero</a></li>
+          <li><a href="posters/lefty-taxi.webp">Lefty Taxi</a></li>
+          <li><a href="posters/excitebird.webp">Excitebird</a></li>
+        </ul>
+      </noscript>
+    </section>
+  </main>
+</body>
+</html>

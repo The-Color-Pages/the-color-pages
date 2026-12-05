@@ -518,6 +518,27 @@ def box_dir(game):
     return None
 
 
+def shelf_caption(game):
+    slug, title = game["slug"], game["title"]
+    cartridge = game.get("cartridge_slug", slug)
+    poster = f"cartridges/posters/{cartridge}.webp"
+    if not (ROOT / poster).is_file() or not (ROOT / f"cartridges/models/{cartridge}.glb").is_file():
+        return f'          <p id="contents-{slug}" data-box="{slug}" hidden><a href="{game_url(game)}">{title}</a> box art</p>'
+    manual = (f'<a href="{manual_url(game)}">Read manual</a>' if has_manual(game)
+              else '<span class="shelf-coming">Manual coming</span>')
+    return f'''          <div id="contents-{slug}" class="shelf-contents" data-box="{slug}" hidden>
+            <img class="art" src="{poster}" width="960" height="1093" alt="{attr(title)} cartridge" loading="lazy">
+            <div>
+              <h3>{title}</h3>
+              <div class="shelf-links">
+                <a href="cartridges/#{cartridge}">Spin cartridge</a>
+                {manual}
+                <a href="{game_url(game)}">Game story</a>
+              </div>
+            </div>
+          </div>'''
+
+
 def shelf(games):
     """C3, above Accessibility: every game box standing spine out between two stone lions, in the
     paper's game order. script.js pulls a box off the shelf when its spine is clicked and puts it back
@@ -532,11 +553,11 @@ def shelf(games):
             if (ROOT / d / f"{name}.webp").exists() else f'<i class="face {cls}"></i>'
             for name, cls in BOX_FACES)
         boxes.append(f'''            <li class="shelf-slot" style="--box:{INK_HEX[g["ink"]]}">
-              <button type="button" class="shelf-box" data-box="{g["slug"]}" aria-pressed="false" aria-label="{attr(g["title"])} box art">
+              <button type="button" class="shelf-box" data-box="{g["slug"]}" aria-pressed="false" aria-controls="contents-{g["slug"]}" aria-label="{attr(g["title"])} box art">
                 <span class="carton">{faces}</span>
               </button>
             </li>''')
-        captions.append(f'''          <p data-box="{g["slug"]}" hidden><a href="{game_url(g)}">{g["title"]}</a> box art</p>''')
+        captions.append(shelf_caption(g))
     if not boxes:
         return ""
     return f'''      <!-- C3 THE BOX SHELF: one box per game with box faces (BOX_DIRS in build.py); script.js takes them down -->

@@ -3,6 +3,7 @@
   "games": [
     {
       "slug": "prism",
+      "cartridge_slug": "prism-sudoku",
       "tagline": "The puzzle in nine colors.",
       "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Prism Sudoku",
