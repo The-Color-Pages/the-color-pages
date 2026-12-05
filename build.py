@@ -4,7 +4,7 @@
   index.html                     the front page, from src/index.template.html
   games/<slug>/index.html        each game's own page (A1, A2, ...): full story, box score, release notes
   manuals/index.html             the Manuals section front
-  manuals/<slug>/index.html      each game's manual (M1, M2, ...), from data/manuals/<slug>.html
+  manuals/<slug>/index.html      each game's manual (M1, M2, ...), from the online guide or print manuscript
   special-features/index.html    the Special Features section, with its box shelf
   cartridges/status.js           each cartridge's release status for the cartridge viewer
   features/index.html           every Weekend Feature, newest first
@@ -13,8 +13,8 @@
   minis/<slug>/index.html        a browser player for each mini, from src/mini.template.html
   minis/<slug>/gbstudio.json     that player's settings; the ROM beside it is checked in as game.gbc
 
-Game listings come from data/games.json. Manuals and release notes come from data/manuals/ and
-data/releases/, which tools/sync_games.py pulls from each game's public repository.
+Game listings come from data/games.json. Web guides live in data/manuals/, illustrated print
+manuscripts in data/print-manuals/, and release notes in data/releases/.
 
 Run `python3 build.py` after editing any of them. `python3 build.py --check` exits non-zero when a
 generated page is out of date, without writing anything.
@@ -126,8 +126,27 @@ def manual_page_no(game):
     return "M" + game["page"][1:]
 
 
+def manual_source(game):
+    slug = game["slug"]
+    for path in (ROOT / "data" / "manuals" / f"{slug}.html", ROOT / "data" / "print-manuals" / f"{slug}.json"):
+        if path.is_file():
+            return path
+    return None
+
+
 def has_manual(game):
-    return (ROOT / "data" / "manuals" / f"{game['slug']}.html").exists()
+    return manual_source(game) is not None
+
+
+def manual_pdf_link(game, root="", css=""):
+    path = game.get("manual_pdf")
+    if not path:
+        return ""
+    if not (ROOT / path).is_file():
+        raise FileNotFoundError(f"{game['title']} print manual is missing: {path}")
+    style = f' class="{css}"' if css else ""
+    return (f'<a{style} href="{attr(root + path)}" download aria-label="Download the '
+            f'{attr(game["title"])} print manual (PDF)">Download print manual (PDF)</a>')
 
 
 def actions(game, root="", manual=True):
@@ -553,10 +572,12 @@ def shelf_caption(game):
     # Only a released game shows its clear shell and board; beta and unreleased games stay opaque.
     finish = "" if game.get("status") == "released" else "opaque/"
     poster = f"cartridges/posters/{finish}{cartridge}.webp"
-    if not (ROOT / poster).is_file() or not (ROOT / model).is_file():
-        return f'          <p id="contents-{slug}" data-box="{slug}" hidden><a href="{game_url(game)}">{title}</a> box art</p>'
     manual = (f'<a href="{manual_url(game)}">Read manual</a>' if has_manual(game)
               else '<span class="shelf-coming">Manual coming</span>')
+    pdf = manual_pdf_link(game)
+    if not (ROOT / poster).is_file() or not (ROOT / model).is_file():
+        return (f'          <p id="contents-{slug}" data-box="{slug}" hidden>'
+                f'<a href="{game_url(game)}">{title}</a> box art · {manual} {pdf}</p>')
     original = game.get("emulator_art", {}).get("original")
     red_link = f' <a href="{attr(original["box"])}">Original red box</a>' if original else ""
     # "Switch to cartridge" trades the box out front for the 3D cartridge (script.js); without
@@ -572,6 +593,7 @@ def shelf_caption(game):
               <div class="shelf-links">
                 <a class="shelf-switch" href="cartridges/#{cartridge}" data-model="{attr(model)}?v={version_of(model)}" data-released="{released}">Switch to cartridge</a>
                 {manual}
+                {pdf}
                 <a href="{game_url(game)}">Game page</a>{red_link}
               </div>
             </div>
@@ -1035,7 +1057,33 @@ def manual_toc(body):
 
 
 def manual_body(game):
-    return (ROOT / "data" / "manuals" / f"{game['slug']}.html").read_text(encoding="utf-8")
+    source = manual_source(game)
+    if source is None:
+        return ""
+    body = source.read_text(encoding="utf-8")
+    if source.suffix == ".html":
+        return body
+    book = json.loads(body)
+
+    def instructions(rows):
+        items = (f'<li><strong>{attr(label)}</strong> — {attr(text)}</li>' for label, text in rows)
+        return "<ul>" + "".join(items) + "</ul>"
+
+    parts = []
+    for page_no, chapter in enumerate(book["pages"], start=2):
+        title = attr(chapter["title"])
+        parts.extend((
+            f'<h2 id="page-{page_no}">{title}</h2>',
+            f'<p>{attr(chapter["intro"])}</p>',
+            f'<figure class="plate"><img src="../../{attr(chapter["image"])}" width="320" height="288" '
+            f'loading="lazy" alt="{attr(game["title"])} gameplay, {attr(chapter["kicker"])}">'
+            f'<figcaption>{attr(chapter["caption"])}</figcaption></figure>',
+            instructions(chapter["rows"]),
+        ))
+        if chapter.get("note"):
+            parts.append(f'<p>{attr(chapter["note"])}</p>')
+    parts.extend((f'<h2 id="reference">{attr(book["reference_title"])}</h2>', instructions(book["reference"])))
+    return "\n".join(parts)
 
 
 def manual_page(game, games):
@@ -1059,8 +1107,9 @@ def manual_page(game, games):
         body = manual_body(game)
         toc = "\n".join(f'            <li><a href="#{i}">{t}</a></li>' for i, t in manual_toc(body))
         more = [f'<a href="{game_url(game, root)}">The story, page {game["page"]}</a>']
-        if game.get("manual_pdf"):
-            more.append(f'<a href="{root}{attr(game["manual_pdf"])}" download>Download print manual (PDF)</a>')
+        pdf = manual_pdf_link(game, root)
+        if pdf:
+            more.append(pdf)
         if game.get("play"):
             more.append(f'<a href="{attr(game["play"])}">Play in your browser</a>')
         if game.get("manual"):
@@ -1095,7 +1144,9 @@ def manuals_index(games):
         folio = manual_page_no(g)
         if has_manual(g):
             toc = "".join(f'<li>{t}</li>' for _, t in manual_toc(manual_body(g)))
-            body = f'<ol class="m-toc">{toc}</ol>\n            <p class="actions"><a class="btn" href="{g["slug"]}/">Read the manual</a></p>'
+            pdf = manual_pdf_link(g, root, "btn btn-ghost")
+            body = (f'<ol class="m-toc">{toc}</ol>\n            <p class="actions">'
+                    f'<a class="btn" href="{g["slug"]}/">Read the manual</a> {pdf}</p>')
         else:
             body = '<p class="m-soon">Prints when the game ships.</p>\n            <p class="actions"><span class="btn btn-off">Manual coming</span></p>'
         entries.append(f'''          <article class="m-entry sec-{g["ink"]}">

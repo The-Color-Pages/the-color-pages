@@ -1,0 +1,162 @@
+{
+  "title": "Excitebird",
+  "folio": "M5",
+  "ink": "#2E3192",
+  "subtitle": "A field guide to featherweight motocross.",
+  "cover": "assets/excitebird/cover-art.jpg",
+  "pages": [
+    {
+      "title": "The starting grid",
+      "kicker": "Stage Tour",
+      "intro": "Choose Stage Tour for six courses, each with its own finish requirement.",
+      "image": "assets/captures/excitebird/roadbook-copper-sunrise.png",
+      "caption": "The first roadbook sets the Copper Sunrise goal at 58 seconds.",
+      "rows": [
+        [
+          "Roadbook",
+          "Browse with Left or Right. Press A or Start to ride an unlocked stage."
+        ],
+        [
+          "On the ground",
+          "Hold B to build speed. Down brakes. Tap A to hop."
+        ],
+        [
+          "Stage clear",
+          "Finish the course and meet its goal to open the next stage."
+        ]
+      ]
+    },
+    {
+      "title": "From ramp to target",
+      "kicker": "Flight school",
+      "intro": "A ramp or a hop puts the bird in the air with the bike.",
+      "image": "assets/captures/excitebird/air-bullseye.png",
+      "caption": "The front wheel rises off the ramp with a red bullseye directly ahead.",
+      "rows": [
+        [
+          "Wingbeats",
+          "Tap A for each flap. Above the sign line the air is too thin to gain height."
+        ],
+        [
+          "Rotation",
+          "Hold Left for a backflip or Right for a frontflip. Countersteer to slow the spin."
+        ],
+        [
+          "Touchdown",
+          "Line up both wheels with the landing slope. A landed flip earns 180 points."
+        ]
+      ]
+    },
+    {
+      "title": "Ride the inner rail",
+      "kicker": "Loop technique",
+      "intro": "The front wheel needs a little lift where the road meets the loop.",
+      "image": "assets/excitebird/screen.png",
+      "caption": "Both wheels follow the inside of the loop. The dashboard reads ON THE RAIL.",
+      "rows": [
+        [
+          "Approach",
+          "Build speed with B. Tap Left just before the entrance to lift the nose."
+        ],
+        [
+          "Climb",
+          "Keep B held as the wheels track the rail. A big wheelie can cost the entry speed you need."
+        ],
+        [
+          "Exit",
+          "Finish the loop for 300 points. Use the speed from the descent on the next rise."
+        ]
+      ]
+    },
+    {
+      "title": "Link a jump and loop",
+      "kicker": "Switchback Link",
+      "intro": "Finish the quarry course with three linked pairs across eight chances.",
+      "image": "assets/excitebird/manual/switchback-card.png",
+      "caption": "The quarry card calls for three links and marks the chevrons as your cue to lift.",
+      "rows": [
+        [
+          "Ramp",
+          "Hold B up the ramp. Tap Right off the first lip to level the bike for a clean landing."
+        ],
+        [
+          "Chevrons",
+          "Tap Left at the painted marks, then hold B through the matching loop."
+        ],
+        [
+          "Link",
+          "The pair counts at the loop exit. A rough landing can still earn ordinary loop points."
+        ]
+      ]
+    },
+    {
+      "title": "When the bike goes",
+      "kicker": "The running line",
+      "intro": "A crash sends the bird sprinting along the low route.",
+      "image": "assets/captures/excitebird/on-foot.png",
+      "caption": "The bird clears a boulder on foot. The timer keeps running across Copper Sunrise.",
+      "rows": [
+        [
+          "Boulders",
+          "Tap A to jump. Hold A for a longer leap."
+        ],
+        [
+          "Low signs",
+          "Hold Down to slide underneath. Press Down in midair to dive."
+        ],
+        [
+          "Remount",
+          "Look for a spare-bike token after about seven seconds on foot. Run through it to ride again."
+        ]
+      ]
+    },
+    {
+      "title": "The finish sheet",
+      "kicker": "Points and records",
+      "intro": "Your finish sheet records the time, tricks, crashes and score for the ride.",
+      "image": "assets/excitebird/manual/switchback-results.png",
+      "caption": "This rider cleared Switchback Link in 49 seconds with six links and one crash.",
+      "rows": [
+        [
+          "Targets",
+          "Thread a gate for 75 points. An airborne target earns 120."
+        ],
+        [
+          "Clean ride",
+          "Finishing without losing the bike adds 500 points."
+        ],
+        [
+          "Endless",
+          "On the open road, running spends a shared 30 seconds on foot. Remount to stop the clock."
+        ]
+      ]
+    }
+  ],
+  "reference_title": "Handlebar card",
+  "reference": [
+    [
+      "B",
+      "Hold for throttle on the ground and in the loop."
+    ],
+    [
+      "A",
+      "Tap to hop, flap in flight or jump on foot."
+    ],
+    [
+      "Left / Right",
+      "Lift or lower the nose. In flight, rotate back or forward."
+    ],
+    [
+      "Down",
+      "Brake on the bike. On foot, slide or dive."
+    ],
+    [
+      "Start",
+      "Pause in the pit. Press A or Start to ride on."
+    ],
+    [
+      "Select",
+      "Toggle sound at the pit stop."
+    ]
+  ]
+}

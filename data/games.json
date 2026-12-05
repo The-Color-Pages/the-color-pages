@@ -3,6 +3,7 @@
   "games": [
     {
       "slug": "prism",
+      "manual_pdf": "assets/prism/manual/prism-manual.pdf",
       "cartridge_slug": "prism-sudoku",
       "tagline": "The puzzle in nine colors.",
       "manual": { "from": "How to play", "to": "Get it running" },
@@ -72,6 +73,7 @@
     },
     {
       "slug": "inkspring",
+      "manual_pdf": "assets/inkspring/manual/inkspring-manual.pdf",
       "tagline": "Five letters. Six guesses.",
       "manual": { "from": "How to play", "to": "Get it running" },
       "title": "Inkspring",
@@ -138,6 +140,7 @@
     },
     {
       "slug": "honey-tilt",
+      "manual_pdf": "assets/honey-tilt/manual/honey-tilt-manual.pdf",
       "cartridge_slug": "honey-tilt-v1",
       "tagline": "Shoot the letters. Bank the word.",
       "manual": { "from": "First ball", "to": "Get it running" },
@@ -202,6 +205,7 @@
     },
     {
       "slug": "cypher-grid-zero",
+      "manual_pdf": "assets/cypher-grid-zero/manual/cypher-grid-zero-manual.pdf",
       "tagline": "Push the letters. Dodge the patrol.",
       "title": "Cypher Grid Zero",
       "section": "Tactical Crossword",
@@ -259,6 +263,7 @@
     },
     {
       "slug": "excitebird",
+      "manual_pdf": "assets/excitebird/manual/excitebird-manual.pdf",
       "title": "Excitebird",
       "section": "Motocross",
       "ink": "i",
@@ -275,7 +280,7 @@
       "copy": [
         "Carry speed into the loop and ride the inside rail. Launch from a ramp, tuck into a flip and line up both wheels with the landing. Lose the bike and you’re on foot until you reach another.",
         "The <strong>Stage Tour</strong> sets the goals. Land four flips in Kestrel Quarry and ride five loops on Velvet Circuit.",
-        "Catch a <strong>wing token</strong> to glide. Each tap of A gives you another wingbeat.",
+        "Hop or ride off a ramp, then tap <strong>A</strong> for each wingbeat. Keep below the signs where the air still gives you lift.",
         "Excitebird is the first of the desk’s Special Features and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below."
       ],
       "plate": {
@@ -298,7 +303,7 @@
         "rows": [
           ["O", "slate", "<strong>Loop.</strong> Carry speed and ride the inside rail."],
           ["↻", "gold", "<strong>Flip.</strong> Land with both wheels lined up."],
-          ["A", "mint", "<strong>Wing token.</strong> Tap A for another wingbeat."]
+          ["A", "mint", "<strong>Wingbeat.</strong> Tap A in the air to climb."]
         ]
       },
       "card": {
@@ -317,6 +322,7 @@
     },
     {
       "slug": "lefty-taxi",
+      "manual_pdf": "assets/lefty-taxi/manual/lefty-taxi-manual.pdf",
       "title": "Lefty Taxi",
       "box_slug": "lefty-taxi-blue-rx",
       "cartridge_slug": "lefty-taxi-blue-rx",
@@ -350,18 +356,18 @@
       "repo": null,
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
-      "headline": "Next Left for the Diner",
+      "headline": "Next Left for the Garden",
       "deck": "Lefty Taxi is a one-button driving game. Hold to go straight. Lift to turn left.",
       "copy": [
-        "Kit is waving outside the record shop. Hold the throttle to go straight, then lift at the junction for the diner. Drop Kit at the checkered flag and follow dispatch to the next fare.",
-        "You clock in with <strong>75 seconds on the meter</strong>, and every delivery buys you more time.",
+        "Kit is waiting at the museum. Hold the throttle to go straight, then lift before a junction to turn left. Get Kit to the checkered flag at the garden and follow dispatch to the next fare.",
+        "You clock in with <strong>99 seconds on the meter</strong>, and every delivery buys you more time.",
         "Slip past oncoming traffic for a <strong>close call</strong>. It’s worth a three-dollar bonus.",
         "Lefty Taxi is a Special Feature and is still in the works. Watch this space for a browser build and a ROM, and turn its box over on the Special Features shelf below."
       ],
       "plate": {
-        "src": "assets/lefty-taxi/screen.png", "width": 160, "height": 144,
-        "alt": "Lefty Taxi. A red taxi drives through a night-time town of streets, a record shop, a garden and a station. The status bar shows the time, 58 dollars in fares and one ride, with the message To pier, Jo on board.",
-        "caption": "Jo rides to the pier.",
+        "src": "assets/captures/lefty-taxi/city-gameplay.png", "width": 320, "height": 288,
+        "alt": "A red taxi heads north with Kit aboard. The gold arrow at the lower left points toward the garden.",
+        "caption": "Kit rides to the garden. The gold arrow points the way.",
         "credit": "From the work in progress"
       },
       "cover": {
