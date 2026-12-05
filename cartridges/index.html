@@ -9,9 +9,10 @@
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
   <script defer src="runtime/three-viewer.min.js"></script>
-  <script defer src="catalog.js?v=mapper-1"></script>
-  <script defer src="inspection.js?v=mapper-1"></script>
-  <script defer src="viewer.js?v=mapper-1"></script>
+  <script defer src="catalog.js?v=mapper-3"></script>
+  <script defer src="status.js?v=mapper-3"></script>
+  <script defer src="inspection.js?v=mapper-2"></script>
+  <script defer src="viewer.js?v=mapper-3"></script>
 </head>
 <body>
   <header>
@@ -57,6 +58,7 @@
       </div>
       <dl id="specs" aria-label="Build hardware"></dl>
       <p id="hardware-note" hidden></p>
+      <p id="release-note" hidden>The clear shell and board come out with the game’s release.</p>
       <p id="layout-note" hidden>The board layout is illustrative. Mapper and memory sizes follow this build’s ROM header.</p>
       <noscript>
         <style>#stage,.toolbar,aside,#inspection,#specs{display:none}main{display:block}</style>
@@ -64,10 +66,10 @@
         <ul>
           <li><a href="posters/inkspring.webp">Inkspring</a></li>
           <li><a href="posters/prism-sudoku.webp">Prism Sudoku</a></li>
-          <li><a href="posters/honey-tilt.webp">Honey Tilt</a></li>
-          <li><a href="posters/cypher-grid-zero.webp">Cypher Grid Zero</a></li>
-          <li><a href="posters/lefty-taxi.webp">Lefty Taxi</a></li>
-          <li><a href="posters/excitebird.webp">Excitebird</a></li>
+          <li><a href="posters/opaque/honey-tilt-v1.webp">Honey Tilt</a></li>
+          <li><a href="posters/opaque/cypher-grid-zero.webp">Cypher Grid Zero</a></li>
+          <li><a href="posters/opaque/lefty-taxi.webp">Lefty Taxi</a></li>
+          <li><a href="posters/opaque/excitebird.webp">Excitebird</a></li>
         </ul>
       </noscript>
     </section>

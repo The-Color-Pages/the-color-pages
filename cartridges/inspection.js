@@ -5,7 +5,7 @@
 window.createCartridgeInspection = function (posterRoot, redraw, revision = '') {
   const get = id => document.getElementById(id);
   const controls = [...get('inspection').querySelectorAll('input')];
-  let active, mode, caseParts = [], plastics = new Map();
+  let active, mode, showBoard, caseParts = [], plastics = new Map();
 
   function updateModel() {
     for (const part of caseParts) part.visible = mode !== 'board';
@@ -44,10 +44,10 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
   }
 
   function setMode(value) {
-    mode = active.mapper ? value : 'opaque';
+    mode = showBoard ? value : 'opaque';
     for (const control of controls) {
       control.checked = control.value === mode;
-      control.disabled = !active.mapper && control.value !== 'opaque';
+      control.disabled = !showBoard && control.value !== 'opaque';
     }
     get('finish').textContent = mode === 'board' ? 'Exposed circuit board'
       : mode === 'opaque' ? (active.opaqueFinish || active.finish) : active.finish;
@@ -60,8 +60,10 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
   }
 
   return {
-    select(game, preferredMode) {
+    // Only a released game with a known mapper shows its clear shell and board.
+    select(game, preferredMode, released = true) {
       active = game;
+      showBoard = Boolean(game.mapper) && released;
       caseParts = [];
       plastics = new Map();
       const specs = get('specs');
@@ -87,8 +89,9 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
       }
       get('hardware-note').textContent = game.hardwareNote || '';
       get('hardware-note').hidden = !game.hardwareNote;
-      get('layout-note').hidden = !game.mapper;
-      setMode(preferredMode || (game.mapper ? 'clear' : 'opaque'));
+      get('layout-note').hidden = !showBoard;
+      get('release-note').hidden = showBoard || !game.mapper;
+      setMode(preferredMode || (showBoard ? 'clear' : 'opaque'));
     },
     attach(root) {
       root.traverse(node => {

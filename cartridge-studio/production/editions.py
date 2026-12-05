@@ -42,10 +42,19 @@ def catalog():
             "features": ({"0x10": "Real-time clock · battery-backed RAM", "0x1E": "Rumble · battery-backed RAM"}
                          .get(hardware["header_type"]) if hardware else None),
             "build": hardware["build"] if hardware else None,
-            "hardwareNote": ("The v1.0.0 download uses MBC5. This board follows the daily-hives browser build."
+            "hardwareNote": ("The browser player runs a newer build from main, which moved to MBC3 for its clock. "
+                             "The v1.0.0 download uses MBC5."
                              if hardware and slug == "honey-tilt" and hardware.get("evidence", {}).get("other_verified_build") else None),
         }
-    entries = [make_entry(slug) for slug in FINISHES]
-    honey = next(entry for entry in entries if entry["slug"] == "honey-tilt")
-    honey["alternate"] = make_entry(HONEY_RELEASE)
+    # The site leads with the build it offers as a download: Honey Tilt's v1.0.0 release (MBC5), with
+    # the daily-hives browser build (MBC3) as the alternate. `box` names the shelf box when it differs.
+    entries = []
+    for slug in FINISHES:
+        if slug == "honey-tilt":
+            entry = {**make_entry(HONEY_RELEASE), "box": "honey-tilt", "alternate": make_entry(slug)}
+        else:
+            entry = make_entry(slug)
+            if slug == "prism-sudoku":
+                entry["box"] = "prism"
+        entries.append(entry)
     return entries
