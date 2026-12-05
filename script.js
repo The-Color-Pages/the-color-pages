@@ -48,6 +48,8 @@
     const captions = [...shelf.querySelectorAll(".shelf-caption [data-box]")];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let open = null;
+    // How the box out front is turned: dragging, swiping or the arrow keys spin it.
+    let yaw = -12, pitch = 0;
 
     // The box out front is always the same size, whatever the shelf holds: about 400px tall on a
     // desktop and 300px on a phone, never taller than 60% of the window. Perspective scales a box by
@@ -67,9 +69,9 @@
       const sy = b.top + h / 2 - r.top;
       const rest = r.height - board - target / 2 - 4;
       return {
-        home: `translate3d(0px, 0px, ${-w / 2}px) rotateY(90deg) ${k}`,
-        out: `translate3d(0px, ${-h * 0.06}px, ${w * 0.62}px) rotateY(90deg) ${k}`,
-        front: `translate3d(${-sx}px, ${rest / scale - sy}px, ${z}px) rotateY(-12deg) ${k}`
+        home: `translate3d(0px, 0px, ${-w / 2}px) rotateY(90deg) rotateX(0deg) ${k}`,
+        out: `translate3d(0px, ${-h * 0.06}px, ${w * 0.62}px) rotateY(90deg) rotateX(0deg) ${k}`,
+        front: `translate3d(${-sx}px, ${rest / scale - sy}px, ${z}px) rotateY(${yaw}deg) rotateX(${pitch}deg) ${k}`
       };
     };
 
@@ -104,6 +106,7 @@
     const takeDown = (button) => {
       putBack();
       open = button;
+      yaw = -12; pitch = 0;
       button.setAttribute("aria-pressed", "true");
       button.closest(".shelf-slot").classList.add("is-out");
       section.classList.add("is-inspecting");
@@ -111,13 +114,49 @@
       captions.forEach((c) => { c.hidden = c.dataset.box !== button.dataset.box; });
     };
 
+    // Turn the box out front: drag with a mouse, swipe on a phone. A drag doesn't count as the
+    // click that puts the box back.
+    const turn = (dYaw, dPitch) => {
+      yaw += dYaw;
+      pitch = Math.max(-35, Math.min(35, pitch + dPitch));
+      const carton = open.querySelector(".carton");
+      carton.getAnimations().forEach((a) => a.cancel());
+      carton.style.transform = poses(open).front;
+    };
+    let drag = null, dragged = false;
+    shelf.addEventListener("pointerdown", (event) => {
+      if (!open || !open.contains(event.target) || event.button > 0) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: 0 };
+      dragged = false;
+    });
+    shelf.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id || !open) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      drag.x = event.clientX; drag.y = event.clientY;
+      if (drag.moved < 6) return;
+      if (!dragged) { dragged = true; open.querySelector(".carton").setPointerCapture?.(event.pointerId); }
+      turn(dx * 0.55, -dy * 0.35);
+    });
+    const endDrag = (event) => { if (drag && event.pointerId === drag.id) drag = null; };
+    shelf.addEventListener("pointerup", endDrag);
+    shelf.addEventListener("pointercancel", endDrag);
+    shelf.addEventListener("dragstart", (event) => event.preventDefault());
+
     shelf.addEventListener("click", (event) => {
+      if (dragged) { dragged = false; return; }
       const button = event.target.closest(".shelf-box");
       if (!button) return putBack();
       if (button === open) putBack(); else takeDown(button);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && open) { const b = open; putBack(); b.focus(); }
+      if (event.key === "Escape" && open) { const b = open; putBack(); b.focus(); return; }
+      // With the box out and its spine focused, the arrow keys turn it a quarter at a time.
+      const arrows = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, 20], ArrowDown: [0, -20] };
+      if (open && document.activeElement === open && arrows[event.key]) {
+        event.preventDefault();
+        turn(...arrows[event.key]);
+      }
     });
     document.addEventListener("click", (event) => { if (open && !shelf.contains(event.target)) putBack(); });
     window.addEventListener("resize", () => {

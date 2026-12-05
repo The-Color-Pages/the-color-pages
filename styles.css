@@ -879,7 +879,9 @@ img.face { object-fit: fill; }
 .shelf-box:hover .carton:not([style]) { transform: translate3d(0, -3px, calc(var(--w) / -2 + 10px)) rotateY(90deg) scale3d(var(--k), var(--k), var(--k)); }
 .carton { transition: transform .18s ease; pointer-events: none; }
 /* Clicks go to the spine's own button; a box that is out takes clicks wherever it's drawn. */
-.is-out .carton { pointer-events: auto; }
+.is-out .carton { pointer-events: auto; cursor: grab; touch-action: none; }
+.is-out .carton:active { cursor: grabbing; }
+.face { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 
 .bookend { flex: 0 1 calc(var(--h) * 1.02); min-width: calc(var(--h) * .55); width: calc(var(--h) * 1.02); height: auto; margin: 0 -2px; position: relative; }
 .bookend-r { transform: scaleX(-1); }
