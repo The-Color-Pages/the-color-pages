@@ -36,7 +36,7 @@ The section bar under the press strip is built by `nav()` in `build.py`, the sam
 
 ## Manuals and release notes
 
-Each manual is the gameplay part of the game's public README: everything from the `manual.from` heading up to, not including, the `manual.to` heading (usually "Get it running"), so build, install and flashing steps stay out. Pull fresh copies of every manual and every release's notes with:
+Synced manuals use the gameplay part of the game's public README: everything from the `manual.from` heading up to, not including, the `manual.to` heading (usually "Get it running"), so build, install and flashing steps stay out. Pull fresh copies of every manual and every release's notes with:
 
 ```sh
 pip install markdown-it-py==3.0.0
@@ -44,7 +44,7 @@ python3 tools/sync_games.py
 python3 build.py
 ```
 
-The sync writes `data/manuals/` and `data/releases/`; `build.py` reads them, so the site still builds with no network. A game without a `repo` or `manual` block gets a "Manual coming" page and an empty changelog until it has a public repository. To add one, give the game a `repo` and `"manual": { "from": "How to play", "to": "Get it running" }` with its README's headings, then sync.
+The sync writes `data/manuals/` and `data/releases/`. For a synced manual, give the game a public `repo` and a `manual` block with its README headings. For a manual written for the site, edit `data/manuals/<slug>.html` directly and omit the `manual` block. Use `<h2 id="…">` for each contents entry. Running `python3 build.py` adds the guide to the shelf, game page and Manuals index. A game with no manual file shows “Manual coming.”
 
 ## Editing a game listing
 
