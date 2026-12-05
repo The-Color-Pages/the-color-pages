@@ -544,7 +544,7 @@ def shelf(games):
         <header class="section-head">
           <p class="section-label">The Box Shelf <span class="folio">Page C3</span></p>
           <h2 class="hed hed-lg" id="shelf-hed">We prefer the term “periodicals shelf”</h2>
-          <p class="deck">Click a spine to take a box down. Click it again to put it back.</p>
+          <p class="deck">Click a spine to take a box down. Drag or swipe it to turn it around. Click it again to put it back.</p>
         </header>
         <div class="shelf">
           <div class="shelf-row">
