@@ -5,5 +5,6 @@ window.cartridgeStatus = {
   "honey-tilt-v1": "beta",
   "cypher-grid-zero": "pre-release",
   "excitebird": "pre-release",
-  "lefty-taxi-blue-rx": "pre-release"
+  "lefty-taxi-blue-rx": "pre-release",
+  "air-and-fir": "pre-release"
 };

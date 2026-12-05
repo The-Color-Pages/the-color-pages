@@ -11,6 +11,7 @@
   --y: #ffe600;
   --o: #f7941d;
   --i: #2e3192;
+  --g: #244d41;
   --mint: #6fd3a8;
   --gold: #f5c04a;
   --slate: #66728a;
@@ -152,6 +153,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
 .k-k { background: var(--ink); color: var(--paper); }
 .k-o { background: var(--o); }
 .k-i { background: var(--i); color: #fff; }
+.k-g { background: var(--g); color: #fff; }
 /* Special Features carries the black banner and eight-point star from its boxes. */
 .line-sf { display: inline-flex; align-items: center; gap: .45em; }
 .line-sf::before {
@@ -226,6 +228,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
 .frame-k { box-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--c); }
 .frame-o { box-shadow: 4px 4px 0 var(--o), 8px 8px 0 var(--ink); }
 .frame-i { box-shadow: 4px 4px 0 var(--i), 8px 8px 0 var(--c); }
+.frame-g { box-shadow: 4px 4px 0 var(--g), 8px 8px 0 var(--mint); }
 
 /* Split frames, the way a newspaper runs more than one picture in one slot:
    one frame cut in half (two panes side by side) or into four like a window. */
@@ -258,12 +261,13 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
   display: grid; place-items: center; height: 92px; border-bottom: 1px solid var(--ink);
   background-image: radial-gradient(rgba(22, 22, 22, .12) 1.2px, transparent 1.4px); background-size: 7px 7px;
 }
-/* Each card takes its game's box ink: cyan, magenta, yellow, black, orange and indigo. */
+/* Each card takes its game's box ink. */
 .card-c .card-art { background-color: #9fdcf7; }
 .card-m .card-art { background-color: #f9a8d4; }
 .card-y .card-art { background-color: #ffe45c; }
 .card-k .card-art { background-color: #3a3a3a; background-image: radial-gradient(rgba(250, 246, 236, .22) 1.3px, transparent 1.5px); }
 .card-o .card-art { background-color: #fbbf7a; }
+.card-g .card-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
 .card-i .card-art { background-color: #3f43a6; background-image: radial-gradient(rgba(250, 246, 236, .22) 1.3px, transparent 1.5px); }
 .card-body .card-folio { font-family: var(--sans); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); margin: 0 0 .35em; }
 .card-body { display: block; padding: 10px 12px 12px; }
@@ -344,6 +348,7 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 
 .sec-m { --sec: var(--m); } .sec-y { --sec: var(--y); } .sec-k { --sec: #8a8a8a; }
 .sec-o { --sec: var(--o); } .sec-i { --sec: #8e91d6; }
+.sec-g { --sec: var(--g); }
 .story-row .dropcap::first-letter { text-shadow: 2px 2px 0 var(--sec); }
 .story-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 .7em; }
 .story-top .kicker { margin: 0; }
@@ -396,6 +401,7 @@ color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double 
 caption .folio { display: block; margin-bottom: .2em; }
 .score-c caption { border-bottom-color: var(--c); } .score-m caption { border-bottom-color: var(--m); } .score-y caption { border-bottom-color: #f6c900; }
 .score-o caption { border-bottom-color: var(--o); } .score-i caption { border-bottom-color: var(--i); }
+.score-g caption { border-bottom-color: var(--g); }
 caption { border-bottom-width: 4px !important; }
 .score-col .score-fig { margin-top: 30px; max-width: 360px; }
 table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .82rem; line-height: 1.35; }
@@ -493,6 +499,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .sections > a[aria-current="page"] { border-bottom-color: var(--ink); }
 .btn .folio-in { color: inherit; }
 .n-o { background: var(--o); } .n-i { background: var(--i); color: #fff; }
+.n-g { background: var(--g); color: #fff; }
 .num { font-size: .95rem; font-variant-numeric: lining-nums; }
 .kickers-c { justify-content: center; }
 .manual-head .kickers { justify-content: center; }

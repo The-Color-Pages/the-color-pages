@@ -323,6 +323,7 @@
       "cartridge_model": "artwork/lefty-taxi/rx-oval-light/cartridge/lefty-taxi.glb",
       "emulator_art": {
         "edition": "Blue RX edition",
+        "rom_stem": "Lefty-Taxi",
         "cover": "artwork/lefty-taxi/rx-oval-light/illustration.png",
         "box": "artwork/lefty-taxi/rx-oval-light/lefty-taxi-cover.png",
         "box_preview": "special-features/assets/lefty-taxi-blue-rx/front.webp",
@@ -393,14 +394,87 @@
         "Platforms": "To come",
         "more": []
       }
+    },
+    {
+      "slug": "air-and-fir",
+      "title": "Air & Fir",
+      "tagline": "An air-cooled Christmas.",
+      "cartridge_slug": "air-and-fir",
+      "cartridge_model": "artwork/air-and-fir/cartridge/air-and-fir.glb",
+      "emulator_art": {
+        "edition": "An air-cooled Christmas",
+        "rom_stem": "air-and-fir",
+        "cover": "artwork/air-and-fir/illustration.png",
+        "box": "artwork/air-and-fir/air-and-fir-cover.png",
+        "box_preview": "special-features/assets/air-and-fir/front.webp",
+        "preview": {
+          "src": "assets/air-and-fir/cartridges.webp", "width": 1030, "height": 590,
+          "alt": "Clear and opaque pine-green cartridges. Both labels show the red coupe carrying a Christmas tree."
+        },
+        "pack": "assets/air-and-fir/Air-and-Fir-artwork.zip",
+        "description": "Choose the flat box front, angled box, cover illustration or either pine-green cartridge for your emulator library. Each PNG is named air-and-fir to match the game file.",
+        "cartridge": "air-and-fir"
+      },
+      "section": "Winter Motoring",
+      "ink": "g",
+      "line": "special",
+      "page": "A7",
+      "status": "pre-release",
+      "version": null,
+      "released": null,
+      "repo": null,
+      "play": null,
+      "release_assets": { "gbc": null, "pocket": null },
+      "headline": "A Fir for the Ride Home",
+      "deck": "Take a red coupe up the Hudson for a Christmas tree. The photographer needs you back at the brownstone before the last light at 16:20.",
+      "copy": [
+        "At nine in the morning the roof rack is empty. Head north along the Hudson and watch the bend notes on the dash. <strong>L42</strong> means the next left wants about 42 mph. The clock keeps running while you shop.",
+        "Get to the nursery early and you can choose from four rows. The five-foot balsam is an easy load. The eight-foot blue spruce has a broad crown that pulls at the bindings. Late arrivals can still take home a balsam.",
+        "Southbound, the bends come back in reverse order. Ease off the gas when the crown leans. If the trunk slips, find a straight and hold B to settle it back into place. At the brownstone, the tree has to look good in the photograph."
+      ],
+      "plate": {
+        "src": "assets/air-and-fir/screen.png", "width": 160, "height": 144,
+        "alt": "A red coupe carries a tree south along a snowy road. The dash reads 45 mph, 11:57 and FIR LEANS L, with a right bend ahead.",
+        "caption": "The spruce leans left as the coupe approaches a right-hand bend at 45 mph.",
+        "credit": "Captured from the pre-release cartridge"
+      },
+      "cover": {
+        "src": "assets/air-and-fir/cover.webp", "width": 960, "height": 640, "smooth": true
+      },
+      "figure": {
+        "src": "assets/air-and-fir/cover.webp", "width": 960, "height": 640, "smooth": true,
+        "alt": "A red air-cooled coupe carries a fir on its roof beside the snow-lined Hudson at sunset.",
+        "caption": "Air & Fir cover art"
+      },
+      "keybox": {
+        "title": "On the river road",
+        "rows": [
+          ["A", "mint", "<strong>Throttle.</strong> Hold A to accelerate. Release to coast."],
+          ["↓", "slate", "<strong>Brake.</strong> Slow for the bend marked on the dash."],
+          ["B", "gold", "<strong>Roof rack.</strong> Hold B on a straight to ease off and recenter a shifted tree."]
+        ]
+      },
+      "card": {
+        "blurb": "Drive north for a Christmas tree. Bring it home before the photographer loses the light.",
+        "art": "<img src=\"assets/air-and-fir/cover.webp\" alt=\"\" width=\"960\" height=\"640\">"
+      },
+      "index_line": "Up the Hudson for a Christmas tree",
+      "box_score": {
+        "Modes": "Single-player motor tour",
+        "Link cable": "Single player",
+        "Save": "To come",
+        "Cartridge": "256 KiB MBC5 with rumble",
+        "Platforms": "Game Boy Color and ModRetro Chromatic",
+        "more": []
+      }
     }
   ],
   "special_features": {
-    "index_line": "Special Features, a new line on the shelf",
-    "headline": "A New Line on the Shelf",
-    "deck": "Lefty Taxi and Excitebird are the first pair of boxes in the Special Features line. Both are still in the works.",
+    "index_line": "Special Features, from motocross to winter motoring",
+    "headline": "Motoring, Motocross and a Christmas Tree",
+    "deck": "Catch a fare in Lefty Taxi, ride a loop in Excitebird, or fetch a Christmas tree in Air & Fir. All three games are in development.",
     "text": [
-      "Special Features is a second line of boxes for games that don’t fit the puzzle shelf. A black banner and an eight-point printer’s star mark the line. Lefty Taxi prints in the paper’s orange ink and Excitebird in its indigo.",
+      "Special Features is a second line of boxes for games that don’t fit the puzzle shelf. A black banner and an eight-point printer’s star mark the line. Lefty Taxi prints in orange, Excitebird in indigo and Air & Fir in pine green.",
       "Turn each box over below to read its printed back. Each game’s story, box score and, once it ships, its manual are in the main paper."
     ]
   },

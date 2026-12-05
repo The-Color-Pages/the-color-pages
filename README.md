@@ -12,6 +12,7 @@ The weekend games section, in full color. A small newspaper of free Game Boy Col
 | Cypher Grid Zero | Pre-release | In development | Not yet | Not public yet |
 | Excitebird | Pre-release | In development | Not yet | Not public yet |
 | Lefty Taxi | Pre-release | In development | Not yet | Not public yet |
+| Air & Fir | Pre-release | In development | Not yet | Not public yet |
 
 The site is plain HTML, CSS and a few lines of JavaScript.
 
@@ -20,9 +21,9 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | Page | Path | Made from |
 | --- | --- | --- |
 | Front page | `index.html` | `src/index.template.html` and `data/games.json` |
-| A1–A6, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
+| A1–A7, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
 | The Manuals, section front | `manuals/` | every game's manual |
-| M1–M6, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
+| M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
 | Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
@@ -43,7 +44,7 @@ python3 tools/sync_games.py
 python3 build.py
 ```
 
-The sync writes `data/manuals/` and `data/releases/`; `build.py` reads them, so the site still builds with no network. A game without a `repo` or `manual` block (Cypher Grid Zero, Excitebird and Lefty Taxi for now) gets a "Manual coming" page and an empty changelog until it has a public repository. To add one, give the game a `repo` and `"manual": { "from": "How to play", "to": "Get it running" }` with its README's headings, then sync.
+The sync writes `data/manuals/` and `data/releases/`; `build.py` reads them, so the site still builds with no network. A game without a `repo` or `manual` block gets a "Manual coming" page and an empty changelog until it has a public repository. To add one, give the game a `repo` and `"manual": { "from": "How to play", "to": "Get it running" }` with its README's headings, then sync.
 
 ## Editing a game listing
 
@@ -79,7 +80,7 @@ The [cartridge studio](cartridge-studio/README.md) contains the editable Blender
 
 `web-spin/` holds the standalone box viewer, a web component that lets visitors turn each game's box in 3D. It loads its own stylesheet and WebP faces relative to `box-shelf.js`, picks up the page's fonts and colors, and falls back to a link to `web-spin/index.html` (still images) when it can't run. To add a box, drop six faces and a poster into `web-spin/assets/<slug>/` and add the game to the list at the top of `box-shelf.js`.
 
-`special-features/` holds the Special Features line's box faces and posters (Excitebird and Lefty Taxi) and its section page, `special-features/index.html`, which `build.py` generates. The standalone viewer uses `<color-pages-shelf>` to show every box. On the Special Features section page, `line="Special Features"` limits the component to that line. A box from another folder sets `dir` in the list at the top of `web-spin/box-shelf.js`. Games in that line have `"line": "special"` in `games.json`, which prints the line's black star banner over their stories. Its source files, print wraps and build scripts are in the Special Features box set, not in this repository.
+`special-features/` holds the Special Features line's box faces and posters (Excitebird, Lefty Taxi and Air & Fir) and its section page, `special-features/index.html`, which `build.py` generates. The standalone viewer uses `<color-pages-shelf>` to show every box. On the Special Features section page, `line="Special Features"` limits the component to that line. A box from another folder sets `dir` in the list at the top of `web-spin/box-shelf.js`. Games in that line have `"line": "special"` in `games.json`, which prints the line's black star banner over their stories. The original print wraps are in the Special Features box set. The blue RX and Air & Fir artwork lives under `artwork/`.
 
 The box artwork, renders and the social preview image in `assets/boxes/` come from The Color Pages print set. The fourth game is **Cypher Grid Zero**. Its title screen still reads Cipher until the game is rebuilt.
 
