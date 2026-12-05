@@ -89,7 +89,30 @@
       "f-left": [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], "f-right": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
       "f-top": [[0, -1, 0], [1, 0, 0], [0, 0, 1]], "f-bottom": [[0, 1, 0], [1, 0, 0], [0, 0, -1]]
     };
+    // The lamp is over the reader's hands: it lights the box taken down. Boxes on the shelf sit in
+    // the room's dim light (--lamp-idle on .shelf, 0 = lamp off for them, 1 = fully lit), evenly
+    // shaded and without the gloss shine.
+    const idle = () => {
+      const v = parseFloat(getComputedStyle(shelf).getPropertyValue("--lamp-idle"));
+      return Number.isFinite(v) ? v : 0.35;
+    };
+    const ROOM = 0.3;
+    // The lamp comes up as a box leaves the shelf and fades as it goes back.
+    const fades = new Map();
+    const lampFor = (button) => {
+      const target = button === open ? 1 : idle();
+      const f = fades.get(button);
+      if (!f) return target;
+      const t = Math.min(1, (performance.now() - f.t0) / 600);
+      if (t >= 1) fades.delete(button);
+      return f.from + (target - f.from) * t * (2 - t);
+    };
+    const fadeLamp = (button, wasLit) => {
+      if (still.matches) return;
+      fades.set(button, { from: wasLit, t0: performance.now() });
+    };
     const light = (button) => {
+      const power = lampFor(button);
       const carton = button.querySelector(".carton");
       const t = getComputedStyle(carton).transform;
       const m = new DOMMatrix(t === "none" ? undefined : t);
@@ -99,12 +122,13 @@
         if (!panel) return;
         const [n, u, v] = panel.map(turn);
         const lit = dot(n, LAMP), h = dot(n, HALF);
-        face.style.setProperty("--shade", Math.min(0.4, Math.max(0, 0.66 - lit) * 0.42).toFixed(3));
+        const shade = Math.min(0.4, Math.max(0, 0.66 - lit) * 0.42);
+        face.style.setProperty("--shade", (power * shade + (1 - power) * ROOM).toFixed(3));
         if (!face.querySelector(".gloss")) return;
         const off = (a) => Math.max(-1.6, Math.min(1.6, dot(HALF, a) / Math.max(h, 0.2)));
         face.style.setProperty("--gx", `${(50 + off(u) * 105).toFixed(1)}%`);
         face.style.setProperty("--gy", `${(50 + off(v) * 105).toFixed(1)}%`);
-        face.style.setProperty("--gi", (Math.max(0, h) ** 4).toFixed(3));
+        face.style.setProperty("--gi", (power * Math.max(0, h) ** 4).toFixed(3));
       });
     };
     // While a box moves, relight it every frame; a box at rest keeps its light.
@@ -140,6 +164,7 @@
     const putBack = () => {
       if (!open) return;
       const button = open;
+      fadeLamp(button, lampFor(button));
       open = null;
       drag = null;
       button.setAttribute("aria-pressed", "false");
@@ -153,6 +178,7 @@
 
     const takeDown = (button) => {
       putBack();
+      fadeLamp(button, lampFor(button));
       open = button;
       yaw = -12; pitch = 0;
       button.setAttribute("aria-pressed", "true");

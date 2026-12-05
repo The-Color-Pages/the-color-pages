@@ -840,6 +840,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf {
   --h: 220px; --w: calc(var(--h) * 96 / 122); --d: calc(var(--h) * 20 / 122);
   --board: 14px; margin-top: 18px;
+  /* How much of the reading lamp reaches the boxes still on the shelf (script.js). */
+  --lamp-idle: .35;
   /* Each box is drawn at --H and scaled down to --h on the shelf, so it stays sharp when it comes out. */
   --H: 400px; --W: calc(var(--H) * 96 / 122); --D: calc(var(--H) * 20 / 122); --k: calc(var(--h) / var(--H));
 }
