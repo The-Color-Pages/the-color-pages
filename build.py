@@ -518,6 +518,25 @@ def box_dir(game):
     return None
 
 
+def box_face(d, name, cls):
+    """One panel of a shelf box: the printed face, then the newsprint layers over it (see C3 in
+    styles.css): the matte paper, the halftone screen over the cover art, the spot gloss where
+    tools/box_gloss.py left a mask, and the shading that script.js sets as the box turns."""
+    if not (ROOT / d / f"{name}.webp").exists():
+        return f'<span class="face {cls}"><i class="shade"></i></span>'
+    lazy = "" if name == "spine-left" else ' loading="lazy"'
+    mask = f"{d}/{name}-gloss.png"
+    if (ROOT / mask).exists():
+        url = f"url({mask}?v={version_of(mask)})"
+        matte = f'<i class="matte" style="--gloss:{url}"></i>'
+        gloss = f'<i class="gloss" style="--gloss:{url}"></i>'
+    else:
+        matte, gloss = '<i class="matte"></i>', ""
+    dots = '<i class="dots"></i>' if name == "front" else ""
+    return (f'<span class="face {cls}"><img src="{d}/{name}.webp" alt=""{lazy}>'
+            f'{matte}{dots}{gloss}<i class="shade"></i></span>')
+
+
 def shelf_caption(game):
     slug, title = game["slug"], game["title"]
     cartridge = game.get("cartridge_slug", slug)
@@ -548,10 +567,7 @@ def shelf(games):
         d = box_dir(g)
         if not d:
             continue
-        faces = "".join(
-            f'<img class="face {cls}" src="{d}/{name}.webp" alt=""{"" if name == "spine-left" else ' loading="lazy"'}>'
-            if (ROOT / d / f"{name}.webp").exists() else f'<i class="face {cls}"></i>'
-            for name, cls in BOX_FACES)
+        faces = "".join(box_face(d, name, cls) for name, cls in BOX_FACES)
         boxes.append(f'''            <li class="shelf-slot" style="--box:{INK_HEX[g["ink"]]}">
               <button type="button" class="shelf-box" data-box="{g["slug"]}" aria-pressed="false" aria-controls="contents-{g["slug"]}" aria-label="{attr(g["title"])} box art">
                 <span class="carton">{faces}</span>

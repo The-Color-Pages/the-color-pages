@@ -75,6 +75,52 @@
       };
     };
 
+    // The light: one lamp above and to the left of the reader. Each panel is shaded by how far it
+    // turns from the lamp, and the spot gloss shines where the lamp's reflection would land, so the
+    // varnish slides across the titles as the box turns. The box's own transform says where every
+    // panel faces, mid-animation too.
+    const unit = (x, y, z) => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const LAMP = unit(-0.35, -0.5, 0.8);
+    const HALF = unit(LAMP[0], LAMP[1], LAMP[2] + 1);
+    // Each panel's outward normal and its own across and down directions, as the carton is built.
+    const PANELS = {
+      "f-front": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "f-back": [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
+      "f-left": [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], "f-right": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
+      "f-top": [[0, -1, 0], [1, 0, 0], [0, 0, 1]], "f-bottom": [[0, 1, 0], [1, 0, 0], [0, 0, -1]]
+    };
+    const light = (button) => {
+      const carton = button.querySelector(".carton");
+      const t = getComputedStyle(carton).transform;
+      const m = new DOMMatrix(t === "none" ? undefined : t);
+      const turn = (v) => { const p = m.transformPoint(new DOMPoint(v[0], v[1], v[2], 0)); return unit(p.x, p.y, p.z); };
+      carton.querySelectorAll(".face").forEach((face) => {
+        const panel = PANELS[[...face.classList].find((c) => PANELS[c])];
+        if (!panel) return;
+        const [n, u, v] = panel.map(turn);
+        const lit = dot(n, LAMP), h = dot(n, HALF);
+        face.style.setProperty("--shade", Math.min(0.4, Math.max(0, 0.66 - lit) * 0.42).toFixed(3));
+        if (!face.querySelector(".gloss")) return;
+        const off = (a) => Math.max(-1.6, Math.min(1.6, dot(HALF, a) / Math.max(h, 0.2)));
+        face.style.setProperty("--gx", `${(50 + off(u) * 105).toFixed(1)}%`);
+        face.style.setProperty("--gy", `${(50 + off(v) * 105).toFixed(1)}%`);
+        face.style.setProperty("--gi", (Math.max(0, h) ** 4).toFixed(3));
+      });
+    };
+    // While a box moves, relight it every frame; a box at rest keeps its light.
+    const moving = new Map();
+    let frame = 0;
+    const relight = () => {
+      const now = performance.now();
+      moving.forEach((until, button) => { light(button); if (until < now) moving.delete(button); });
+      frame = moving.size ? requestAnimationFrame(relight) : 0;
+    };
+    const lightWhileMoving = (button, ms) => {
+      moving.set(button, performance.now() + ms);
+      if (!frame) frame = requestAnimationFrame(relight);
+    };
+    row.querySelectorAll(".shelf-box").forEach(light);
+
     const move = (button, to) => {
       const carton = button.querySelector(".carton");
       const p = poses(button);
@@ -82,6 +128,7 @@
       carton.getAnimations().forEach((a) => a.cancel());
       const end = to === "front" ? p.front : p.home;
       carton.style.transform = end;
+      lightWhileMoving(button, still.matches ? 0 : 950);
       if (still.matches) return;
       // Out first, then over and around to the front; the reverse going home.
       const frames = to === "front"
@@ -123,6 +170,7 @@
       const carton = open.querySelector(".carton");
       carton.getAnimations().forEach((a) => a.cancel());
       carton.style.transform = poses(open).front;
+      light(open);
     };
     let drag = null, dragged = false;
     shelf.addEventListener("pointerdown", (event) => {
@@ -163,7 +211,7 @@
     });
     document.addEventListener("click", (event) => { if (open && !shelf.contains(event.target)) putBack(); });
     window.addEventListener("resize", () => {
-      if (open) open.querySelector(".carton").style.transform = poses(open).front;
+      if (open) { open.querySelector(".carton").style.transform = poses(open).front; light(open); }
     });
     if (location.hash === "#shelf") {
       const slug = new URLSearchParams(location.search).get("box");
