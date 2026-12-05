@@ -139,7 +139,7 @@
     get('title').textContent = game.title;
     get('series').textContent = game.series;
     document.title = game.title + ' cartridge · The Color Pages';
-    const shelfSlug = entry.slug === 'prism-sudoku' ? 'prism' : entry.slug;
+    const shelfSlug = entry.box || entry.slug;
     get('shelf-link').href = '../?box=' + shelfSlug + '#shelf';
     get('mobile-choice').value = entry.slug;
     for (const item of get('games').children) item.setAttribute('aria-pressed', item.value === entry.slug);
@@ -151,7 +151,8 @@
       builds.value = game.slug;
     }
     poster.hidden = false;
-    inspection.select(game, preferredMode);
+    // A cartridge counts as released only when build.py says so; anything else stays opaque.
+    inspection.select(game, preferredMode, window.cartridgeStatus?.[entry.slug] === 'released');
     canvas.hidden = true;
     buttons.forEach(button => { button.disabled = true; });
     if (!renderer) { status.textContent = 'Still image · 3D viewing requires WebGL 2.'; return; }

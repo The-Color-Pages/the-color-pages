@@ -316,7 +316,7 @@ html.bw body { filter: grayscale(1); }
 #specs { display: flex; flex-wrap: wrap; gap: 12px 25px; border-top: 1px solid var(--rule); margin: 9px 0 0; padding: 13px 0 0; }
 #specs dt { margin-bottom: 4px; font-size: 10px; color: var(--sub); letter-spacing: .11em; text-transform: uppercase; }
 #specs dd { margin: 0; font: 600 15px/1.35 Georgia,serif; }
-#hardware-note, #layout-note { margin: 12px 0 0; max-width: 72ch; color: var(--sub); font-size: 13px; line-height: 1.5; }
+#hardware-note, #release-note, #layout-note { margin: 12px 0 0; max-width: 72ch; color: var(--sub); font-size: 13px; line-height: 1.5; }
 @media (max-width: 410px) {
   .inspection-bar { flex-wrap: wrap; }
   #inspection label span { padding: 8px 10px; }
