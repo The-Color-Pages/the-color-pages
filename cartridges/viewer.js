@@ -151,8 +151,8 @@
       builds.value = game.slug;
     }
     poster.hidden = false;
-    const state = window.cartridgeStatus?.[entry.slug];
-    inspection.select(game, preferredMode, !state || state === 'released');
+    // A cartridge counts as released only when build.py says so; anything else stays opaque.
+    inspection.select(game, preferredMode, window.cartridgeStatus?.[entry.slug] === 'released');
     canvas.hidden = true;
     buttons.forEach(button => { button.disabled = true; });
     if (!renderer) { status.textContent = 'Still image · 3D viewing requires WebGL 2.'; return; }
