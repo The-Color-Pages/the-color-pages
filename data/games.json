@@ -60,7 +60,7 @@
         "Modes": "Classic, Time Attack, Daily and Link Time Attack",
         "Link cable": "Link Time Attack for two",
         "Save": "32 KiB battery save, four profiles",
-        "Cartridge": "MBC5",
+        "Cartridge": "256 KiB MBC5",
         "Platforms": "Browser, Game Boy Color, Chromatic, Analogue Pocket",
         "more": [
           ["Puzzles", "160 in five books, all open from the start"],
@@ -138,6 +138,7 @@
     },
     {
       "slug": "honey-tilt",
+      "cartridge_slug": "honey-tilt-v1",
       "tagline": "Shoot the letters. Bank the word.",
       "manual": { "from": "First ball", "to": "Get it running" },
       "title": "Honey Tilt",
@@ -189,7 +190,7 @@
         "Modes": "Live pinball and auto-catch",
         "Link cable": "Not used",
         "Save": "Battery save after every bank",
-        "Cartridge": "MBC5",
+        "Cartridge": "256 KiB MBC5",
         "Platforms": "Browser, Game Boy Color, Chromatic",
         "more": [
           ["Hives", "Eight, seven letters each"],
@@ -251,7 +252,7 @@
         "Modes": "To come",
         "Link cable": "To come",
         "Save": "To come",
-        "Cartridge": "To come",
+        "Cartridge": "512 KiB MBC5",
         "Platforms": "To come",
         "more": []
       }
@@ -309,7 +310,7 @@
         "Modes": "To come",
         "Link cable": "To come",
         "Save": "To come",
-        "Cartridge": "To come",
+        "Cartridge": "256 KiB MBC5",
         "Platforms": "To come",
         "more": []
       }
@@ -367,7 +368,7 @@
         "Modes": "To come",
         "Link cable": "To come",
         "Save": "To come",
-        "Cartridge": "To come",
+        "Cartridge": "128 KiB MBC5",
         "Platforms": "To come",
         "more": []
       }
