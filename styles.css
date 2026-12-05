@@ -840,6 +840,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf {
   --h: 220px; --w: calc(var(--h) * 96 / 122); --d: calc(var(--h) * 20 / 122);
   --board: 14px; margin-top: 18px;
+  /* How much of the reading lamp reaches the boxes still on the shelf (script.js). */
+  --lamp-idle: .35;
   /* Each box is drawn at --H and scaled down to --h on the shelf, so it stays sharp when it comes out. */
   --H: 400px; --W: calc(var(--H) * 96 / 122); --D: calc(var(--H) * 20 / 122); --k: calc(var(--h) / var(--H));
 }
@@ -866,7 +868,51 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--w) / -2)) rotateY(90deg) scale3d(var(--k), var(--k), var(--k));
 }
 .face { position: absolute; display: block; top: 0; left: 0; margin: 0; background: var(--box); backface-visibility: hidden; }
-img.face { object-fit: fill; }
+/* The printed panel, then the newsprint over it. The board is matte paper: blacks sit a little
+   grey and the fibres show, the way ink soaks into newsprint, and the cover art carries a halftone
+   screen. A spot gloss varnish (masks from tools/box_gloss.py) keeps the titles, the press strip
+   and the rules around the art deep and smooth, and catches the light as the box turns. script.js
+   sets the light: --shade per panel, and --gx/--gy/--gi for where the shine falls and how bright. */
+.face > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.face > i { position: absolute; inset: 0; display: block; pointer-events: none; }
+.face .matte {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    rgb(24 22 19);
+  mix-blend-mode: screen;
+  -webkit-mask: linear-gradient(#000 0 0), var(--gloss, linear-gradient(transparent, transparent)) 0 0 / 100% 100%;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) exclude, var(--gloss, linear-gradient(transparent, transparent)) 0 0 / 100% 100%;
+}
+/* The cover art's screen, about 85 lines to the inch at 45°: paper shows between the dots. */
+.face .dots {
+  top: calc(258% / 7.32); bottom: calc(79% / 7.32);
+  background:
+    radial-gradient(circle, rgb(250 246 236) .55px, transparent 1.15px) 0 0 / 3px 3px,
+    radial-gradient(circle, rgb(250 246 236) .55px, transparent 1.15px) 1.5px 1.5px / 3px 3px;
+  mix-blend-mode: screen; opacity: .2;
+}
+.face .gloss {
+  background:
+    linear-gradient(112deg, rgb(255 255 255 / 0) calc(var(--gx, 30%) - 16%), rgb(255 255 255 / calc(var(--gi, .4) * .8)) var(--gx, 30%), rgb(255 255 255 / 0) calc(var(--gx, 30%) + 16%)),
+    radial-gradient(ellipse 40% 28% at var(--gx, 30%) var(--gy, 10%), rgb(255 255 255 / calc(var(--gi, .4) * .6)), rgb(255 255 255 / 0) 100%),
+    linear-gradient(105deg, rgb(255 255 255 / .05), rgb(255 255 255 / .13) 50%, rgb(255 255 255 / .04));
+  -webkit-mask: var(--gloss) 0 0 / 100% 100%;
+  mask: var(--gloss) 0 0 / 100% 100%;
+}
+.face .shade { background: #1d1914; opacity: var(--shade, 0); }
+/* Folded paperboard: the ink cracks a little along every fold, so the edges show specks of bare
+   board, and each panel bows just enough to catch light at the folds and dim toward the middle. */
+.face::before, .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.face::before {
+  border: 2px solid rgb(252 249 241 / .8);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -5.2'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 90px 90px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -5.2'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 90px 90px;
+}
+.face::after {
+  z-index: 1;
+  box-shadow: inset 0 0 0 1.5px rgb(255 252 244 / .5), inset 0 0 0 3px rgb(60 45 30 / .07), inset 0 0 18px rgb(50 38 24 / .16);
+}
 .f-front, .f-back { width: var(--W); height: var(--H); }
 .f-front { transform: translateZ(calc(var(--D) / 2)); }
 .f-back { transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); }
