@@ -1,0 +1,142 @@
+{
+  "prism-sudoku": {
+    "title": "Prism Sudoku",
+    "mapper": "mbc5",
+    "header_type": "0x1E",
+    "header_features": "MBC5+RUMBLE+RAM+BATTERY",
+    "rom_bytes": 262144,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x03",
+    "ram_size_code": "0x03",
+    "header_title": "PRISMSUDOKU",
+    "header_checksum": "0x09",
+    "global_checksum": "0x2CD3",
+    "sha256": "9bd03da1ea4290a398c6bd7563f7c6a01ba6ddd5ba0c90c7e6c318da3ace60a1",
+    "build": "v3.2",
+    "evidence": {
+      "browser_rom": "https://gastevens.github.io/your-prism-sudoku/rom/prism-sudoku.gbc",
+      "release_rom": "https://github.com/gastevens/your-prism-sudoku/releases/download/v3.2/Prism-Sudoku-v3.2.gbc",
+      "agreement": "Browser ROM SHA-256 matches the named GitHub release asset digest.",
+      "checked_on": "2026-12-05"
+    }
+  },
+  "inkspring": {
+    "title": "Inkspring",
+    "mapper": "mbc3",
+    "header_type": "0x10",
+    "header_features": "MBC3+TIMER+RAM+BATTERY",
+    "rom_bytes": 262144,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x03",
+    "ram_size_code": "0x03",
+    "header_title": "INKSPRING",
+    "header_checksum": "0xC8",
+    "global_checksum": "0x30DA",
+    "sha256": "45707c2a83e70aff5ae9d6502b7c06ea7ffecb733dee956a43d695766c8afdae",
+    "build": "v1.12.0",
+    "evidence": {
+      "browser_rom": "https://gastevens.github.io/your-inkspring/rom/inkspring.gbc",
+      "release_rom": "https://github.com/gastevens/your-inkspring/releases/download/v1.12.0/Inkspring-v1.12.0.gbc",
+      "agreement": "Browser ROM SHA-256 matches the named GitHub release asset digest.",
+      "checked_on": "2026-12-05"
+    }
+  },
+  "honey-tilt": {
+    "title": "Honey Tilt",
+    "mapper": "mbc3",
+    "header_type": "0x10",
+    "header_features": "MBC3+TIMER+RAM+BATTERY",
+    "rom_bytes": 262144,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x03",
+    "ram_size_code": "0x03",
+    "header_title": "HONEYTILT",
+    "header_checksum": "0xBD",
+    "global_checksum": "0xADAA",
+    "sha256": "a2dde2f9676d5645af416c10fdb8d697a8308f9a4bc865a26247e7cca42a8d6c",
+    "build": "Daily-hives browser build",
+    "evidence": {
+      "browser_rom": "https://gastevens.github.io/your-honey-tilt/rom/honey-tilt.gbc",
+      "immutable_rom": "https://raw.githubusercontent.com/gastevens/your-honey-tilt/019ff198e3bebf4f84f6db33e9f8b197540bc01d/HoneyTilt/build/HoneyTilt.gbc",
+      "local_rom": "HoneyTilt/build/HoneyTilt.gbc",
+      "build_settings": "HoneyTilt/project/settings.gbsres (cartType = mbc3)",
+      "selection": "The deployed player and the daily-hives source build match byte for byte. Its ROM declares a timer. The older v1.0.0 release uses a different mapper.",
+      "other_verified_build": {
+        "build": "v1.0.0",
+        "mapper": "mbc5",
+        "header_type": "0x1E",
+        "rom_bytes": 262144,
+        "ram_bytes": 32768,
+        "sha256": "d7a6f4dd0c5e7e942ca3eb58f84df12c4172ae3c19322073ea9184ec499e4d20",
+        "release_rom": "https://github.com/gastevens/your-honey-tilt/releases/download/v1.0.0/HoneyTilt-v1.0.0.gbc",
+        "local_rom": "HoneyTilt/build/HoneyTilt.gbc"
+      },
+      "checked_on": "2026-12-05"
+    }
+  },
+  "cypher-grid-zero": {
+    "title": "Cypher Grid Zero",
+    "mapper": "mbc5",
+    "header_type": "0x1E",
+    "header_features": "MBC5+RUMBLE+RAM+BATTERY",
+    "rom_bytes": 524288,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x04",
+    "ram_size_code": "0x03",
+    "header_title": "CYPHERGRIDZERO",
+    "header_checksum": "0x3D",
+    "global_checksum": "0xEBD3",
+    "sha256": "aeb74c1757061ac58a68e6f98391957e4c7d30568a8fdfa0ae8ab1d949c3a539",
+    "build": "v0.9.0-beta.1",
+    "evidence": {
+      "local_rom": "releases/cypher-grid-zero-v0.9.0-beta.1/Cypher-Grid-Zero-v0.9.0-beta.1.gbc",
+      "build_settings": "CypherGridZero/project/settings.gbsres (cartType = mbc5)",
+      "release_rom": "https://github.com/gastevens/cypher-grid-zero/releases/download/v0.9.0-beta.1/Cypher-Grid-Zero-v0.9.0-beta.1.gbc",
+      "agreement": "Local release package matches the GitHub prerelease asset digest.",
+      "checked_on": "2026-12-05"
+    }
+  },
+  "lefty-taxi": {
+    "title": "Lefty Taxi",
+    "mapper": "mbc5",
+    "header_type": "0x1E",
+    "header_features": "MBC5+RUMBLE+RAM+BATTERY",
+    "rom_bytes": 131072,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x02",
+    "ram_size_code": "0x03",
+    "header_title": "LEFTYTAXI",
+    "header_checksum": "0xB6",
+    "global_checksum": "0x955A",
+    "sha256": "4c747c6408c84fb1cc8d99535e27d674668c7128db2b8d6df731b2c9658ad623",
+    "build": "Local cartridge build",
+    "evidence": {
+      "local_rom": "build/Lefty-Taxi.gbc",
+      "build_settings": "project/settings.gbsres (cartType = mbc5)",
+      "agreement": "The project README links the cartridge build. The local web preview differs in content but declares the same mapper, ROM and RAM capacities.",
+      "local_browser_sha256": "69f81e69bf4eb0acbd28bae918b0adc2076eb6cad44f87eeb3de78ded76147f8",
+      "checked_on": "2026-12-05"
+    }
+  },
+  "excitebird": {
+    "title": "Excitebird",
+    "mapper": "mbc5",
+    "header_type": "0x1E",
+    "header_features": "MBC5+RUMBLE+RAM+BATTERY",
+    "rom_bytes": 262144,
+    "ram_bytes": 32768,
+    "rom_size_code": "0x03",
+    "ram_size_code": "0x03",
+    "header_title": "EXCITEBIRD",
+    "header_checksum": "0x8C",
+    "global_checksum": "0x575D",
+    "sha256": "9ececafca979d69bfb69dfbd834fe576275546b442da8e44842883341aafbcc1",
+    "build": "Local cartridge build",
+    "evidence": {
+      "local_rom": "Excitebird/build/Excitebird.gbc",
+      "build_settings": "Excitebird/project/settings.gbsres (cartType = mbc5)",
+      "agreement": "The project README links this build; its local browser ROM matches byte for byte.",
+      "checked_on": "2026-12-05"
+    }
+  }
+}

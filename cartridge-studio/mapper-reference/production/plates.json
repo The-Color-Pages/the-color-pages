@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "mbc1",
+    "title": "MBC1",
+    "series": "Memory banking",
+    "lead": "The first Game Boy memory bank controller.",
+    "body": "Two lines of wiring do double duty. A standard board can pair 512 KiB of ROM with 32 KiB of banked RAM. Large-ROM boards use those lines to reach 2 MiB of ROM and leave at most 8 KiB of RAM accessible.",
+    "readout": "Up to 2 MiB ROM or 32 KiB banked RAM",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC1.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-MQE-0/3615retro-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc2",
+    "title": "MBC2",
+    "series": "Memory banking",
+    "lead": "Save memory lives inside the controller.",
+    "body": "The MBC2 holds 512 four-bit values. That is 256 bytes’ worth of storage, addressed one nibble at a time. The controller switches up to sixteen 16 KiB ROM banks; a battery can keep the internal save memory alive.",
+    "readout": "256 KiB ROM  /  512 × 4-bit RAM",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC2.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-AYJ-0/gekkio-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc3",
+    "title": "MBC3",
+    "series": "Memory banking",
+    "lead": "A bank controller that can keep time.",
+    "body": "The MBC3 supports up to 2 MiB of ROM and 32 KiB of RAM. On a timer-equipped cartridge, a 32.768 kHz crystal supplies the clock and a coin cell keeps it running when the console is off. The timer-equipped assembly is shown.",
+    "readout": "2 MiB ROM  /  32 KiB RAM  /  RTC",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC3.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/CGB-BYTE-0/comrade-claire-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc5",
+    "title": "MBC5",
+    "series": "Memory banking",
+    "lead": "Nine ROM-bank bits and double-speed support.",
+    "body": "Nine bank-select bits address 512 banks of 16 KiB each. MBC5 was the first controller guaranteed to work with the Game Boy Color in double-speed mode. Cartridge variants also support external RAM, a battery, or rumble.",
+    "readout": "8 MiB ROM  /  512 addressable banks",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC5.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/CGB-BVPP-0/ikk5-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc6",
+    "title": "MBC6",
+    "series": "Expanded hardware",
+    "lead": "A separate flash chip stores downloaded games.",
+    "body": "Net de Get: Minigame @ 100 is the sole known release. Its board pairs ROM, SRAM and a 1 MiB Macronix flash chip. The controller can expose two different 8 KiB ROM or flash windows at once.",
+    "readout": "1 MiB writable flash  /  two 8 KiB windows",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC6.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/CGB-BMVJ-0/gekkio-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc7",
+    "title": "MBC7",
+    "series": "Expanded hardware",
+    "lead": "Two axes of tilt and a serial save chip.",
+    "body": "The Kirby Tilt ’n’ Tumble board pairs the MBC7 with a separate Analog Devices ADXL202-family accelerometer and an LC56 EEPROM. Motion becomes two numbers the game can read; the 256-byte EEPROM stores data without a save battery.",
+    "readout": "Two-axis tilt  /  256 B serial EEPROM",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC7.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/CGB-KTNE-0/endrift-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mmm01",
+    "title": "MMM01",
+    "series": "Multi-game boards",
+    "lead": "One ROM, a menu, and several games.",
+    "body": "At power-on MMM01 maps the last 32 KiB of ROM, where a menu can live. Once a game is selected, the controller limits which ROM and RAM banks it can see. A photographed commercial example is Momotarou Collection 2.",
+    "readout": "Menu in the final 32 KiB of ROM",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MMM01.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-AM3J-0/gekkio-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "m161",
+    "title": "M161",
+    "series": "Multi-game boards",
+    "lead": "One selection per power cycle.",
+    "body": "Mani’s four-game compilation uses a 74HC161 counter beside the ROM. It can select one of eight 32 KiB banks. After the menu makes its single selection, further writes cannot change games until power is cycled.",
+    "readout": "Eight 32 KiB banks  /  one selection",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/M161.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-MMTRA-0/3615retro-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mbc1m",
+    "title": "MBC1M",
+    "series": "Multi-game boards",
+    "lead": "Multicart wiring around an ordinary MBC1.",
+    "body": "The chip still bears the MBC1 name. Omitting the MBC1’s A18 output from the ROM wiring lets the game select up to four 256 KiB regions in a 1 MiB compilation. The distinction is in the board wiring and bank arrangement.",
+    "readout": "Up to four 256 KiB game regions",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/MBC1.html#mbc1m-1-mib-multi-game-compilation-carts"
+      ]
+    ]
+  },
+  {
+    "slug": "huc1",
+    "title": "HuC1",
+    "series": "Hudson hardware",
+    "lead": "Hudson Soft’s banking controller with infrared.",
+    "body": "The game selects RAM or infrared at the same address window. In infrared mode it can switch the transmitter on and off and read the light detector. The external optics provide the cartridge’s line of sight.",
+    "readout": "ROM and RAM banks  /  infrared link",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/HuC1.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-AM6J-0/gekkio-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "huc3",
+    "title": "HuC-3",
+    "series": "Hudson hardware",
+    "lead": "A clock, infrared link and sound from the cartridge.",
+    "body": "Hudson’s controller combines banking with an RTC, infrared communication and sound output. Pocket Family GB boards include a 32.768 kHz crystal. The cartridge can use its own speaker and replaceable coin cell.",
+    "readout": "Battery-backed RTC  /  speaker  /  infrared",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/HuC3.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-HFAJ-0/gekkio-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "tama5",
+    "title": "TAMA5",
+    "series": "Expanded hardware",
+    "lead": "A virtual pet with its own clock hardware.",
+    "body": "Bandai’s Game de Hakken!! Tamagotchi: Osutchi to Mesutchi uses a TAMA5 mapper and a companion TAMA6 microcontroller. Photographed boards also carry a Toshiba TC8521AM clock and a 32.768 kHz crystal.",
+    "readout": "TAMA5 mapper  /  TAMA6 MCU  /  RTC",
+    "links": [
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-AOMJ-0/3615retro-1.html"
+      ]
+    ]
+  },
+  {
+    "slug": "ems",
+    "title": "EMS",
+    "series": "Development hardware",
+    "lead": "A programmable USB flash cartridge.",
+    "body": "This functional illustration represents the GB USB Smart Card 64M product family. The programmer handles 64 Mbit of flash. Actual controller silicon and board revision are unspecified; Pan Docs marks its reported mapper-register behavior as unverified.",
+    "readout": "GB USB Smart Card 64M  /  8 MiB flash",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/othermbc.html#ems"
+      ],
+      [
+        "Programmer documentation",
+        "https://github.com/mikeryan/ems-flasher"
+      ]
+    ]
+  },
+  {
+    "slug": "wisdom-tree",
+    "title": "Wisdom Tree",
+    "series": "Discrete logic",
+    "lead": "A single logic latch selects the ROM window.",
+    "body": "A 74LS377 octal latch and the ROM do the banking. A write uses address lines to select a whole 32 KiB window, including the region where the boot header and interrupt vectors normally stay fixed.",
+    "readout": "74LS377 latch  /  32 KiB ROM windows",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/othermbc.html#wisdom-tree"
+      ]
+    ]
+  },
+  {
+    "slug": "rom-only",
+    "title": "ROM only",
+    "series": "Direct mapping",
+    "lead": "The baseline cartridge has no mapper chip.",
+    "body": "A board for a small game such as Alleyway can connect the ROM directly to the console’s 32 KiB cartridge window. A header can explicitly identify this simple board type. An unknown build configuration is a separate case.",
+    "readout": "32 KiB direct ROM  /  no bank switching",
+    "links": [
+      [
+        "Pan Docs",
+        "https://gbdev.io/pandocs/nombc.html"
+      ],
+      [
+        "Board photographs",
+        "https://gbhwdb.gekkio.fi/cartridges/DMG-AWA-0/beckybecky125-1.html"
+      ]
+    ]
+  }
+]

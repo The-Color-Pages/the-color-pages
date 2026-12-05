@@ -1,0 +1,119 @@
+{
+  "mbc1": {
+    "sample": "Super Mario Land 2, DMG-MQE-0",
+    "depiction": "Mapper, mask ROM, SRAM, supervisor and cell. Two-column memory arrangement.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC1.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-MQE-0/3615retro-1.html"
+    ]
+  },
+  "mbc2": {
+    "sample": "Ayakashi no Shiro, DMG-AYJ-0",
+    "depiction": "Mapper incorporates 512 × 4-bit save RAM. No external SRAM IC.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC2.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-AYJ-0/gekkio-1.html"
+    ]
+  },
+  "mbc3": {
+    "sample": "Pokémon Crystal USA, CGB-BYTE-0, DMG-KGDU-10",
+    "depiction": "ROM, MBC3, SRAM, supervisor, cell and clock crystal. RTC population follows 0x0F or 0x10 when used for a game.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC3.html",
+      "https://gbhwdb.gekkio.fi/cartridges/CGB-BYTE-0/comrade-claire-1.html"
+    ]
+  },
+  "mbc5": {
+    "sample": "3D Pocket Pool, CGB-BVPP-0, DMG-A07-01",
+    "depiction": "The atlas shows ROM and MBC5 without SRAM. Game builds with save RAM add SRAM, and battery headers add a cell. A rumble header adds a compact, illustrative coin vibration motor for this display shell.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC5.html",
+      "https://gbhwdb.gekkio.fi/cartridges/CGB-BVPP-0/ikk5-1.html"
+    ]
+  },
+  "mbc6": {
+    "sample": "Net de Get: Minigame @ 100, CGB-BMVJ-0, CGB-A32-01",
+    "depiction": "MBC6, ROM, separate 1 MiB flash and 32 KiB SRAM, supervisor and cell.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC6.html",
+      "https://gbhwdb.gekkio.fi/cartridges/CGB-BMVJ-0/gekkio-1.html"
+    ]
+  },
+  "mbc7": {
+    "sample": "Kirby Tilt ’n’ Tumble, CGB-KTNE-0",
+    "depiction": "MBC7 plus ROM, separate ADXL202 two-axis accelerometer and serial 93LC56-class 256-byte EEPROM. Pale solder mask.",
+    "sources": [
+      "https://gbdev.io/pandocs/MBC7.html",
+      "https://gbhwdb.gekkio.fi/cartridges/CGB-KTNE-0/endrift-1.html"
+    ]
+  },
+  "mmm01": {
+    "sample": "Momotarou Collection 2, DMG-AM3J-0, DMG-MC-SFCN-01",
+    "depiction": "MMM01, ROM, separate save RAM, supply supervisor and cell.",
+    "sources": [
+      "https://gbdev.io/pandocs/MMM01.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-AM3J-0/gekkio-1.html"
+    ]
+  },
+  "m161": {
+    "sample": "Mani 4 in 1, DMG-MMTRA-0",
+    "depiction": "Stepped laminate carrying ROM and one 74HC161A logic counter/latch.",
+    "sources": [
+      "https://gbdev.io/pandocs/M161.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-MMTRA-0/3615retro-1.html"
+    ]
+  },
+  "huc1": {
+    "sample": "Daikaijuu Monogatari: The Miracle of the Zone II, DMG-AM6J-0",
+    "depiction": "HuC-1, ROM, SRAM, supervisor, cell and top-edge IR optics.",
+    "sources": [
+      "https://gbdev.io/pandocs/HuC1.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-AM6J-0/gekkio-1.html"
+    ]
+  },
+  "huc3": {
+    "sample": "Pocket Family GB, DMG-HFAJ-0",
+    "depiction": "HuC-3, ROM, SRAM, supervisor, hex inverter, crystal, cell and top-edge IR. Piezo shown as an assembly on the rear for visibility.",
+    "sources": [
+      "https://gbdev.io/pandocs/HuC3.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-HFAJ-0/gekkio-1.html"
+    ]
+  },
+  "mbc1m": {
+    "sample": "MBC1 multicart wiring, functional layout",
+    "depiction": "Standard MBC1 package, with altered board wiring. A18 NC callout refers to the mapper’s unused A18 output.",
+    "sources": [
+      "https://gbdev.io/pandocs/othermbc.html#multicart-mbcs"
+    ]
+  },
+  "ems": {
+    "sample": "EMS GB USB Smart Card 64M family, functional layout",
+    "depiction": "USB flashcart, populated as a conceptual flash / bank logic / save RAM assembly. The exact controller silicon, PCB revision and layout are unspecified.",
+    "sources": [
+      "https://gbdev.io/pandocs/othermbc.html#ems",
+      "https://github.com/mikeryan/ems-flasher"
+    ]
+  },
+  "wisdom-tree": {
+    "sample": "Wisdom Tree, documented functional layout",
+    "depiction": "One octal 74LS377 latch in addition to ROM.",
+    "sources": [
+      "https://gbdev.io/pandocs/othermbc.html#wisdom-tree"
+    ]
+  },
+  "tama5": {
+    "sample": "Bandai Osutchi to Mesutchi, DMG-AOMJ-0",
+    "depiction": "TAMA5 mapper, TAMA6 microcontroller, separate TC8521-class real-time clock, supervisor, clock crystal and cell.",
+    "sources": [
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-AOMJ-0/3615retro-1.html"
+    ]
+  },
+  "rom-only": {
+    "sample": "Alleyway, DMG-AWA-0, DMG-AAA-01",
+    "depiction": "Direct ROM connection without a banking chip. Four-sided ROM package follows this submission.",
+    "sources": [
+      "https://gbdev.io/pandocs/nombc.html",
+      "https://gbhwdb.gekkio.fi/cartridges/DMG-AWA-0/beckybecky125-1.html"
+    ]
+  }
+}

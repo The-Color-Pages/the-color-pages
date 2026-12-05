@@ -146,6 +146,7 @@
     shelf.addEventListener("dragstart", (event) => event.preventDefault());
 
     shelf.addEventListener("click", (event) => {
+      if (event.target.closest(".shelf-caption")) return;
       if (dragged) { dragged = false; return; }
       const button = event.target.closest(".shelf-box");
       if (!button) return putBack();
@@ -164,6 +165,11 @@
     window.addEventListener("resize", () => {
       if (open) open.querySelector(".carton").style.transform = poses(open).front;
     });
+    if (location.hash === "#shelf") {
+      const slug = new URLSearchParams(location.search).get("box");
+      const button = [...row.querySelectorAll(".shelf-box")].find((b) => b.dataset.box === slug);
+      if (button) takeDown(button);
+    }
   }
 
   const root = document.documentElement;

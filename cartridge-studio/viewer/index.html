@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cartridge viewer · The Color Pages</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="runtime/three-viewer.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="inspection.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="masthead" aria-label="The Color Pages">The <span>C</span><span>o</span><span>l</span><span>o</span><span>r</span> Pages</div>
+    <div class="edition">Cartridge viewer</div>
+  </header>
+  <main>
+    <aside>
+      <label class="small" for="mobile-choice">Cartridges</label>
+      <nav id="games" aria-label="Choose a cartridge"></nav>
+      <select id="mobile-choice" aria-label="Choose a cartridge"></select>
+    </aside>
+    <section aria-labelledby="title">
+      <div class="heading">
+        <div><div id="series" class="small"></div><h1 id="title">Inkspring</h1></div>
+        <div id="finish" class="finish"></div>
+      </div>
+      <div id="build-switch" hidden>
+        <label for="build-choice">Game build</label>
+        <select id="build-choice"></select>
+      </div>
+      <div class="inspection-bar">
+        <fieldset id="inspection">
+          <legend>Cartridge display</legend>
+          <label><input type="radio" name="appearance" value="clear"><span>Clear</span></label>
+          <label><input type="radio" name="appearance" value="opaque"><span>Opaque</span></label>
+          <label><input type="radio" name="appearance" value="board"><span>Board only</span></label>
+        </fieldset>
+        <a class="guide-link" href="../mapper-reference/mapper-guide.pdf">Mapper guide <small>PDF</small></a>
+      </div>
+      <div id="stage">
+        <img id="poster" alt="Inkspring cartridge, front view" src="../web/inkspring.webp">
+        <canvas id="model" tabindex="0" aria-label="Rotate cartridge with arrow keys. Use plus or minus to zoom." hidden></canvas>
+      </div>
+      <div class="toolbar">
+        <span id="status" aria-live="polite">Loading cartridge…</span>
+        <div role="group" aria-label="Cartridge view">
+          <button type="button" id="front">Front</button>
+          <button type="button" id="rear">Back</button>
+          <button type="button" id="zoomout" aria-label="Zoom out">−</button>
+          <button type="button" id="zoomin" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <dl id="specs" aria-label="Build hardware"></dl>
+      <p id="hardware-note" hidden></p>
+      <p id="layout-note" hidden>The board layout is illustrative. Mapper and memory sizes follow this build’s ROM header.</p>
+      <noscript><style>#inspection,#specs{display:none}</style>Enable JavaScript to rotate a cartridge or switch games.</noscript>
+    </section>
+  </main>
+</body>
+</html>
