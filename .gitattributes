@@ -2,3 +2,4 @@ cartridge-studio/**/*.pdf binary
 cartridge-studio/*.pdf binary
 cartridges/*.pdf binary
 artwork/**/*.pdf binary
+assets/**/manual/*.pdf binary

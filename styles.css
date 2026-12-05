@@ -586,6 +586,10 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .manual-source { margin-top: 2em; padding-top: .8em; border-top: 1px solid var(--hair); font-family: var(--sans); font-size: .74rem; color: var(--ink-3); }
 .manual a, .manual-source a { text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+@media (max-width: 420px) {
+  .manual .plate-pair { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Special Features section */
 .sf-intro { max-width: 680px; margin: 0 auto 10px; }
 .sf-intro p:first-child::first-letter { font-family: var(--display); font-weight: 900; font-size: 3.2em; line-height: .8; float: left; padding: .08em .1em 0 0; text-shadow: 3px 3px 0 var(--o); }

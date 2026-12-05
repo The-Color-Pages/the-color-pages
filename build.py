@@ -1059,8 +1059,16 @@ def manual_page(game, games):
         body = manual_body(game)
         toc = "\n".join(f'            <li><a href="#{i}">{t}</a></li>' for i, t in manual_toc(body))
         more = [f'<a href="{game_url(game, root)}">The story, page {game["page"]}</a>']
+        if game.get("manual_pdf"):
+            more.append(f'<a href="{root}{attr(game["manual_pdf"])}" download>Download print manual (PDF)</a>')
         if game.get("play"):
             more.append(f'<a href="{attr(game["play"])}">Play in your browser</a>')
+        if game.get("manual"):
+            source = (f'Reprinted from the game’s README, which carries its own license. Source and release notes are on '
+                      f'<a href="{game_url(game, root)}#changelog">page {game["page"]}</a>.')
+        else:
+            source = (f'From the Games Desk, The Color Pages. '
+                      f'<a href="{root}?box={attr(game["slug"])}#shelf">Return to the box and cartridge</a>.')
         main = f'''{head}
       <div class="manual-layout sec-{ink}">
         <nav class="index manual-toc" aria-label="In this manual">
@@ -1072,7 +1080,7 @@ def manual_page(game, games):
         </nav>
         <article class="manual">
 {body.strip()}
-          <p class="manual-source">Reprinted from the game’s README, which carries its own license. Source and release notes are on <a href="{game_url(game, root)}#changelog">page {game["page"]}</a>.</p>
+          <p class="manual-source">{source}</p>
         </article>
       </div>'''
     return page(games, root, f"manuals/{game['slug']}/", f'{game["title"]} manual',
@@ -1099,7 +1107,7 @@ def manuals_index(games):
     main = f'''      <header class="section-head">
         <p class="section-label">The Manuals <span class="folio">Section M</span></p>
         <h1 class="hed hed-xl">How to Play Every Game</h1>
-        <p class="deck">Controls, modes and scoring for every cartridge on the shelf, reprinted from each game’s own guide. Everything after the power switch, nothing before it.</p>
+        <p class="deck">Controls, modes and scoring for the cartridges on the shelf. Everything after the power switch, nothing before it.</p>
       </header>
       <section class="m-grid" aria-label="Manuals">
 {chr(10).join(entries)}

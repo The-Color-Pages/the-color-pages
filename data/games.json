@@ -398,6 +398,7 @@
     {
       "slug": "air-and-fir",
       "title": "Air & Fir",
+      "manual_pdf": "assets/air-and-fir/manual/air-and-fir-manual.pdf",
       "tagline": "An air-cooled Christmas.",
       "cartridge_slug": "air-and-fir",
       "cartridge_model": "artwork/air-and-fir/cartridge/air-and-fir.glb",
@@ -475,7 +476,7 @@
     "deck": "Catch a fare in Lefty Taxi, ride a loop in Excitebird, or fetch a Christmas tree in Air & Fir. All three games are in development.",
     "text": [
       "Special Features is a second line of boxes for games that don’t fit the puzzle shelf. A black banner and an eight-point printer’s star mark the line. Lefty Taxi prints in orange, Excitebird in indigo and Air & Fir in pine green.",
-      "Turn each box over below to read its printed back. Each game’s story, box score and, once it ships, its manual are in the main paper."
+      "Turn each box over below to read its printed back. For the Hudson Valley tour, open the <a href=\"../manuals/air-and-fir/\">Air &amp; Fir driver’s manual on page M7</a>."
     ]
   },
   "feature": {
