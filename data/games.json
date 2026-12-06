@@ -493,7 +493,7 @@
     "stories": [
       {
         "slug": "announcer",
-        "date": "2026-12-04",
+        "date": "2026-12-06",
         "game": "inkspring",
         "kicker": "Love Letters",
         "headline": "He’s Heating Up: Teaching a Game Boy to Shout Like NBA&nbsp;Jam",
@@ -508,7 +508,7 @@
       },
       {
         "slug": "sudoku",
-        "date": "2026-12-04",
+        "date": "2026-12-01",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine&nbsp;Colors",
@@ -538,7 +538,7 @@
       },
       {
         "slug": "skifree",
-        "date": "2026-12-04",
+        "date": "2026-12-03",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism&nbsp;Sudoku",
@@ -553,7 +553,7 @@
       },
       {
         "slug": "bomberman",
-        "date": "2026-12-04",
+        "date": "2026-12-02",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism&nbsp;Sudoku",
@@ -568,7 +568,7 @@
       },
       {
         "slug": "spelling-bee",
-        "date": "2026-12-04",
+        "date": "2026-11-26",
         "game": "honey-tilt",
         "kicker": "Love Letters",
         "headline": "Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball&nbsp;Table",
@@ -583,7 +583,7 @@
       },
       {
         "slug": "pinball",
-        "date": "2026-12-04",
+        "date": "2026-11-25",
         "game": "honey-tilt",
         "kicker": "Love Letters",
         "headline": "Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a&nbsp;Pocket",
@@ -598,7 +598,7 @@
       },
       {
         "slug": "nba-jam-secrets",
-        "date": "2026-12-04",
+        "date": "2026-11-30",
         "game": "inkspring",
         "kicker": "Love Letters",
         "headline": "ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret&nbsp;Players",
@@ -613,7 +613,7 @@
       },
       {
         "slug": "mortal-kombat",
-        "date": "2026-12-04",
+        "date": "2026-11-29",
         "game": "inkspring",
         "kicker": "Love Letters",
         "headline": "Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed&nbsp;Them",
@@ -628,7 +628,7 @@
       },
       {
         "slug": "deathmatch",
-        "date": "2026-12-04",
+        "date": "2026-11-28",
         "game": "inkspring",
         "kicker": "Love Letters",
         "headline": "Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its&nbsp;Name",
@@ -643,7 +643,7 @@
       },
       {
         "slug": "color-blind",
-        "date": "2026-12-04",
+        "date": "2026-12-05",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "Is This Shirt Brown or Green? Color Blindness, the Gray Lady and Games That Work in&nbsp;Gray",
@@ -658,7 +658,7 @@
       },
       {
         "slug": "connections",
-        "date": "2026-12-04",
+        "date": "2026-11-27",
         "game": "inkspring",
         "kicker": "Love Letters",
         "headline": "Sixteen Words, Four Groups: Connections, Only Connect and the Art of the Red&nbsp;Herring",
@@ -673,7 +673,7 @@
       },
       {
         "slug": "sunday-paper",
-        "date": "2026-12-04",
+        "date": "2026-11-24",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "Read It From the Back: The Sunday Funnies, the Times Puzzle Page and a Paper Without&nbsp;Comics",
@@ -688,7 +688,7 @@
       },
       {
         "slug": "crosswords",
-        "date": "2026-12-04",
+        "date": "2026-11-23",
         "game": "cypher-grid-zero",
         "kicker": "Love Letters",
         "headline": "Word-Cross: Arthur Wynne, Torquemada, a D-Day Scare and the Crossword That Fights&nbsp;Back",
@@ -703,7 +703,7 @@
       },
       {
         "slug": "sokoban",
-        "date": "2026-12-04",
+        "date": "2026-11-22",
         "game": "cypher-grid-zero",
         "kicker": "Love Letters",
         "headline": "Never Pull, Only Push: Sokoban, Boxxle and Chip’s Challenge, From the Warehouse to Windows&nbsp;3.1",
@@ -718,7 +718,7 @@
       },
       {
         "slug": "metal-gear",
-        "date": "2026-12-04",
+        "date": "2026-11-21",
         "game": "cypher-grid-zero",
         "kicker": "Love Letters",
         "headline": "Hide and Seek in Your Pocket: Metal Gear, Ghost Babel and the Game Boy Color That Held Its&nbsp;Breath",
@@ -733,7 +733,7 @@
       },
       {
         "slug": "mole-mania",
-        "date": "2026-12-04",
+        "date": "2026-11-20",
         "game": "excitebird",
         "kicker": "Love Letters",
         "headline": "Go Underneath: Shigeru Miyamoto, Muddy Mole and the Game Boy Puzzle Everyone&nbsp;Missed",
@@ -751,7 +751,7 @@
       },
       {
         "slug": "yokoi",
-        "date": "2026-12-04",
+        "date": "2026-11-19",
         "game": "lefty-taxi",
         "kicker": "Love Letters",
         "headline": "Hold to Go Straight: Gunpei Yokoi, the Lefty RX and the Art of Leaving Things&nbsp;Out",
@@ -766,7 +766,7 @@
       },
       {
         "slug": "nonograms",
-        "date": "2026-12-04",
+        "date": "2026-11-18",
         "game": "prism",
         "kicker": "Love Letters",
         "headline": "One Square at a Time: Non Ishida, the Sunday Telegraph and Mario With a&nbsp;Chisel",

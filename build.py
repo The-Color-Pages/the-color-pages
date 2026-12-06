@@ -176,11 +176,28 @@ def actions(game, root="", manual=True, gateway=False):
     return "\n".join("            " + r for r in row)
 
 
-def img(f, cls=None, lazy=True, root=""):
+def thumb(src, width):
+    """The smaller copy of a local picture that tools/make_thumbs.py writes beside it
+    (`cover-art.jpg` -> `cover-art.800.webp`), or the picture itself when there's none."""
+    if "://" in src or "?" in src:
+        return src
+    small = (ROOT / src).with_name(f"{pathlib.PurePath(src).stem}.{width}.webp")
+    return str(small.relative_to(ROOT)) if small.exists() else src
+
+
+def lazy_images(markup):
+    """Synced release notes and manuals carry GitHub's own <img> tags; they load as they scroll in."""
+    return re.sub(r"<img(?![^>]*\sloading=)", '<img loading="lazy" decoding="async"', markup)
+
+
+def img(f, cls=None, lazy=True, root="", small=None):
+    """A picture. `small` asks for the thumbnail of that width, for smooth art shown at a column's
+    width; pixel art always prints from its original so no pixel is resampled."""
     cls = cls or ("art" if f.get("smooth") else "px")
     loading = ' loading="lazy"' if lazy else ""
-    return (f'<img class="{cls}" src="{attr(root + f["src"])}" width="{f["width"]}" height="{f["height"]}" '
-            f'alt="{attr(f["alt"])}"{loading}>')
+    src = thumb(f["src"], small) if small and f.get("smooth") else f["src"]
+    return (f'<img class="{cls}" src="{attr(root + src)}" width="{f["width"]}" height="{f["height"]}" '
+            f'alt="{attr(f["alt"])}"{loading} decoding="async">')
 
 
 def pairs_with_plate(game):
@@ -347,7 +364,8 @@ def box_card(game):
     slug_dir = game["cover"]["src"].split("/")[1]
     box3d = ROOT / "assets" / slug_dir / "box-3d.webp"
     if box3d.exists():
-        art = (f'<img class="art" src="assets/{slug_dir}/box-3d.webp?v={version_of(box3d.relative_to(ROOT))}" '
+        small = thumb(f"assets/{slug_dir}/box-3d.webp", 300)
+        art = (f'<img class="art" src="{small}?v={version_of(small)}" '
                f'width="600" height="816" alt="{attr(game["title"])} box art" loading="lazy">')
     else:
         art = f'<img class="art flat" src="{art_png(game, "box")}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">'
@@ -399,11 +417,16 @@ def card(game):
 def box_score(game):
     b = game["box_score"]
     if not playable(game):
-        version, released = "In development", "Not yet"
+        rows = [("Version", "In development"), ("Released", "Not yet")]
     else:
-        version = game["version"]
-        released = long_date(game["released"])
-    rows = [("Status", STATUS[status(game)]), ("Version", version), ("Released", released)]
+        # The front's box cards give the first release, so a game with a later one shows both here.
+        first, latest = first_release(game), game["released"]
+        rows = [("Version", game["version"])]
+        if first and first != latest:
+            rows += [("First released", long_date(first)), ("Latest release", long_date(latest))]
+        else:
+            rows += [("Released", long_date(latest))]
+    rows = [("Status", STATUS[status(game)])] + rows
     rows += [(k, b[k]) for k in ("Modes", "Link cable", "Save", "Cartridge", "Platforms")]
     rows += [tuple(r) for r in b.get("more", [])]
     body = "\n".join(f'              <tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
@@ -440,7 +463,7 @@ def feature_story(f, game, shown):
     hero figure), opening paragraph and a jump to the full article."""
     lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 1)]
     hero = f.get("banner") or f["hero"]
-    return f'''        <div class="feature-story" data-feature="{f["slug"]}"{"" if shown else " hidden"}>
+    return f'''        <div class="feature-story" data-feature="{f["slug"]}" data-index="{attr(f["index_line"])}"{"" if shown else " hidden"}>
           <header class="section-head">
             <p class="section-label">{f["label"]} <span class="folio">Page {f["page"]}</span></p>
             <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
@@ -449,7 +472,7 @@ def feature_story(f, game, shown):
           </header>
           <div class="feature-lead sec-{game["ink"]}">
             <figure class="feature-fig" style="--ar:{hero["width"] / hero["height"]:.3f}">
-              {img(hero)}
+              {img(hero, small=800)}
               <figcaption>{hero["caption"]}</figcaption>
             </figure>
             <div class="copy">
@@ -578,7 +601,11 @@ def box_face(d, name, cls):
     else:
         matte, gloss = '<i class="matte"></i>', ""
     dots = '<i class="dots"></i>' if name == "front" else ""
-    return (f'<span class="face {cls}"><img src="{d}/{name}.webp" alt=""{lazy}>'
+    # On the shelf only a sliver of the front and back shows, so they print from a 96px copy;
+    # script.js swaps in the full face when the box is taken down.
+    full, src = f"{d}/{name}.webp", thumb(f"{d}/{name}.webp", 96)
+    swap = f' data-full="{full}"' if src != full else ""
+    return (f'<span class="face {cls}"><img src="{src}"{swap} alt=""{lazy}>'
             f'{matte}{dots}{gloss}<i class="shade"></i></span>')
 
 
@@ -755,7 +782,7 @@ def features_index(data, games):
         g = by_slug[f["game"]]
         hero = f["hero"]
         entries.append(f'''          <article class="m-entry fa-entry sec-{g["ink"]}">
-            <a class="fa-thumb" href="{f["slug"]}/" tabindex="-1" aria-hidden="true">{img({**hero, "alt": ""}, root=root)}</a>
+            <a class="fa-thumb" href="{f["slug"]}/" tabindex="-1" aria-hidden="true">{img({**hero, "alt": ""}, root=root, small=800)}</a>
             <p class="kickers"><span class="kicker k-{g["ink"]}">{f["kicker"]}</span></p>
             <h2 class="hed hed-sm"><a href="{f["slug"]}/">{f["headline"]}</a></h2>
             <p class="fa-deck">{f["deck"]}</p>
@@ -966,7 +993,7 @@ def changelog(game):
         items.append(f'''          <details class="release"{" open" if i < 2 else ""}>
             <summary><span class="rel-tag">{title}</span>{stamp}<span class="rel-date">{long_date(r["date"])}</span></summary>
             <div class="rel-notes">
-{relabel(readme.sub(to_manual, r["notes"].strip()))}
+{lazy_images(relabel(readme.sub(to_manual, r["notes"].strip())))}
             </div>
             <p class="links"><a href="{attr(r["url"])}">{attr(r["tag"])} on GitHub</a></p>
           </details>''')
@@ -1032,7 +1059,7 @@ def box_scores_page(games):
     root = "../"
     cards = []
     for g in games:
-        box = g.get("emulator_art", {}).get("box_preview", art_png(g, "box"))
+        box = thumb(g.get("emulator_art", {}).get("box_preview", art_png(g, "box")), 480)
         cards.append(f'''        <article class="bs-card sec-{g["ink"]}" id="{g["slug"]}">
           <a class="bs-art" href="{game_url(g, root)}"><img class="art" src="{root}{attr(box)}" width="576" height="732" alt="{attr(g["title"])} box art" loading="lazy"></a>
           <div class="bs-body">
@@ -1079,7 +1106,7 @@ def game_page(game, games):
     main = f'''      <section class="story-row game-lead sec-{ink}" aria-labelledby="hed">
         <div class="plates">
           <figure class="cover">
-            {img({**cover, "alt": f'{game["title"]} cover art'}, lazy=False, root=root, cls="art")}
+            {img({**cover, "alt": f'{game["title"]} cover art'}, lazy=False, root=root, cls="art", small=800)}
             <figcaption><span class="cap-label">Plate 1.</span> {attr(game["title"])} cover art</figcaption>
           </figure>
           {plate_figure(game, "Plate 2.", root)}
@@ -1100,7 +1127,7 @@ def game_page(game, games):
 
         <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
           <figure class="box-art">
-            <img class="art" src="{root}{game.get("emulator_art", {}).get("box_preview", art_png(game, "box"))}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
+            <img class="art" src="{root}{thumb(game.get("emulator_art", {}).get("box_preview", art_png(game, "box")), 480)}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
             <figcaption>{attr(game["title"])} box art <a class="credit" href="{root}box-scores/#{game["slug"]}">Art and manual downloads</a></figcaption>
           </figure>{side}
           <div class="clue-key">
@@ -1141,7 +1168,7 @@ def manual_body(game):
         return ""
     body = source.read_text(encoding="utf-8")
     if source.suffix == ".html":
-        return body
+        return lazy_images(body)
     book = json.loads(body)
 
     def instructions(rows):
@@ -1256,7 +1283,7 @@ def special_features(data, games):
     for g in line:
         f = g["figure"]
         stories.append(f'''        <article class="sf-story sec-{g["ink"]}">
-          <a class="sf-cover" href="{game_url(g, root)}">{img(f, root=root)}</a>
+          <a class="sf-cover" href="{game_url(g, root)}">{img(f, root=root, small=800)}</a>
           <div>
             <p class="story-top"><span class="kickers">{line_mark(g)}<span class="kicker k-{g["ink"]}">{g["section"]}</span></span><span class="folio">Page {g["page"]}</span></p>
             <h2 class="hed hed-lg"><a href="{game_url(g, root)}">{g["headline"]}</a></h2>
