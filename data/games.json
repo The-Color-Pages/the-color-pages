@@ -157,10 +157,10 @@
       "headline": "Seven Letters, Two Flippers and a Cup Marked BANK",
       "deck": "Spelling bee, but the tilting you experience when playing is now a feature instead of a consequence.",
       "copy": [
-        "Each hive puts seven letters on seven bumpers. The gold one in the middle belongs in every word. Light a letter, then hit its bumper with the ball to add it to your word. Letters can repeat, and eight hives hold 928 words between them.",
+        "Each hive puts seven letters on seven bumpers. The gold one in the middle belongs in every word. Light a letter, then hit its bumper with the ball to add it to your word. Letters can repeat, and eight hives hold 928 words between them. A daily hive adds a new set of letters every day.",
         "Pull the spring plunger back with A and let go to launch. Left on the D-pad works the left flipper and A works the right. Prefer to aim? Switch to <strong>auto-catch</strong>, and a returning ball settles on a flipper while you line up one letter at a time.",
-        "A word isn’t yours until it’s banked. Once you have four letters, shoot the red BANK cup. Four-letter words score a point, longer words a point a letter, and a pangram that uses all seven letters adds seven more. Eight words earn the hive’s medal.",
-        "Stuck? Hold Select to nudge the cabinet. The ball takes a sideways kick and the six outer letters trade places. Your word, your score and the gold center stay put, and the cartridge saves after every bank."
+        "A word isn’t yours until it’s banked. Once you have four letters, shoot the red BANK cup. Four-letter words score a point, longer words a point a letter, and a pangram that uses all seven letters adds seven more. Each hive has three ranks: Hive Cleared at 15% of its points, Gold Hive at 40% and Queen Bee for every word.",
+        "Stuck? Hold B to scramble, and the six outer letters trade places. Your word, your score and the gold center stay put. Press Up to bump the cabinet and save a falling ball, but bump too often and the table tilts. The cartridge saves after every bank."
       ],
       "plate": {
         "src": "assets/honey-tilt/bank-shot.gif", "width": 480, "height": 432,
@@ -173,8 +173,8 @@
       },
       "figure": {
         "src": "assets/honey-tilt/shuffle.gif", "width": 480, "height": 432,
-        "alt": "The player holds Select. The cabinet shakes, the six outer letters move to new bumpers and the next shot hits a letter in its new spot.",
-        "caption": "Hold Select to nudge. The outer six letters shuffle."
+        "alt": "In auto-catch, the player holds Select. The cabinet shakes, the six outer letters move to new bumpers and the next shot hits a letter in its new spot.",
+        "caption": "In auto-catch, hold Select to nudge. The outer six letters shuffle."
       },
       "keybox": {
         "title": "On the scorecard",
@@ -199,7 +199,8 @@
           ["Hives", "Eight, seven letters each"],
           ["Accepted words", "928"],
           ["Bonuses", "+7 pangram, +2 gold bank shot in auto-catch"],
-          ["Nudge", "Hold Select to shuffle the outer letters"]
+          ["Ranks", "Hive Cleared, Gold Hive and Queen Bee"],
+          ["Bump and scramble", "Up bumps the table, hold B scrambles the outer letters"]
         ]
       }
     },
