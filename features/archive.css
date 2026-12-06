@@ -1,8 +1,7 @@
 .feature-pennants {
   width: min(18rem, 100%);
   margin: 0 auto;
-  /* Keep the title at the former text heading's distance from the navigation. */
-  padding-top: 3.55rem;
+  padding-top: 1rem;
 }
 
 .feature-pennants .pennants-ink,
