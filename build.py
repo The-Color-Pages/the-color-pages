@@ -762,17 +762,17 @@ def features_index(data, games):
             <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>About <a href="{game_url(g, root)}">{g["title"]}</a></p>
           </article>''')
     main = f'''      <header class="section-head">
-        <div class="feature-pennants" aria-hidden="true">
+        <h1 class="feature-pennants">
+          <span class="visually-hidden">Weekend Feature</span>
           <img class="pennants-color" src="{root}assets/features/weekend-feature-color.webp" alt="" width="792" height="132">
           <img class="pennants-ink" src="{root}assets/features/weekend-feature-ink.webp" alt="" width="792" height="132">
-        </div>
-        <h1 class="hed hed-xl">Every Weekend Feature</h1>
+        </h1>
         <p class="deck">Our love letters to the games, puzzles and papers behind the ones on this shelf, newest first. The front page shows one at random; here are all {number(len(stories))}.</p>
       </header>
       <section class="m-grid fa-grid" aria-label="Weekend Features">
 {chr(10).join(entries)}
       </section>'''
-    return page(games, root, "features/", "Every Weekend Feature",
+    return page(games, root, "features/", "Weekend Feature",
                 "Every Weekend Feature in The Color Pages, newest first.", f"Section B <span>·</span> {sec['label']}", main,
                 stylesheet="features/archive.css")
 
