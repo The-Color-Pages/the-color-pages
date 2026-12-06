@@ -770,6 +770,14 @@ MINIS = {}  # build() puts data["minis"] here so every page's Games menu can lis
 FEATURE = {}  # build() puts data["feature"] here so every page's Weekend Features menu can list the stories.
 
 
+def pennant_title(title, image_prefix, width, height):
+    return f'''        <h1 class="feature-pennants">
+          <span class="visually-hidden">{attr(title)}</span>
+          <img class="pennants-color" src="{image_prefix}-color.webp" alt="" width="{width}" height="{height}">
+          <img class="pennants-ink" src="{image_prefix}-ink.webp" alt="" width="{width}" height="{height}">
+        </h1>'''
+
+
 def features_index(data, games):
     """features/: every Weekend Feature, newest first, so past stories stay easy to find after B1 moves on."""
     root = "../"
@@ -789,11 +797,7 @@ def features_index(data, games):
             <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>About <a href="{game_url(g, root)}">{g["title"]}</a></p>
           </article>''')
     main = f'''      <header class="section-head">
-        <h1 class="feature-pennants">
-          <span class="visually-hidden">Weekend Feature</span>
-          <img class="pennants-color" src="{root}assets/features/weekend-feature-color.webp" alt="" width="792" height="132">
-          <img class="pennants-ink" src="{root}assets/features/weekend-feature-ink.webp" alt="" width="792" height="132">
-        </h1>
+{pennant_title("Weekend Feature", root + "assets/features/weekend-feature", 792, 132)}
         <p class="deck">Our love letters to the games, puzzles and papers behind the ones on this shelf, newest first. The front page shows one at random; here are all {number(len(stories))}.</p>
       </header>
       <section class="m-grid fa-grid" aria-label="Weekend Features">
@@ -1071,16 +1075,15 @@ def box_scores_page(games):
           </div>
         </article>''')
     main = f'''      <header class="section-head">
-        <p class="section-label">The Box Scores <span class="folio">Page C2</span></p>
-        <h1 class="hed hed-xl">Every Cartridge, by the Numbers</h1>
+{pennant_title("Box Scores", root + "assets/box-scores/title", 594, 198)}
         <p class="deck">The facts on every game, with its box and cartridge to turn over, artwork for your emulator and the manual. To play or download a game, turn to its page.</p>
       </header>
       <section class="bs-grid" aria-label="Box scores">
 {chr(10).join(cards)}
       </section>'''
-    return page(games, root, "box-scores/", "The Box Scores",
+    return page(games, root, "box-scores/", "Box Scores",
                 "Box scores for every game in The Color Pages, with 3D boxes and cartridges, emulator artwork and manuals.",
-                "Section C <span>·</span> Page C2", main)
+                "Section C <span>·</span> Page C2", main, stylesheet="features/archive.css")
 
 
 def game_page(game, games):
