@@ -1,0 +1,14 @@
+.feature-pennants {
+  width: min(18rem, 100%);
+  margin: 0 auto .55rem;
+}
+
+.feature-pennants .pennants-ink,
+html.bw .feature-pennants .pennants-color { display: none; }
+
+html.bw .feature-pennants .pennants-ink { display: block; }
+
+@media print {
+  .feature-pennants .pennants-color { display: none; }
+  .feature-pennants .pennants-ink { display: block; }
+}

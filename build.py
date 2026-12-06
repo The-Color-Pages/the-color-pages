@@ -762,7 +762,10 @@ def features_index(data, games):
             <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>About <a href="{game_url(g, root)}">{g["title"]}</a></p>
           </article>''')
     main = f'''      <header class="section-head">
-        <p class="section-label">{sec["label"]} <span class="folio">Section B</span></p>
+        <div class="feature-pennants" aria-hidden="true">
+          <img class="pennants-color" src="{root}assets/features/weekend-feature-color.webp" alt="" width="792" height="132">
+          <img class="pennants-ink" src="{root}assets/features/weekend-feature-ink.webp" alt="" width="792" height="132">
+        </div>
         <h1 class="hed hed-xl">Every Weekend Feature</h1>
         <p class="deck">Our love letters to the games, puzzles and papers behind the ones on this shelf, newest first. The front page shows one at random; here are all {number(len(stories))}.</p>
       </header>
@@ -770,7 +773,8 @@ def features_index(data, games):
 {chr(10).join(entries)}
       </section>'''
     return page(games, root, "features/", "Every Weekend Feature",
-                "Every Weekend Feature in The Color Pages, newest first.", f"Section B <span>·</span> {sec['label']}", main)
+                "Every Weekend Feature in The Color Pages, newest first.", f"Section B <span>·</span> {sec['label']}", main,
+                stylesheet="features/archive.css")
 
 
 def nav(games, root, here=None, front=False, minis=None):
@@ -898,7 +902,7 @@ def hardware_page(games):
                 "Service Journalism <span>·</span> Page D1", main)
 
 
-def page(games, root, path, title, description, section, main, scripts="", game=None):
+def page(games, root, path, title, description, section, main, scripts="", game=None, stylesheet=None):
     return fill(PAGE_TEMPLATE.read_text(encoding="utf-8"), {
         "title": attr(title),
         "description": attr(description),
@@ -908,6 +912,8 @@ def page(games, root, path, title, description, section, main, scripts="", game=
         "main": main,
         "colophon": colophon(games, game=game),
         "scripts": scripts,
+        "section_stylesheet": (f'\n  <link rel="stylesheet" href="{root}{stylesheet}?v={version_of(stylesheet)}">'
+                               if stylesheet else ""),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
     })
