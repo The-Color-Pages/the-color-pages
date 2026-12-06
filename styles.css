@@ -19,6 +19,9 @@
   --display: "Playfair Display", Georgia, serif;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --black: "UnifrakturCook", "Old English Text MT", serif;
+  /* The rail: the right-hand column of a row (story sidebars on the front and game pages, the Minis
+     beside the Weekend Feature), 2.6 parts of a 12-part row, behind a hairline rule that runs the row's full height. */
+  --rail: 2.6fr;
 }
 
 * { box-sizing: border-box; }
@@ -329,7 +332,7 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 /* ---------- Second story ---------- */
 .story-row {
   --sec: var(--c);
-  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5.4fr) minmax(0, 2.6fr); gap: 0;
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5.4fr) minmax(0, var(--rail)); gap: 0;
   padding: 24px 0; border-top: 3px double var(--rule);
 }
 .story-row > * { padding: 0 22px; }
@@ -624,7 +627,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- Front-page layouts ----------
    The stories vary down the page: a lead, a mirrored second story, then pairs. */
-.story-mirror { grid-template-columns: minmax(0, 5.4fr) minmax(0, 4fr) minmax(0, 2.6fr); }
+.story-mirror { grid-template-columns: minmax(0, 5.4fr) minmax(0, 4fr) minmax(0, var(--rail)); }
 .story-mirror .plate-frame { margin: 0 0 18px 8px; box-shadow: -4px 4px 0 var(--sec), -8px 8px 0 var(--m); }
 .story-pair {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0;
@@ -982,9 +985,9 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 /* ---------- B1 with the Minis column ----------
    The Weekend Feature takes the row; the Minis stand in a narrow column on its right, two tiles across.
    The icons are printed on their own paper, so each sits in a framed tile that presses like a button. */
-.feature-sec { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 0 28px; align-items: start; }
-.feature-main { min-width: 0; }
-.minis-col { border-left: 1px solid var(--hair); padding-left: 24px; text-align: center; }
+.feature-sec { display: grid; grid-template-columns: minmax(0, 9.4fr) minmax(0, var(--rail)); gap: 0; }
+.feature-main { min-width: 0; padding-right: 22px; }
+.minis-col { border-left: 1px solid var(--hair); padding-left: 22px; text-align: center; }
 .minis-col .section-label { margin-bottom: .5em; }
 .minis-col-hed { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.1; margin: 0 0 .8em; }
 .mini-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
@@ -1004,12 +1007,9 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   font-family: var(--black); font-weight: 700; font-size: 3.2rem; line-height: 1;
 }
 .mini-tile-all:hover b { box-shadow: 4px 4px 0 var(--m); }
-@media (max-width: 1060px) {
-  .feature-sec { grid-template-columns: minmax(0, 1fr) 11rem; gap: 0 22px; }
-  .minis-col { padding-left: 18px; }
-}
 @media (max-width: 720px) {
   .feature-sec { grid-template-columns: minmax(0, 1fr); }
+  .feature-main { padding-right: 0; }
   .minis-col { border-left: 0; padding: 22px 0 0; border-top: 1px solid var(--ink); }
   .mini-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 24rem; margin: 0 auto; }
 }
