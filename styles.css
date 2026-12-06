@@ -247,8 +247,8 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 
 .plate-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--hair); }
 .plate-pair figure { margin: 0; }
-.plate-pair img, .mini img, .access-fig img, .score-fig img, .briefs img { border: 2px solid var(--ink); background: #10111c; }
-.plate-pair figcaption, .access-fig figcaption, .score-fig figcaption, .briefs figcaption { margin-top: .55em; }
+.plate-pair img, .mini img, .score-fig img, .briefs img { border: 2px solid var(--ink); background: #10111c; }
+.plate-pair figcaption, .score-fig figcaption, .briefs figcaption { margin-top: .55em; }
 
 /* Rail */
 .rail-hed {
@@ -389,16 +389,8 @@ color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double 
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 30px; align-items: start;
   margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--ink);
 }
-.access p { font-size: 1rem; }
-.access .hed { margin-bottom: .5em; }
-.access-list { list-style: none; margin: .2em 0 1em; padding: 0; }
-.access-list li { padding: .6em 0; border-top: 1px dotted var(--ink-3); font-size: .92rem; line-height: 1.4; }
-.access-list li:last-child { border-bottom: 1px dotted var(--ink-3); }
-.access-list li > a { display: block; font-family: var(--display); font-weight: 800; font-size: 1.05rem; margin-bottom: .15em; }
-.access-list span { display: block; }
-.access-list b { font-family: var(--sans); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
 .aside-note { font-style: italic; color: var(--ink-2); }
-.access-fig, .score-fig { margin: 0; }
+.score-fig { margin: 0; }
 
 caption .folio { display: block; margin-bottom: .2em; }
 .score-c caption { border-bottom-color: var(--c); } .score-m caption { border-bottom-color: var(--m); } .score-y caption { border-bottom-color: #f6c900; }
@@ -710,7 +702,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .load-grid article:nth-child(3) { padding-left: 0; border-left: 0; }
   .load-grid article:nth-child(2) { padding-right: 0; }
   .feature-row { grid-template-columns: 1fr 1fr; }
-  .feature-row .access { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
@@ -756,7 +747,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .frame-k { box-shadow: 5px 5px 0 var(--ink), 10px 10px 0 var(--c), 14px 14px 0 var(--m); }
   .frame-o { box-shadow: 5px 5px 0 var(--o), 10px 10px 0 var(--ink), 14px 14px 0 var(--y); }
   .frame-i { box-shadow: 5px 5px 0 var(--i), 10px 10px 0 var(--ink), 14px 14px 0 var(--c); }
-  .feature-row .access { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -800,7 +790,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .story-row .briefs.box-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
   .story-row .box-card .box-card-art { margin: 0 0 14px; }
 }
-.access-row .feature-row { margin-top: 0; }
 
 /* ---------- Weekend Features menu ----------
    Every story, grouped by game, in newspaper columns; the archive link closes the panel. */
@@ -1039,4 +1028,20 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .bs-card { grid-template-columns: minmax(0, 1fr); }
   .bs-art { width: 9rem; }
   .bs-extras { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Accessibility, in the front page's footer ----------
+   A second section under the colophon: a short line, then each game with grayscale support first. */
+.foot-access { max-width: 760px; margin: 22px auto 18px; padding-top: 18px; border-top: 1px solid var(--hair); text-align: left; }
+.foot-access-hed { font-family: var(--sans); font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; text-align: center; margin: 0 0 .6em; }
+.colophon .foot-access > p { max-width: none; text-align: center; font-size: .9rem; color: var(--ink-2); margin: 0 0 1em; }
+.foot-access-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 26px; }
+.foot-access-list li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; }
+.foot-access-thumb img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+.colophon .foot-access-list p { margin: 0; max-width: none; font-size: .82rem; line-height: 1.4; }
+.foot-access-list p > a { display: block; font-family: var(--display); font-weight: 800; font-size: .98rem; margin-bottom: .2em; }
+.foot-access-list span { display: block; margin-top: .15em; }
+.foot-access-list b { font-family: var(--sans); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 620px) {
+  .foot-access-list { grid-template-columns: minmax(0, 1fr); }
 }

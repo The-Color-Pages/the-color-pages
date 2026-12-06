@@ -462,44 +462,40 @@ def feature_story(f, game, shown):
 
 
 def feature(data, by_slug):
-    """B1 and B2 on the front, as (feature, accessibility). Every Weekend Feature is printed; script.js
-    shows one at random on each load, and without script the latest one shows. Accessibility (B2)
-    closes the front page."""
+    """B1 and the accessibility note on the front, as (feature, accessibility). Every Weekend Feature is
+    printed; script.js shows one at random on each load, and without script the latest one shows. The
+    accessibility note sits in the footer, after the colophon, grayscale first."""
     f = latest_story(data)
     sec = data["feature"]
     stories = "\n".join(
         feature_story({**x, "page": sec["page"], "label": sec["label"]}, by_slug[x["game"]], x["slug"] == f["slug"])
         for x in sorted(sec["stories"], key=lambda x: x["date"], reverse=True))
     s = f["sidebar"]
-    text = "\n".join(f"            <p>{t}</p>" for t in s["text"][:1])
-    access = "\n".join(f'''              <li><a href="{game_url(g)}">{g["title"]}</a>
-                <span><b>Color-blind.</b> {g["access"]["colorblind"]}</span>
-                <span><b>Grayscale.</b> {g["access"]["grayscale"]}</span></li>'''
-                        for g in by_slug.values() if g.get("access"))
-    text += f'''
-            <ul class="access-list">
-{access}
-            </ul>''' + "".join(f"\n            <p>{t}</p>" for t in s["text"][1:])
-    figs = "\n".join(f'''          <figure class="access-fig">
-            {img(x)}
-            <figcaption>{x["caption"]}</figcaption>
-          </figure>''' for x in s["figures"])
+    figs = {x["src"].split("/")[1]: x for x in s["figures"]}
+    entries = []
+    for g in by_slug.values():
+        if not g.get("access"):
+            continue
+        fig = figs.get(g["cover"]["src"].split("/")[1])
+        thumb = f'\n            <span class="foot-access-thumb">{img(fig)}</span>' if fig else ""
+        entries.append(f'''          <li>{thumb}
+            <p><a href="{game_url(g)}">{g["title"]}</a>
+              <span><b>Grayscale.</b> {g["access"]["grayscale"]}</span>
+              <span><b>Color-blind.</b> {g["access"]["colorblind"]}</span></p>
+          </li>''')
+    lede = " ".join(re.sub(r"<[^>]+>", "", t) for t in s["text"])
     return f'''      <!-- {f["page"]} WEEKEND FEATURE: one story at random on each load (script.js), with the Minis column beside it -->
       <section class="supplement feature-sec" id="feature">
         <div class="feature-main">
 {stories}
         </div>
 {minis_column(data["minis"])}
-      </section>''', f'''      <!-- {s["page"]} ACCESSIBILITY -->
-      <section class="supplement access-row" aria-labelledby="access-hed">
-        <div class="feature-row">
-          <article class="access" id="access">
-            <p class="kicker k-k">{s["kicker"]}</p>
-            <h3 class="hed hed-md" id="access-hed">{s["headline"]}</h3>
-{text}
-          </article>
-{figs}
-        </div>
+      </section>''', f'''      <section class="foot-access" id="access" aria-labelledby="access-hed">
+        <h2 class="foot-access-hed" id="access-hed">{s["kicker"]}: {s["headline"]}</h2>
+        <p>{lede}</p>
+        <ul class="foot-access-list">
+{chr(10).join(entries)}
+        </ul>
       </section>'''
 
 
@@ -1379,7 +1375,7 @@ def build_front(data):
     index += [("#feature", f["index_line"], f["page"]),
               ("minis/", "More games: the minis", "N"), ("box-scores/", "Box scores, art and manuals", "C2"),
               ("#shelf", "The box shelf", "C3"),
-              ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
+              ("#access", f["sidebar"]["index_line"], "Foot"),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
               ("special-features/", data["special_features"]["index_line"], "S1")]
 

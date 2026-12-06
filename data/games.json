@@ -782,9 +782,9 @@
     ],
     "sidebar": {
       "page": "B2",
-      "index_line": "Color-blind modes and grayscale",
+      "index_line": "Grayscale and color-blind modes",
       "kicker": "Accessibility",
-      "headline": "Color-Blind Modes and Grayscale",
+      "headline": "Grayscale and Color-Blind Modes",
       "text": [
         "These games don’t depend on color alone. Grayscale suits the paper too.",
         "<span class=\"aside-note\">This paper has a black-and-white edition. The switch is at the top of the page.</span>"
