@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=714b9812b1">
+  <link rel="stylesheet" href="styles.css?v=4423e32241">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -146,7 +146,7 @@
             <p class="menu-all"><a href="features/">Every Weekend Feature <span class="folio">B</span></a></p>
           </div>
         </details>
-        <a href="#scores">Box Scores</a>
+        <a href="box-scores/">Box Scores</a>
         <a href="manuals/">Manuals</a>
         <a href="play-on-hardware/">Play on Hardware</a>
         <a href="https://github.com/gastevens">GitHub</a>
@@ -241,8 +241,8 @@
             <li><a href="games/lefty-taxi/">A cab that only turns left</a><span>A6</span></li>
             <li><a href="games/air-and-fir/">Up the Hudson for a Christmas tree</a><span>A7</span></li>
             <li><a href="#feature">Boomshakalaka in under a kilobyte</a><span>B1</span></li>
-            <li><a href="#more-games">More games: the minis</a><span>C1</span></li>
-            <li><a href="#scores">The box scores</a><span>C2</span></li>
+            <li><a href="minis/">More games: the minis</a><span>N</span></li>
+            <li><a href="box-scores/">Box scores, art and manuals</a><span>C2</span></li>
             <li><a href="#shelf">The box shelf</a><span>C3</span></li>
             <li><a href="#access">Color-blind modes and grayscale</a><span>B2</span></li>
             <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
@@ -338,8 +338,9 @@
         </aside>
       </section>
 
-      <!-- B1 WEEKEND FEATURE: one story at random on each load (script.js) -->
-      <section class="supplement" id="feature">
+      <!-- B1 WEEKEND FEATURE: one story at random on each load (script.js), with the Minis column beside it -->
+      <section class="supplement feature-sec" id="feature">
+        <div class="feature-main">
         <div class="feature-story" data-feature="announcer">
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
@@ -701,151 +702,37 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- THE MINIS -->
-      <section class="more-games" id="more-games" aria-labelledby="more-games-hed">
-        <h2 class="rail-hed" id="more-games-hed">More Games <span class="folio">The Minis, Section N</span></h2>
-        <div class="more-grid">
-            <a class="more-game sec-m" href="minis/minesweeper/">
-              <img class="px" src="assets/minis/minesweeper.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Minesweeper</strong>
-              <span>Four Open Squares and a Field of Ten Mines</span>
-            </a>
-            <a class="more-game sec-c" href="minis/block-run/">
-              <img class="px" src="assets/minis/block-run.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Block Run</strong>
-              <span>Clear the Lines Before the Stack Tops Out</span>
-            </a>
-            <a class="more-game sec-y" href="minis/prism-ski/">
-              <img class="px" src="assets/minis/prism-ski.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Prism Ski</strong>
-              <span>Fifty Meters a Box, Mind the Trees</span>
-            </a>
-            <a class="more-game sec-c" href="minis/free-cell/">
-              <img class="px" src="assets/minis/free-cell.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Free Cell</strong>
-              <span>Thirty-Two Cards, Four Cells, One Clock</span>
-            </a>
-            <a class="more-game sec-m" href="minis/mahjong/">
-              <img class="px" src="assets/minis/mahjong.png" width="160" height="144" alt="" loading="lazy">
-              <strong>Mahjong</strong>
-              <span>Match the Free Tiles Before Time Runs Out</span>
-            </a>
         </div>
-      </section>
-
-      <!-- BOX SCORE -->
-      <section class="scores" id="scores">
-        <header class="section-head">
-          <p class="section-label">The Box Scores</p>
-          <h2 class="hed hed-lg">Every Cartridge, by the Numbers</h2>
-        </header>
-        <div class="score-grid">
-          <table class="score-c">
-            <caption><span class="folio">A1</span> Prism Sudoku</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Released</td></tr>
-              <tr><th scope="row">Version</th><td>3.2</td></tr>
-              <tr><th scope="row">Released</th><td>December 3, 2026</td></tr>
-              <tr><th scope="row">Modes</th><td>Classic, Time Attack, Daily and Link Time Attack</td></tr>
-              <tr><th scope="row">Link cable</th><td>Link Time Attack for two</td></tr>
-              <tr><th scope="row">Save</th><td>32 KiB battery save, four profiles</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC5</td></tr>
-              <tr><th scope="row">Platforms</th><td>Browser, Game Boy Color, Chromatic, Analogue Pocket</td></tr>
-              <tr><th scope="row">Puzzles</th><td>160 in five books, all open from the start</td></tr>
-              <tr><th scope="row">Difficulty</th><td>Sane, with undo, and Insane</td></tr>
-              <tr><th scope="row">Minigames</th><td>Block Run, Minesweeper, Prism Ski</td></tr>
-              <tr><th scope="row">Displays</th><td>Five, including grayscale</td></tr>
-            </tbody>
-          </table>
-          <table class="score-m">
-            <caption><span class="folio">A2</span> Inkspring</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Released</td></tr>
-              <tr><th scope="row">Version</th><td>1.12.0</td></tr>
-              <tr><th scope="row">Released</th><td>December 4, 2026</td></tr>
-              <tr><th scope="row">Modes</th><td>Daily Puzzle, Marathon, Time Attack, Wordle Kombat, Deathmatch</td></tr>
-              <tr><th scope="row">Link cable</th><td>Deathmatch against a friend</td></tr>
-              <tr><th scope="row">Save</th><td>32 KiB battery save, four profiles with a Scorebook</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC3, clock optional</td></tr>
-              <tr><th scope="row">Platforms</th><td>Browser, Game Boy Color, Chromatic, Analogue Pocket</td></tr>
-              <tr><th scope="row">Answers</th><td>2,668 words</td></tr>
-              <tr><th scope="row">Accepted guesses</th><td>17,525</td></tr>
-              <tr><th scope="row">Secrets</th><td>Six hidden characters and three edition badges</td></tr>
-            </tbody>
-          </table>
-          <table class="score-y">
-            <caption><span class="folio">A3</span> Honey Tilt</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Beta</td></tr>
-              <tr><th scope="row">Version</th><td>1.0.0</td></tr>
-              <tr><th scope="row">Released</th><td>December 3, 2026</td></tr>
-              <tr><th scope="row">Modes</th><td>Live pinball and auto-catch</td></tr>
-              <tr><th scope="row">Link cable</th><td>Not used</td></tr>
-              <tr><th scope="row">Save</th><td>Battery save after every bank</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC5</td></tr>
-              <tr><th scope="row">Platforms</th><td>Browser, Game Boy Color, Chromatic</td></tr>
-              <tr><th scope="row">Hives</th><td>Eight, seven letters each</td></tr>
-              <tr><th scope="row">Accepted words</th><td>928</td></tr>
-              <tr><th scope="row">Bonuses</th><td>+7 pangram, +2 gold bank shot in auto-catch</td></tr>
-              <tr><th scope="row">Ranks</th><td>Hive Cleared, Gold Hive and Queen Bee</td></tr>
-              <tr><th scope="row">Bump and scramble</th><td>Up bumps the table, hold B scrambles the outer letters</td></tr>
-            </tbody>
-          </table>
-          <table class="score-k">
-            <caption><span class="folio">A4</span> Cypher Grid Zero</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
-              <tr><th scope="row">Version</th><td>In development</td></tr>
-              <tr><th scope="row">Released</th><td>Not yet</td></tr>
-              <tr><th scope="row">Modes</th><td>To come</td></tr>
-              <tr><th scope="row">Link cable</th><td>To come</td></tr>
-              <tr><th scope="row">Save</th><td>To come</td></tr>
-              <tr><th scope="row">Cartridge</th><td>512 KiB MBC5</td></tr>
-              <tr><th scope="row">Platforms</th><td>To come</td></tr>
-            </tbody>
-          </table>
-          <table class="score-i">
-            <caption><span class="folio">A5</span> Excitebird</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
-              <tr><th scope="row">Version</th><td>In development</td></tr>
-              <tr><th scope="row">Released</th><td>Not yet</td></tr>
-              <tr><th scope="row">Modes</th><td>To come</td></tr>
-              <tr><th scope="row">Link cable</th><td>To come</td></tr>
-              <tr><th scope="row">Save</th><td>To come</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC5</td></tr>
-              <tr><th scope="row">Platforms</th><td>To come</td></tr>
-            </tbody>
-          </table>
-          <table class="score-o">
-            <caption><span class="folio">A6</span> Lefty Taxi</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
-              <tr><th scope="row">Version</th><td>In development</td></tr>
-              <tr><th scope="row">Released</th><td>Not yet</td></tr>
-              <tr><th scope="row">Modes</th><td>To come</td></tr>
-              <tr><th scope="row">Link cable</th><td>To come</td></tr>
-              <tr><th scope="row">Save</th><td>To come</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC5 with rumble</td></tr>
-              <tr><th scope="row">Platforms</th><td>To come</td></tr>
-            </tbody>
-          </table>
-          <table class="score-g">
-            <caption><span class="folio">A7</span> Air & Fir</caption>
-            <tbody>
-              <tr><th scope="row">Status</th><td>Pre-release</td></tr>
-              <tr><th scope="row">Version</th><td>In development</td></tr>
-              <tr><th scope="row">Released</th><td>Not yet</td></tr>
-              <tr><th scope="row">Modes</th><td>Single-player motor tour</td></tr>
-              <tr><th scope="row">Link cable</th><td>Single player</td></tr>
-              <tr><th scope="row">Save</th><td>To come</td></tr>
-              <tr><th scope="row">Cartridge</th><td>256 KiB MBC5 with rumble</td></tr>
-              <tr><th scope="row">Platforms</th><td>Game Boy Color and ModRetro Chromatic</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <aside class="minis-col" aria-labelledby="minis-col-hed">
+          <p class="section-label">The Minis <span class="folio">Section N</span></p>
+          <h3 class="minis-col-hed" id="minis-col-hed">Play a round</h3>
+          <ul class="mini-tiles">
+            <li><a class="mini-tile sec-m" href="minis/minesweeper/">
+              <img src="assets/minis/icons/minesweeper-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>Minesweeper</span>
+            </a></li>
+            <li><a class="mini-tile sec-c" href="minis/block-run/">
+              <img src="assets/minis/icons/block-run-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>Block Run</span>
+            </a></li>
+            <li><a class="mini-tile sec-y" href="minis/prism-ski/">
+              <img src="assets/minis/icons/prism-ski-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>Prism Ski</span>
+            </a></li>
+            <li><a class="mini-tile sec-c" href="minis/free-cell/">
+              <img src="assets/minis/icons/free-cell-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>Free Cell</span>
+            </a></li>
+            <li><a class="mini-tile sec-m" href="minis/mahjong/">
+              <img src="assets/minis/icons/mahjong-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>Mahjong</span>
+            </a></li>
+            <li><a class="mini-tile mini-tile-all" href="minis/">
+              <b aria-hidden="true">N</b>
+              <span>All the minis</span>
+            </a></li>
+          </ul>
+        </aside>
       </section>
 
       <!-- C3 THE BOX SHELF: one box per game with box faces (BOX_DIRS in build.py); script.js takes them down -->
