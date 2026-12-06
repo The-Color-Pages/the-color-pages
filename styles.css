@@ -367,7 +367,7 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
 .feature-game { font-family: var(--sans); font-weight: 700; font-size: .8rem; margin: -.2em 0 .8em; color: var(--ink-2); }
 .feature-game a { text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-.supplement, .scores, .load { padding: 28px 0; border-top: 3px double var(--rule); }
+.supplement, .load { padding: 28px 0; border-top: 3px double var(--rule); }
 color-pages-shelf { display: block; }
 color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double var(--rule); font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
 .supplement {
@@ -397,7 +397,6 @@ color-pages-shelf > a { display: block; padding: 34px 0; border-top: 3px double 
 .aside-note { font-style: italic; color: var(--ink-2); }
 .access-fig, .score-fig { margin: 0; }
 
-.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; align-items: start; }
 caption .folio { display: block; margin-bottom: .2em; }
 .score-c caption { border-bottom-color: var(--c); } .score-m caption { border-bottom-color: var(--m); } .score-y caption { border-bottom-color: #f6c900; }
 .score-o caption { border-bottom-color: var(--o); } .score-i caption { border-bottom-color: var(--i); }
@@ -644,16 +643,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- The collection: every box on one shelf, then the minis ---------- */
 .collection { padding-bottom: 8px; }
-.more-games { padding: 22px 0 6px; }
-.more-games .rail-hed { display: flex; justify-content: space-between; align-items: baseline; }
-.more-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
-.more-game { display: block; padding: 0 16px; text-decoration: none; border-left: 1px solid var(--hair); }
-.more-game:first-child { padding-left: 0; border-left: 0; }
-.more-game:last-child { padding-right: 0; }
-.more-game img { border: 1px solid var(--ink); margin-bottom: .55em; box-shadow: 3px 3px 0 var(--sec, var(--c)); }
-.more-game strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.02rem; line-height: 1.15; }
-.more-game span { display: block; margin-top: .25em; font-size: .84rem; line-height: 1.35; color: var(--ink-2); }
-.more-game:hover strong { text-decoration: underline; text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- The Weekend Feature: B1 on the front, and its own page ---------- */
 .section-head .hed a { text-decoration: none; }
@@ -688,8 +677,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 @media (max-width: 1060px) {
   .menu-wide .menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; min-width: min(560px, calc(100vw - 40px)); }
   .story-mirror { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
-  .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
-  .more-game:nth-child(4) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 720px) {
   .feature-lead { grid-template-columns: 1fr; }
@@ -699,9 +686,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .story-half { padding: 0 !important; border-left: 0 !important; }
   .story-half + .story-half { margin-top: 22px; padding-top: 22px !important; border-top: 1px solid var(--hair); }
   .story-thumb { grid-template-columns: minmax(0, 1fr) 110px; }
-  .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more-game { padding: 0 10px !important; border-left: 0 !important; }
-  .more-game:nth-child(odd) { padding-left: 0 !important; }
 }
 
 @media (max-width: 1020px) {
@@ -719,7 +703,6 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .story-row .story { padding-right: 0; }
   .story-row .briefs { grid-column: 1 / -1; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 1fr 2fr; gap: 26px; align-items: start; }
   .briefs figure { margin: 0; }
-  .score-grid { grid-template-columns: 1fr 1fr; row-gap: 34px; }
   .load-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .load-grid article:nth-child(3) { padding-left: 0; border-left: 0; }
   .load-grid article:nth-child(2) { padding-right: 0; }
@@ -746,7 +729,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   /* On a phone the open menu spans the width of the bar instead of hanging off one item. */
   .menu { position: static; }
   .menu-panel { left: 0; right: 0; transform: none; min-width: 0; top: 100%; box-shadow: 4px 4px 0 var(--c); }
-  .front, .story-row, .trio, .score-grid, .load-grid, .feature-row { grid-template-columns: minmax(0, 1fr); }
+  .front, .story-row, .trio, .load-grid, .feature-row { grid-template-columns: minmax(0, 1fr); }
   .front > *, .story-row > *, .mini, .load-grid article { padding: 0 !important; border-left: 0 !important; }
   .front .plate, .story-row .story, .mini + .mini, .load-grid article + article { padding-top: 26px !important; border-top: 1px solid var(--hair); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -994,4 +977,66 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf-sec.is-inspecting .section-head { filter: blur(2px); opacity: .55; }
 @media (prefers-reduced-motion: reduce) {
   .carton { transition: none; }
+}
+
+/* ---------- B1 with the Minis column ----------
+   The Weekend Feature takes the row; the Minis stand in a narrow column on its right, two tiles across.
+   The icons are printed on their own paper, so each sits in a framed tile that presses like a button. */
+.feature-sec { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 0 28px; align-items: start; }
+.feature-main { min-width: 0; }
+.minis-col { border-left: 1px solid var(--hair); padding-left: 24px; text-align: center; }
+.minis-col .section-label { margin-bottom: .5em; }
+.minis-col-hed { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.1; margin: 0 0 .8em; }
+.mini-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.mini-tile { display: block; text-decoration: none; color: var(--ink); }
+.mini-tile img, .mini-tile b {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 12px;
+  background: #f3ece0; box-shadow: 3px 3px 0 var(--sec, var(--ink)); transition: transform .12s ease, box-shadow .12s ease;
+}
+.mini-tile span { display: block; margin-top: .45em; font-family: var(--sans); font-weight: 700; font-size: .74rem; line-height: 1.2; }
+.mini-tile:hover img, .mini-tile:hover b, .mini-tile:focus-visible img, .mini-tile:focus-visible b { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--sec, var(--ink)); }
+.mini-tile:active img, .mini-tile:active b { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sec, var(--ink)); }
+.mini-tile:hover span { text-decoration: underline; text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.mini-tile:focus-visible { outline: none; }
+.mini-tile:focus-visible img, .mini-tile:focus-visible b { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mini-tile-all b {
+  display: grid; place-items: center; background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--m);
+  font-family: var(--black); font-weight: 700; font-size: 3.2rem; line-height: 1;
+}
+.mini-tile-all:hover b { box-shadow: 4px 4px 0 var(--m); }
+@media (max-width: 1060px) {
+  .feature-sec { grid-template-columns: minmax(0, 1fr) 11rem; gap: 0 22px; }
+  .minis-col { padding-left: 18px; }
+}
+@media (max-width: 720px) {
+  .feature-sec { grid-template-columns: minmax(0, 1fr); }
+  .minis-col { border-left: 0; padding: 22px 0 0; border-top: 1px solid var(--ink); }
+  .mini-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 24rem; margin: 0 auto; }
+}
+
+/* ---------- C2 The Box Scores page ----------
+   One card per game: its box, its box score, then the things to look at and download. The game itself
+   (play, ROMs, release notes, GitHub) is on the game page the card leads to. */
+.bs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.bs-card { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 22px; padding: 26px 0; border-top: 1px solid var(--ink); align-items: start; }
+.bs-art img { width: 100%; height: auto; box-shadow: 4px 4px 0 var(--sec, var(--ink)); border: 1px solid var(--ink); background: var(--paper); }
+.bs-art:hover img { box-shadow: 5px 5px 0 var(--sec, var(--ink)); }
+.bs-body table { width: 100%; }
+.bs-note { font-size: .86rem; color: var(--ink-2); margin: .9em 0 0; }
+.bs-extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 1em; padding-top: .9em; border-top: 1px dotted var(--ink-3); }
+.bs-group-hed { font-family: var(--sans); font-weight: 800; font-size: .66rem; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .4em; color: var(--ink-2); }
+.bs-group ul { list-style: none; margin: 0; padding: 0; }
+.bs-group li { font-family: var(--sans); font-size: .8rem; font-weight: 600; line-height: 1.3; margin: 0 0 .45em; }
+.bs-group a { text-decoration-color: var(--sec, var(--c)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.bs-group .folio { margin-left: .3em; }
+.bs-gateway { margin: 1em 0 0; font-family: var(--sans); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.bs-gateway a { text-decoration-color: var(--sec, var(--m)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bs-gateway a::after { content: " ›"; }
+@media (max-width: 1060px) {
+  .bs-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .bs-card { grid-template-columns: minmax(0, 1fr); }
+  .bs-art { width: 9rem; }
+  .bs-extras { grid-template-columns: 1fr 1fr; }
 }

@@ -6,6 +6,7 @@
   manuals/index.html             the Manuals section front
   manuals/<slug>/index.html      each game's manual (M1, M2, ...), from the online guide or print manuscript
   special-features/index.html    the Special Features section, with its box shelf
+  box-scores/index.html          Box Scores (C2): every box score, with the 3D box and cartridge, emulator art and manuals
   cartridges/status.js           each cartridge's release status for the cartridge viewer
   features/index.html           every Weekend Feature, newest first
   features/<slug>/index.html     each Weekend Feature, from `feature.stories` and data/features/<slug>.html; B1 shows the latest
@@ -149,7 +150,9 @@ def manual_pdf_link(game, root="", css=""):
             f'{attr(game["title"])} print manual (PDF)">Download print manual (PDF)</a>')
 
 
-def actions(game, root="", manual=True):
+def actions(game, root="", manual=True, gateway=False):
+    """The button row. On a game page (`gateway`) it also carries the release notes and the GitHub repo:
+    the game page is where a reader plays, downloads and follows a game."""
     links = downloads(game)
 
     def on(href, label, primary=False):
@@ -167,6 +170,9 @@ def actions(game, root="", manual=True):
     if manual:
         row.append(on(manual_url(game, root), f"Manual <span class=\"folio-in\">{manual_page_no(game)}</span>")
                    if has_manual(game) else off("Manual coming"))
+    if gateway:
+        row.append(on("#changelog", "Release notes") if releases_of(game) else off("Release notes coming"))
+        row.append(on(repo_url(game), "GitHub") if game.get("repo") else off("GitHub coming"))
     return "\n".join("            " + r for r in row)
 
 
@@ -478,9 +484,12 @@ def feature(data, by_slug):
             {img(x)}
             <figcaption>{x["caption"]}</figcaption>
           </figure>''' for x in s["figures"])
-    return f'''      <!-- {f["page"]} WEEKEND FEATURE: one story at random on each load (script.js) -->
-      <section class="supplement" id="feature">
+    return f'''      <!-- {f["page"]} WEEKEND FEATURE: one story at random on each load (script.js), with the Minis column beside it -->
+      <section class="supplement feature-sec" id="feature">
+        <div class="feature-main">
 {stories}
+        </div>
+{minis_column(data["minis"])}
       </section>''', f'''      <!-- {s["page"]} ACCESSIBILITY -->
       <section class="supplement access-row" aria-labelledby="access-hed">
         <div class="feature-row">
@@ -492,6 +501,26 @@ def feature(data, by_slug):
 {figs}
         </div>
       </section>'''
+
+
+def minis_column(m, root=""):
+    """The Minis column beside the Weekend Feature: one tile per mini, each a button into its player,
+    and a last tile for the section front. The icons sit on their own paper, so each is framed as a tile."""
+    tiles = "\n".join(f'''            <li><a class="mini-tile sec-{x["ink"]}" href="{root}minis/{x["slug"]}/">
+              <img src="{root}assets/minis/icons/{x["slug"]}-192.webp" width="192" height="192" alt="" loading="lazy">
+              <span>{x["title"]}</span>
+            </a></li>''' for x in m["items"])
+    return f'''        <aside class="minis-col" aria-labelledby="minis-col-hed">
+          <p class="section-label">The Minis <span class="folio">Section N</span></p>
+          <h3 class="minis-col-hed" id="minis-col-hed">Play a round</h3>
+          <ul class="mini-tiles">
+{tiles}
+            <li><a class="mini-tile mini-tile-all" href="{root}minis/">
+              <b aria-hidden="true">N</b>
+              <span>All the minis</span>
+            </a></li>
+          </ul>
+        </aside>'''
 
 
 def feature_page(data, games, story):
@@ -790,7 +819,7 @@ def nav(games, root, here=None, front=False, minis=None):
     out = [] if front else [f"        {link('', 'Front Page')}"]
     out.append(games_menu)
     out.append(features_menu(games, root, here, link))
-    out.append(f"        {link('#scores', 'Box Scores')}")
+    out.append(f"        {link('box-scores/', 'Box Scores')}")
     out.append(f"        {link('manuals/', 'Manuals')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
     out.append('        <a href="https://github.com/gastevens">GitHub</a>')
@@ -952,30 +981,77 @@ def art_png(game, kind):
     return f'assets/{game["cover"]["src"].split("/")[1]}/{kind}-art.png'
 
 
-def emulator_art_section(game, root):
-    art = game.get("emulator_art")
-    if not art:
-        return ""
-    original = art.get("original")
-    red_links = ""
-    if original:
-        red_links = f'''
-          <p>Original red edition · <a href="{root}{attr(original['box'])}">Turn the box</a> · <a href="{root}{attr(original['cartridge'])}">Spin the cartridge</a> · <a href="{root}{attr(original['front'])}" download="{attr(art['rom_stem'])}.png">Download box front (PNG)</a></p>'''
-    return f'''
 
-      <section class="game-more" id="emulator-art" aria-labelledby="emulator-art-hed">
-        <div>{img(art["preview"], root=root, cls="art")}</div>
-        <div>
-          <p class="section-label">Emulator artwork</p>
-          <h2 class="hed hed-md" id="emulator-art-hed">{attr(art["edition"])}</h2>
-          <p>{attr(art["description"])}</p>
-          <p class="actions">
-            <a class="btn" href="{root}{attr(art["pack"])}" download>Download artwork (ZIP)</a>
-            <a class="btn btn-ghost" href="{root}cartridges/#{attr(art["cartridge"])}">Spin the cartridge</a>
-            <a class="btn btn-ghost" href="{root}play-on-hardware/#emulators">Get an emulator</a>
-          </p>{red_links}
-        </div>
+def cartridge_of(game):
+    """(cartridge slug, model path) for a game, or None when it has no 3D cartridge yet."""
+    cart = game.get("cartridge_slug", game["slug"])
+    model = game.get("cartridge_model", f"cartridges/models/{cart}.glb")
+    return (cart, model) if (ROOT / model).is_file() else None
+
+
+def extras(game, root):
+    """The Box Scores page's downloads for one game, in three groups: the box and cartridge to look at,
+    artwork for emulator front-ends, and the manual. Play, ROMs, release notes and GitHub are on the game page."""
+    title = attr(game["title"])
+    look = []
+    if box_dir(game):
+        look.append(f'<a href="{root}?box={attr(game["slug"])}#shelf">Take the box down</a>')
+    cart = cartridge_of(game)
+    if cart:
+        look.append(f'<a href="{root}cartridges/#{attr(cart[0])}">Spin the cartridge</a>')
+    original = game.get("emulator_art", {}).get("original")
+    if original:
+        look.append(f'<a href="{root}{attr(original["box"])}">Original red box</a>')
+        look.append(f'<a href="{root}{attr(original["cartridge"])}">Original red cartridge</a>')
+    art = [f'<a href="{root}{art_png(game, "cover")}" download="{title} cover art.png">Cover art (PNG)</a>',
+           f'<a href="{root}{art_png(game, "box")}" download="{title} box art.png">Box art (PNG)</a>']
+    pack = game.get("emulator_art", {}).get("pack")
+    if pack:
+        art.append(f'<a href="{root}{attr(pack)}" download>Artwork pack (ZIP)</a>')
+    if original:
+        art.append(f'<a href="{root}{attr(original["front"])}" download="{attr(game["emulator_art"]["rom_stem"])}.png">Original red box front (PNG)</a>')
+    manual = [f'<a href="{manual_url(game, root)}">Read the manual <span class="folio">{manual_page_no(game)}</span></a>'
+              if has_manual(game) else '<span class="dl-soon">Manual coming</span>']
+    if game.get("manual_pdf"):
+        manual.append(manual_pdf_link(game, root).replace("Download print manual (PDF)", "Print manual (PDF)"))
+
+    def group(name, links):
+        if not links:
+            return ""
+        items = "".join(f"<li>{x}</li>" for x in links)
+        return f'''
+              <div class="bs-group"><p class="bs-group-hed">{name}</p><ul>{items}</ul></div>'''
+    return group("Look it over", look) + group("For emulators", art) + group("Manual", manual)
+
+
+def box_scores_page(games):
+    """box-scores/ (C2): every game's box score, with the downloads that aren't the game itself:
+    the 3D box and cartridge, emulator artwork and the manuals. Each card leads back to its game page."""
+    root = "../"
+    cards = []
+    for g in games:
+        box = g.get("emulator_art", {}).get("box_preview", art_png(g, "box"))
+        cards.append(f'''        <article class="bs-card sec-{g["ink"]}" id="{g["slug"]}">
+          <a class="bs-art" href="{game_url(g, root)}"><img class="art" src="{root}{attr(box)}" width="576" height="732" alt="{attr(g["title"])} box art" loading="lazy"></a>
+          <div class="bs-body">
+{box_score(g)}
+            {f'<p class="bs-note">{attr(g["emulator_art"]["description"])}</p>' if g.get("emulator_art") else ""}
+            <div class="bs-extras">{extras(g, root)}
+            </div>
+            <p class="bs-gateway"><a href="{game_url(g, root)}">Play, download and release notes on page {g["page"]}</a></p>
+          </div>
+        </article>''')
+    main = f'''      <header class="section-head">
+        <p class="section-label">The Box Scores <span class="folio">Page C2</span></p>
+        <h1 class="hed hed-xl">Every Cartridge, by the Numbers</h1>
+        <p class="deck">The facts on every game, with its box and cartridge to turn over, artwork for your emulator and the manual. To play or download a game, turn to its page.</p>
+      </header>
+      <section class="bs-grid" aria-label="Box scores">
+{chr(10).join(cards)}
       </section>'''
+    return page(games, root, "box-scores/", "The Box Scores",
+                "Box scores for every game in The Color Pages, with 3D boxes and cartridges, emulator artwork and manuals.",
+                "Section C <span>·</span> Page C2", main)
 
 
 def game_page(game, games):
@@ -1002,7 +1078,7 @@ def game_page(game, games):
         <div class="plates">
           <figure class="cover">
             {img({**cover, "alt": f'{game["title"]} cover art'}, lazy=False, root=root, cls="art")}
-            <figcaption><span class="cap-label">Plate 1.</span> {attr(game["title"])} cover art <a class="credit" href="{root}{art_png(game, "cover")}" download="{attr(game["title"])} cover art.png">PNG for emulators</a></figcaption>
+            <figcaption><span class="cap-label">Plate 1.</span> {attr(game["title"])} cover art</figcaption>
           </figure>
           {plate_figure(game, "Plate 2.", root)}
         </div>
@@ -1016,14 +1092,14 @@ def game_page(game, games):
 {paragraphs(game["copy"])}
           </div>
           <p class="actions">
-{actions(game, root)}
+{actions(game, root, gateway=True)}
           </p>
         </article>
 
         <aside class="briefs" aria-label="{attr(game["title"])} at a glance">
           <figure class="box-art">
             <img class="art" src="{root}{game.get("emulator_art", {}).get("box_preview", art_png(game, "box"))}" width="576" height="732" alt="{attr(game["title"])} box art" loading="lazy">
-            <figcaption>{attr(game["title"])} box art <a class="credit" href="{root}{art_png(game, "box")}" download="{attr(game["title"])} box art.png">PNG for emulators</a></figcaption>
+            <figcaption>{attr(game["title"])} box art <a class="credit" href="{root}box-scores/#{game["slug"]}">Art and manual downloads</a></figcaption>
           </figure>{side}
           <div class="clue-key">
             <h3>{game["keybox"]["title"]}</h3>
@@ -1032,12 +1108,13 @@ def game_page(game, games):
             </ul>
           </div>
         </aside>
-      </section>{emulator_art_section(game, root)}
+      </section>
 
       <section class="game-more">
         <div class="game-score">
           <p class="section-label">The Box Score</p>
 {box_score(game)}
+          <p class="links"><a href="{root}box-scores/#{game["slug"]}">The box, the cartridge, emulator artwork and the manual, on Box Scores</a></p>
         </div>
         <div class="changelog" id="changelog">
 {changelog(game)}
@@ -1300,7 +1377,7 @@ def build_front(data):
     f = latest_story(data)
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
     index += [("#feature", f["index_line"], f["page"]),
-              ("#more-games", "More games: the minis", "C1"), ("#scores", "The box scores", "C2"),
+              ("minis/", "More games: the minis", "N"), ("box-scores/", "Box scores, art and manuals", "C2"),
               ("#shelf", "The box shelf", "C3"),
               ("#access", f["sidebar"]["index_line"], f["sidebar"]["page"]),
               ("play-on-hardware/", "Loading a cartridge", "D1"), ("manuals/", "How to play every game", "M1"),
@@ -1314,11 +1391,6 @@ def build_front(data):
     og = "The weekend games section, in full color: " + words(
         f"{g['section'].lower()}" for g in games) + ", for Game Boy Color."
 
-    more = "\n".join(f'''            <a class="more-game sec-{m["ink"]}" href="minis/{m["slug"]}/">
-              <img class="px" src="assets/minis/{m["slug"]}.png" width="160" height="144" alt="" loading="lazy">
-              <strong>{m["title"]}</strong>
-              <span>{m["headline"]}</span>
-            </a>''' for m in data["minis"]["items"])
 
     feature_html, access_html = feature(data, by_slug)
     return fill(TEMPLATE.read_text(encoding="utf-8"), {
@@ -1334,9 +1406,6 @@ def build_front(data):
         "feature": feature_html,
         "shelf": shelf(games),
         "access": access_html,
-        "box_score_hed": "Every Cartridge, by the Numbers",
-        "box_scores": "\n".join(box_score(g) for g in games),
-        "more_games": more,
         "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
         "v_script": version_of("script.js"),
@@ -1362,6 +1431,7 @@ def build():
     pages["cartridges/status.js"] = cartridge_status(games)
     pages["special-features/index.html"] = special_features(data, games)
     pages["play-on-hardware/index.html"] = hardware_page(games)
+    pages["box-scores/index.html"] = box_scores_page(games)
     pages["minis/index.html"] = minis_index(data, games)
     pages["features/index.html"] = features_index(data, games)
     for story in data["feature"]["stories"]:

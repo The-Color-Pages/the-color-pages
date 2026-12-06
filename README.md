@@ -26,6 +26,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` or its illustrated print manuscript |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
+| Box Scores, C2 | `box-scores/` | every game's Box Score, with links to turn its 3D box and cartridge, emulator artwork and the manual; play, downloads, release notes and GitHub stay on the game page |
 | Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
 
 The front page reports the news: for a game with a GitHub release, its story prints the latest release notes' opening line and first three items, then a jump line ("Full release notes on A1") to the notes on the game's page. A game with no release yet prints the opening of its story, its lede, and a "Continued on A3" jump instead. `lede` in a game's entry sets how many paragraphs that lede has; it defaults to two. Once a game has a release, its version and release date on the site follow that release, and its .gbc and .pocket buttons link to the release's version-named files (for example `HoneyTilt-v1.0.0.gbc`) when the release has them. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
@@ -79,7 +80,7 @@ python3 -m http.server 4173
 
 The Minis section plays five minigames pulled out of Prism Sudoku: Minesweeper, Block Run, Prism Ski, Free Cell and Mahjong. They are played on the site only. No page links their ROMs, and they stay out of the Downloads table and Play on Hardware.
 
-Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.json` that `build.py` writes, and a checked-in ROM, `minis/<slug>/game.gbc`. The ROMs are built in the private prism-sudoku repository with `tools/build_minis.py`; copy each one in as `game.gbc` and rebuild. The player in `minis/player/` is the GB Studio web player (binjgb, MIT, see `minis/player/LICENSE.txt`), changed so every mini keeps its own browser save. The stills in `assets/minis/` are screenshots of each mini's first round.
+Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.json` that `build.py` writes, and a checked-in ROM, `minis/<slug>/game.gbc`. The ROMs are built in the private prism-sudoku repository with `tools/build_minis.py`; copy each one in as `game.gbc` and rebuild. The player in `minis/player/` is the GB Studio web player (binjgb, MIT, see `minis/player/LICENSE.txt`), changed so every mini keeps its own browser save. The stills in `assets/minis/` are screenshots of each mini's first round. The front page's Minis column, beside the Weekend Feature, uses the tile icons in `assets/minis/icons/` (`<slug>.png` is the 256px original, `<slug>-192.webp` the copy the page loads).
 
 ## The Box Shelf
 
