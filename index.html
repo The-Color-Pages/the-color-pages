@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=f1fc9ead50">
+  <link rel="stylesheet" href="styles.css?v=70a08108d0">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -244,7 +244,7 @@
             <li><a href="minis/">More games: the minis</a><span>N</span></li>
             <li><a href="box-scores/">Box scores, art and manuals</a><span>C2</span></li>
             <li><a href="#shelf">The box shelf</a><span>C3</span></li>
-            <li><a href="#access">Color-blind modes and grayscale</a><span>B2</span></li>
+            <li><a href="#access">Grayscale and color-blind modes</a><span>Foot</span></li>
             <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
             <li><a href="manuals/">How to play every game</a><span>M1</span></li>
             <li><a href="special-features/">Special Features, from motocross to winter motoring</a><span>S1</span></li>
@@ -885,34 +885,6 @@
         </div>
       </section>
 
-      <!-- B2 ACCESSIBILITY -->
-      <section class="supplement access-row" aria-labelledby="access-hed">
-        <div class="feature-row">
-          <article class="access" id="access">
-            <p class="kicker k-k">Accessibility</p>
-            <h3 class="hed hed-md" id="access-hed">Color-Blind Modes and Grayscale</h3>
-            <p>These games don’t depend on color alone. Grayscale suits the paper too.</p>
-            <ul class="access-list">
-              <li><a href="games/prism/">Prism Sudoku</a>
-                <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span>
-                <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span></li>
-              <li><a href="games/inkspring/">Inkspring</a>
-                <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span>
-                <span><b>Grayscale.</b> Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape.</span></li>
-            </ul>
-            <p><span class="aside-note">This paper has a black-and-white edition. The switch is at the top of the page.</span></p>
-          </article>
-          <figure class="access-fig">
-            <img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy">
-            <figcaption>Prism Sudoku in grayscale: nine symbols, no color needed.</figcaption>
-          </figure>
-          <figure class="access-fig">
-            <img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy">
-            <figcaption>Inkspring on its black and white screen: the clues read by shade.</figcaption>
-          </figure>
-        </div>
-      </section>
-
     </main>
 
     <footer class="colophon">
@@ -923,6 +895,24 @@
       </div>
       <p class="colophon-name">The Color Pages</p>
       <p>Three games are free to play now: <a href="https://github.com/gastevens/your-prism-sudoku">Prism Sudoku</a>, <a href="https://github.com/gastevens/your-inkspring">Inkspring</a> and <a href="https://github.com/gastevens/your-honey-tilt">Honey Tilt</a>. Honey Tilt is in beta. Cypher Grid Zero, Excitebird, Lefty Taxi and Air & Fir are in pre-release. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <section class="foot-access" id="access" aria-labelledby="access-hed">
+        <h2 class="foot-access-hed" id="access-hed">Accessibility: Grayscale and Color-Blind Modes</h2>
+        <p>These games don’t depend on color alone. Grayscale suits the paper too. This paper has a black-and-white edition. The switch is at the top of the page.</p>
+        <ul class="foot-access-list">
+          <li>
+            <span class="foot-access-thumb"><img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy"></span>
+            <p><a href="games/prism/">Prism Sudoku</a>
+              <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span>
+              <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span></p>
+          </li>
+          <li>
+            <span class="foot-access-thumb"><img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy"></span>
+            <p><a href="games/inkspring/">Inkspring</a>
+              <span><b>Grayscale.</b> Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape.</span>
+              <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span></p>
+          </li>
+        </ul>
+      </section>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>
