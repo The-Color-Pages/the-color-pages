@@ -4,6 +4,12 @@
   padding-top: 1rem;
 }
 
+.feature-pennants img {
+  width: auto;
+  max-height: 3rem;
+  margin-inline: auto;
+}
+
 .feature-pennants .pennants-ink,
 html.bw .feature-pennants .pennants-color { display: none; }
 
