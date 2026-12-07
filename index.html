@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70a08108d0">
+  <link rel="stylesheet" href="styles.css?v=1b48df7c09">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -96,38 +96,38 @@
             <div class="menu-group">
               <p class="menu-hed">Prism Sudoku</p>
               <ul>
-                <li><a href="features/nonograms/">Nonograms, Picross and Prism Sudoku</a></li>
-                <li><a href="features/sunday-paper/">The Sunday paper, its funnies and its puzzles</a></li>
                 <li><a href="features/color-blind/">Color blindness and playing in gray</a></li>
-                <li><a href="features/bomberman/">Bomberman and Prism’s box bombs</a></li>
-                <li><a href="features/skifree/">SkiFree and the slope inside Prism</a></li>
                 <li><a href="features/mahjong/">Mahjong solitaire, from PLATO to Prism</a></li>
+                <li><a href="features/skifree/">SkiFree and the slope inside Prism</a></li>
+                <li><a href="features/bomberman/">Bomberman and Prism’s box bombs</a></li>
                 <li><a href="features/sudoku/">Sudoku, from Number Place to nine colors</a></li>
+                <li><a href="features/sunday-paper/">The Sunday paper, its funnies and its puzzles</a></li>
+                <li><a href="features/nonograms/">Nonograms, Picross and Prism Sudoku</a></li>
               </ul>
             </div>
             <div class="menu-group">
               <p class="menu-hed">Inkspring</p>
               <ul>
-                <li><a href="features/connections/">Connections and Only Connect</a></li>
-                <li><a href="features/deathmatch/">Doom, Quake and Inkspring’s Deathmatch</a></li>
-                <li><a href="features/mortal-kombat/">Mortal Kombat and Wordle Kombat</a></li>
-                <li><a href="features/nba-jam-secrets/">NBA Jam’s secrets and Inkspring</a></li>
                 <li><a href="features/announcer/">Boomshakalaka in under a kilobyte</a></li>
+                <li><a href="features/nba-jam-secrets/">NBA Jam’s secrets and Inkspring</a></li>
+                <li><a href="features/mortal-kombat/">Mortal Kombat and Wordle Kombat</a></li>
+                <li><a href="features/deathmatch/">Doom, Quake and Inkspring’s Deathmatch</a></li>
+                <li><a href="features/connections/">Connections and Only Connect</a></li>
               </ul>
             </div>
             <div class="menu-group">
               <p class="menu-hed">Honey Tilt</p>
               <ul>
-                <li><a href="features/pinball/">Pinball on small screens, and Honey Tilt</a></li>
                 <li><a href="features/spelling-bee/">The Spelling Bee and Honey Tilt</a></li>
+                <li><a href="features/pinball/">Pinball on small screens, and Honey Tilt</a></li>
               </ul>
             </div>
             <div class="menu-group">
               <p class="menu-hed">Cypher Grid Zero</p>
               <ul>
-                <li><a href="features/metal-gear/">Metal Gear, Ghost Babel and Cypher Grid Zero</a></li>
-                <li><a href="features/sokoban/">Sokoban, Chip’s Challenge and Cypher Grid Zero</a></li>
                 <li><a href="features/crosswords/">Crosswords and Cypher Grid Zero</a></li>
+                <li><a href="features/sokoban/">Sokoban, Chip’s Challenge and Cypher Grid Zero</a></li>
+                <li><a href="features/metal-gear/">Metal Gear, Ghost Babel and Cypher Grid Zero</a></li>
               </ul>
             </div>
             <div class="menu-group">
@@ -231,8 +231,9 @@
         </aside>
         <div class="rail-side">
           <nav class="index" aria-label="Inside">
-            <h3>Inside</h3>
-            <ol>
+            <details class="index-fold" open>
+              <summary><h3>Inside</h3></summary>
+              <ol>
             <li><a href="games/prism/">Sudoku in nine colors</a><span>A1</span></li>
             <li><a href="games/inkspring/">A word game with an arcade scoreboard</a><span>A2</span></li>
             <li><a href="games/honey-tilt/">A word hunt played on a pinball table</a><span>A3</span></li>
@@ -248,7 +249,8 @@
             <li><a href="play-on-hardware/">Loading a cartridge</a><span>D1</span></li>
             <li><a href="manuals/">How to play every game</a><span>M1</span></li>
             <li><a href="special-features/">Special Features, from motocross to winter motoring</a><span>S1</span></li>
-            </ol>
+              </ol>
+            </details>
           </nav>
         </div>
       </section>
@@ -258,8 +260,8 @@
         <figure class="plate">
           <div class="plate-frame frame-m">
             <div class="split split-2">
-              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy">
-              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals." loading="lazy">
+              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key." loading="lazy" decoding="async">
+              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals." loading="lazy" decoding="async">
             </div>
           </div>
           <figcaption class="cap-panes"><span class="cap-label">Plate 1.</span> <b>Left:</b> CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire. <b>Right:</b> Wordle Kombat. A guess with no matching letters costs a hit point. <span class="credit">Captured from the cartridge</span></figcaption>
@@ -283,7 +285,7 @@
         </article>
 
         <aside class="briefs box-card" aria-label="Inkspring at a glance">
-          <a class="box-card-art" href="games/inkspring/" tabindex="-1"><img class="art" src="assets/inkspring/box-3d.webp?v=d8ce8a9f3b" width="600" height="816" alt="Inkspring box art" loading="lazy"></a>
+          <a class="box-card-art" href="games/inkspring/" tabindex="-1"><img class="art" src="assets/inkspring/box-3d.300.webp?v=f548ef2540" width="600" height="816" alt="Inkspring box art" loading="lazy"></a>
           <h3 class="box-card-name"><a href="games/inkspring/">Inkspring</a></h3>
           <p class="box-card-tag">Five letters. Six guesses.</p>
           <p class="box-card-date">First released November 29, 2026</p>
@@ -318,15 +320,15 @@
         <figure class="plate">
           <div class="plate-frame">
             <div class="split split-2">
-              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy">
-              <img class="px" src="assets/prism/numbers.png" width="160" height="144" alt="A board with a digit printed on every colored tile." loading="lazy">
+              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy" decoding="async">
+              <img class="px" src="assets/prism/numbers.png" width="160" height="144" alt="A board with a digit printed on every colored tile." loading="lazy" decoding="async">
             </div>
           </div>
           <figcaption class="cap-panes"><span class="cap-label">Plate 2.</span> <b>Left:</b> Sane mode turns away a duplicate, then accepts the last pieces of the puzzle. <b>Right:</b> Colors with digits. Every display works both ways. <span class="credit">Captured from the cartridge</span></figcaption>
         </figure>
 
         <aside class="briefs box-card" aria-label="Prism Sudoku at a glance">
-          <a class="box-card-art" href="games/prism/" tabindex="-1"><img class="art" src="assets/prism/box-3d.webp?v=46821cbf7e" width="600" height="816" alt="Prism Sudoku box art" loading="lazy"></a>
+          <a class="box-card-art" href="games/prism/" tabindex="-1"><img class="art" src="assets/prism/box-3d.300.webp?v=0548d20793" width="600" height="816" alt="Prism Sudoku box art" loading="lazy"></a>
           <h3 class="box-card-name"><a href="games/prism/">Prism Sudoku</a></h3>
           <p class="box-card-tag">The puzzle in nine colors.</p>
           <p class="box-card-date">First released November 29, 2026</p>
@@ -341,7 +343,7 @@
       <!-- B1 WEEKEND FEATURE: one story at random on each load (script.js), with the Minis column beside it -->
       <section class="supplement feature-sec" id="feature">
         <div class="feature-main">
-        <div class="feature-story" data-feature="announcer">
+        <div class="feature-story" data-feature="announcer" data-index="Boomshakalaka in under a kilobyte">
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
@@ -350,7 +352,7 @@
           </header>
           <div class="feature-lead sec-m">
             <figure class="feature-fig" style="--ar:1.391">
-              <img class="art" src="assets/features/announcer/boom-shakalaka.png" width="1280" height="920" alt="A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call." loading="lazy">
+              <img class="art" src="assets/features/announcer/boom-shakalaka.800.webp" width="1280" height="920" alt="A chart of Inkspring’s BOOM SHAKALAKA call: five sung syllables as pitched bars above a spectrogram of the same call." loading="lazy" decoding="async">
               <figcaption>“BOOM SHAKALAKA!” as Inkspring writes it (top) and as the speaker plays it (bottom).</figcaption>
             </figure>
             <div class="copy">
@@ -360,178 +362,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="sudoku" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
-            <h2 class="hed hed-lg"><a href="features/sudoku/">The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine&nbsp;Colors</a></h2>
-            <p class="deck">A retired architect invented it, a Tokyo publisher named it and a judge in a bookshop sold it to the world’s newspapers. Prism Sudoku swaps its digits for ink.</p>
-          </header>
-          <div class="feature-lead sec-c">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy">
-              <figcaption>Prism Sudoku in Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">On November 12, 2004, readers of <em>The Times</em> of London opened their paper to a square of eighty-one boxes, a few of them holding digits. The next day the paper printed its first letter about it. Ian Payn of Brentford wrote in to complain that the puzzle had made him miss his stop on the Tube. Within a year the thing was on front pages, on television and in nearly every newspaper in Britain. Within two, it was in nearly every newspaper in America.</p>
-              <p class="jump"><a href="features/sudoku/">Continued in the Weekend Feature<span class="visually-hidden">: The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine Colors</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="mahjong" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
-            <h2 class="hed hed-lg"><a href="features/mahjong/">The Dragon at the End of the Turtle: Mahjong Solitaire, From PLATO to Prism&nbsp;Sudoku</a></h2>
-            <p class="deck">A paralyzed Stanford gymnast built the first mahjong solitaire one tap at a time with a mouth stick. It went on to Activision, Windows and the Game Boy, and now it’s a minigame in Prism Sudoku.</p>
-          </header>
-          <div class="feature-lead sec-c">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/minis/mahjong.png" width="160" height="144" alt="Prism Sudoku&#x27;s Mahjong minigame: thirty-six colored tiles stacked in three layers." loading="lazy">
-              <figcaption>Prism Sudoku’s Mahjong: thirty-six tiles, three layers, one clock.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">If you ever won a game of <em>Mah-Jongg</em> on a PLATO terminal in the early 1980s, the screen went dark and then, line by line over about twelve seconds, a dragon drew itself in glowing orange. Bug eyes, a long tongue, claws, a back that arched across the screen, with <em>CONGRATULATIONS!</em> above it and <em>YOU WIN!</em> below. Most players saw it rarely. Getting there could take an hour, and the last thirty tiles had a way of refusing to match.</p>
-              <p class="jump"><a href="features/mahjong/">Continued in the Weekend Feature<span class="visually-hidden">: The Dragon at the End of the Turtle: Mahjong Solitaire, From PLATO to Prism Sudoku</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="skifree" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
-            <h2 class="hed hed-lg"><a href="features/skifree/">Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism&nbsp;Sudoku</a></h2>
-            <p class="deck">A Microsoft programmer remade his college ski game to learn Windows, and a manager saw it over his shoulder. Thirty-five years later the monster still wins. Prism Ski is our letter to it.</p>
-          </header>
-          <div class="feature-lead sec-c">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/prism/insane-prism-ski.gif" width="320" height="288" alt="Prism Ski. A skier in red heads down a snowy slope between pine trees." loading="lazy">
-              <figcaption>Prism Ski, the slope that opens when an Insane grid goes wrong.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">Everyone who played it remembers the same thing. You are a little skier weaving between pine trees, stumps and, for some reason, dogs, on a white slope that never ends. The counter in the corner climbs: 1,500 meters, 1,800, 1,950. You pass 2,000. And from the top of the screen comes something large, white and hairy, running on two legs, faster than you. There is no music. There is no warning. It catches you, picks you up, and eats you, with a little gulping animation, while you sit at the family computer with your mouth open.</p>
-              <p class="jump"><a href="features/skifree/">Continued in the Weekend Feature<span class="visually-hidden">: Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism Sudoku</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="bomberman" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
-            <h2 class="hed hed-lg"><a href="features/bomberman/">One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism&nbsp;Sudoku</a></h2>
-            <p class="deck">A compiler demo from 1980 became the game every link cable was bought for. In Prism Sudoku’s link mode, a finished box drops a bomb that blasts a row and a column of your rival’s grid.</p>
-          </header>
-          <div class="feature-lead sec-c">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/prism/colors-board.png" width="160" height="144" alt="A Prism Sudoku board of colored tiles." loading="lazy">
-              <figcaption>In Prism Sudoku’s Link Time Attack, every finished box sends a bomb to the other board.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">There is a specific sound a Game Boy link cable makes when you plug it in, a small, satisfying click, and for a lot of us the first game we ever heard it for was a Bomberman. Two gray bricks, one cord, two kids on a car seat or a bedroom floor, each staring at their own little green maze and trying to trap the other one with a bomb. Nobody ever forgets who won.</p>
-              <p class="jump"><a href="features/bomberman/">Continued in the Weekend Feature<span class="visually-hidden">: One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism Sudoku</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="spelling-bee" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/honey-tilt/">Honey Tilt</a></p>
-            <h2 class="hed hed-lg"><a href="features/spelling-bee/">Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball&nbsp;Table</a></h2>
-            <p class="deck">A word for neighbors helping neighbors became a contest, a British newspaper puzzle became a honeycomb, and millions of people now start the day hunting the pangram. Honey Tilt makes you hit the letters.</p>
-          </header>
-          <div class="feature-lead sec-y">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/honey-tilt/bank-shot.gif" width="480" height="432" alt="A Honey Tilt table. The ball hits the B, A and L bumpers, then a shot into the red BANK cup scores the word BALL." loading="lazy">
-              <figcaption>Honey Tilt banks BALL, one bumper at a time.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">Every morning a lot of people wake up, reach for a phone and look at seven letters in a honeycomb. One sits in the middle, gold. The rule is simple: make words of four letters or more, always using the middle one. The game is not. By lunch they’re stuck on “Amazing,” two words short of “Genius,” sure that there’s one more pangram in there somewhere. Somebody in the family group chat has already reached Queen Bee and won’t stop mentioning it.</p>
-              <p class="jump"><a href="features/spelling-bee/">Continued in the Weekend Feature<span class="visually-hidden">: Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball Table</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="pinball" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/honey-tilt/">Honey Tilt</a></p>
-            <h2 class="hed hed-lg"><a href="features/pinball/">Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a&nbsp;Pocket</a></h2>
-            <p class="deck">A Game Boy table where the alligator eats your ball, a Sonic game where Sonic is the ball, and a pinball machine Microsoft asked for instead of a shooter. Honey Tilt turns pinball’s oldest foul into its best move.</p>
-          </header>
-          <div class="feature-lead sec-y">
-            <figure class="feature-fig" style="--ar:1.333">
-              <img class="art" src="assets/honey-tilt/cover-art.jpg" width="960" height="720" alt="Honey Tilt cover art." loading="lazy">
-              <figcaption>Honey Tilt, a word game on a pinball table.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">For a lot of us, the first pinball machine we ever played lived inside a beige computer. You found it under Start, then Programs, then Games: <em>3D Pinball for Windows – Space Cadet</em>. It was there on the family PC and on the computer at the office, in the computer lab at school, waiting for whoever had five minutes. You launched the ball, worked the flippers from the keyboard, and tried to climb from Cadet to Ensign before the bell. And sooner or later everyone learned you could bump the table, and what happened when you bumped it too hard.</p>
-              <p class="jump"><a href="features/pinball/">Continued in the Weekend Feature<span class="visually-hidden">: Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a Pocket</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="nba-jam-secrets" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
-            <h2 class="hed hed-lg"><a href="features/nba-jam-secrets/">ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret&nbsp;Players</a></h2>
-            <p class="deck">No fouls, a button for running faster, a ball that caught fire and a President hiding behind three initials. Inkspring borrowed all of it for a word game.</p>
-          </header>
-          <div class="feature-lead sec-m">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="Inkspring. Three scoring guesses in a row and the panel reads “He’s heating up!”" loading="lazy">
-              <figcaption>Inkspring, heating up on the third scoring guess in a row.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">Every school had one kid who knew the codes. Not a cheat sheet, not a magazine, just a kid, usually somebody’s older cousin, who leaned over your shoulder at the initials screen and said, “Put in ARK. Now hold Start. Now press A.” And then you were playing basketball as the President of the United States.</p>
-              <p class="jump"><a href="features/nba-jam-secrets/">Continued in the Weekend Feature<span class="visually-hidden">: ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret Players</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="mortal-kombat" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
-            <h2 class="hed hed-lg"><a href="features/mortal-kombat/">Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed&nbsp;Them</a></h2>
-            <p class="deck">A combat game made in a year, a K written over a C, and a generation of kids trading commands they couldn’t check. Inkspring’s hidden mode is Wordle Kombat.</p>
-          </header>
-          <div class="feature-lead sec-m">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s face watches the health counter as guesses go up on the board." loading="lazy">
-              <figcaption>Wordle Kombat, the mode Inkspring hides behind the Konami code.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">The arcade was loud, but the crowd around the <em>Mortal Kombat</em> cabinet was quiet. Two players, a dozen kids watching over their shoulders, and a match that came down to the last round. Then the screen dimmed, a deep voice said “Finish him!” and the winner had a second or two to remember the motion. Back, forward, high punch? Close or a step away? If he got it right, the crowd made a sound you don’t hear anywhere else. If he got it wrong, the loser just fell over, and the crowd groaned like the home team had missed a free throw.</p>
-              <p class="jump"><a href="features/mortal-kombat/">Continued in the Weekend Feature<span class="visually-hidden">: Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed Them</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="deathmatch" hidden>
-          <header class="section-head">
-            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
-            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
-            <h2 class="hed hed-lg"><a href="features/deathmatch/">Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its&nbsp;Name</a></h2>
-            <p class="deck">Four people in an office, a month before release, playing a shooter against each other. The word they made up stuck. Inkspring’s Deathmatch borrows the keycards, the doors and the marine.</p>
-          </header>
-          <div class="feature-lead sec-m">
-            <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/inkspring/title.png" width="480" height="432" alt="Inkspring’s title screen." loading="lazy">
-              <figcaption>Inkspring, where the word game has a Deathmatch.</figcaption>
-            </figure>
-            <div class="copy">
-              <p class="dropcap">The cable went from the back of one computer, across the hall carpet, under a door and into the back of another. Somebody’s dad had a null-modem cable from work, or somebody’s school had a lab full of networked PCs and a lenient teacher. You picked a map, you both loaded in, and for the first time in your life the thing hunting you through the dark wasn’t a program. It was your friend, in the next room, and you could hear him laughing through the wall.</p>
-              <p class="jump"><a href="features/deathmatch/">Continued in the Weekend Feature<span class="visually-hidden">: Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its Name</span></a></p>
-              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature-story" data-feature="color-blind" hidden>
+        <div class="feature-story" data-feature="color-blind" data-index="Color blindness and playing in gray" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
@@ -540,7 +371,7 @@
           </header>
           <div class="feature-lead sec-c">
             <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/prism/colors-board.png" width="160" height="144" alt="A Prism Sudoku board in its original nine colors." loading="lazy">
+              <img class="px" src="assets/prism/colors-board.png" width="160" height="144" alt="A Prism Sudoku board in its original nine colors." loading="lazy" decoding="async">
               <figcaption>Prism Sudoku in its original colors, one of six ways to show the pieces.</figcaption>
             </figure>
             <div class="copy">
@@ -550,7 +381,140 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="connections" hidden>
+        <div class="feature-story" data-feature="mahjong" data-index="Mahjong solitaire, from PLATO to Prism" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
+            <h2 class="hed hed-lg"><a href="features/mahjong/">The Dragon at the End of the Turtle: Mahjong Solitaire, From PLATO to Prism&nbsp;Sudoku</a></h2>
+            <p class="deck">A paralyzed Stanford gymnast built the first mahjong solitaire one tap at a time with a mouth stick. It went on to Activision, Windows and the Game Boy, and now it’s a minigame in Prism Sudoku.</p>
+          </header>
+          <div class="feature-lead sec-c">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/minis/mahjong.png" width="160" height="144" alt="Prism Sudoku&#x27;s Mahjong minigame: thirty-six colored tiles stacked in three layers." loading="lazy" decoding="async">
+              <figcaption>Prism Sudoku’s Mahjong: thirty-six tiles, three layers, one clock.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">If you ever won a game of <em>Mah-Jongg</em> on a PLATO terminal in the early 1980s, the screen went dark and then, line by line over about twelve seconds, a dragon drew itself in glowing orange. Bug eyes, a long tongue, claws, a back that arched across the screen, with <em>CONGRATULATIONS!</em> above it and <em>YOU WIN!</em> below. Most players saw it rarely. Getting there could take an hour, and the last thirty tiles had a way of refusing to match.</p>
+              <p class="jump"><a href="features/mahjong/">Continued in the Weekend Feature<span class="visually-hidden">: The Dragon at the End of the Turtle: Mahjong Solitaire, From PLATO to Prism Sudoku</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="skifree" data-index="SkiFree and the slope inside Prism" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
+            <h2 class="hed hed-lg"><a href="features/skifree/">Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism&nbsp;Sudoku</a></h2>
+            <p class="deck">A Microsoft programmer remade his college ski game to learn Windows, and a manager saw it over his shoulder. Thirty-five years later the monster still wins. Prism Ski is our letter to it.</p>
+          </header>
+          <div class="feature-lead sec-c">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/prism/insane-prism-ski.gif" width="320" height="288" alt="Prism Ski. A skier in red heads down a snowy slope between pine trees." loading="lazy" decoding="async">
+              <figcaption>Prism Ski, the slope that opens when an Insane grid goes wrong.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">Everyone who played it remembers the same thing. You are a little skier weaving between pine trees, stumps and, for some reason, dogs, on a white slope that never ends. The counter in the corner climbs: 1,500 meters, 1,800, 1,950. You pass 2,000. And from the top of the screen comes something large, white and hairy, running on two legs, faster than you. There is no music. There is no warning. It catches you, picks you up, and eats you, with a little gulping animation, while you sit at the family computer with your mouth open.</p>
+              <p class="jump"><a href="features/skifree/">Continued in the Weekend Feature<span class="visually-hidden">: Past 2,000 Meters: SkiFree, the Yeti and the Slope Inside Prism Sudoku</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="bomberman" data-index="Bomberman and Prism’s box bombs" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
+            <h2 class="hed hed-lg"><a href="features/bomberman/">One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism&nbsp;Sudoku</a></h2>
+            <p class="deck">A compiler demo from 1980 became the game every link cable was bought for. In Prism Sudoku’s link mode, a finished box drops a bomb that blasts a row and a column of your rival’s grid.</p>
+          </header>
+          <div class="feature-lead sec-c">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/prism/colors-board.png" width="160" height="144" alt="A Prism Sudoku board of colored tiles." loading="lazy" decoding="async">
+              <figcaption>In Prism Sudoku’s Link Time Attack, every finished box sends a bomb to the other board.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">There is a specific sound a Game Boy link cable makes when you plug it in, a small, satisfying click, and for a lot of us the first game we ever heard it for was a Bomberman. Two gray bricks, one cord, two kids on a car seat or a bedroom floor, each staring at their own little green maze and trying to trap the other one with a bomb. Nobody ever forgets who won.</p>
+              <p class="jump"><a href="features/bomberman/">Continued in the Weekend Feature<span class="visually-hidden">: One Cable, Two Bombers: Bomberman on Every Handheld, and the Cross of Fire in Prism Sudoku</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="sudoku" data-index="Sudoku, from Number Place to nine colors" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
+            <h2 class="hed hed-lg"><a href="features/sudoku/">The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine&nbsp;Colors</a></h2>
+            <p class="deck">A retired architect invented it, a Tokyo publisher named it and a judge in a bookshop sold it to the world’s newspapers. Prism Sudoku swaps its digits for ink.</p>
+          </header>
+          <div class="feature-lead sec-c">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/prism/sane.gif" width="320" height="288" alt="A Prism Sudoku board of colored tiles. The game rejects a duplicate, then the player places the last pieces to finish the puzzle." loading="lazy" decoding="async">
+              <figcaption>Prism Sudoku in Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">On November 12, 2004, readers of <em>The Times</em> of London opened their paper to a square of eighty-one boxes, a few of them holding digits. The next day the paper printed its first letter about it. Ian Payn of Brentford wrote in to complain that the puzzle had made him miss his stop on the Tube. Within a year the thing was on front pages, on television and in nearly every newspaper in Britain. Within two, it was in nearly every newspaper in America.</p>
+              <p class="jump"><a href="features/sudoku/">Continued in the Weekend Feature<span class="visually-hidden">: The Digits Must Be Single: How Sudoku Went From Indiana to Tokyo to Nine Colors</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="nba-jam-secrets" data-index="NBA Jam’s secrets and Inkspring" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
+            <h2 class="hed hed-lg"><a href="features/nba-jam-secrets/">ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret&nbsp;Players</a></h2>
+            <p class="deck">No fouls, a button for running faster, a ball that caught fire and a President hiding behind three initials. Inkspring borrowed all of it for a word game.</p>
+          </header>
+          <div class="feature-lead sec-m">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/inkspring/streak.gif" width="480" height="432" alt="Inkspring. Three scoring guesses in a row and the panel reads “He’s heating up!”" loading="lazy" decoding="async">
+              <figcaption>Inkspring, heating up on the third scoring guess in a row.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">Every school had one kid who knew the codes. Not a cheat sheet, not a magazine, just a kid, usually somebody’s older cousin, who leaned over your shoulder at the initials screen and said, “Put in ARK. Now hold Start. Now press A.” And then you were playing basketball as the President of the United States.</p>
+              <p class="jump"><a href="features/nba-jam-secrets/">Continued in the Weekend Feature<span class="visually-hidden">: ARK, Hold Start, Press A: NBA Jam’s Turbo, Shoves, Fire and Secret Players</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="mortal-kombat" data-index="Mortal Kombat and Wordle Kombat" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
+            <h2 class="hed hed-lg"><a href="features/mortal-kombat/">Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed&nbsp;Them</a></h2>
+            <p class="deck">A combat game made in a year, a K written over a C, and a generation of kids trading commands they couldn’t check. Inkspring’s hidden mode is Wordle Kombat.</p>
+          </header>
+          <div class="feature-lead sec-m">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/inkspring/kombat.gif" width="320" height="288" alt="Wordle Kombat. A marine’s face watches the health counter as guesses go up on the board." loading="lazy" decoding="async">
+              <figcaption>Wordle Kombat, the mode Inkspring hides behind the Konami code.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">The arcade was loud, but the crowd around the <em>Mortal Kombat</em> cabinet was quiet. Two players, a dozen kids watching over their shoulders, and a match that came down to the last round. Then the screen dimmed, a deep voice said “Finish him!” and the winner had a second or two to remember the motion. Back, forward, high punch? Close or a step away? If he got it right, the crowd made a sound you don’t hear anywhere else. If he got it wrong, the loser just fell over, and the crowd groaned like the home team had missed a free throw.</p>
+              <p class="jump"><a href="features/mortal-kombat/">Continued in the Weekend Feature<span class="visually-hidden">: Finish Him: Mortal Kombat’s Fatalities, Rumors and Kodes, and the Word Game That Borrowed Them</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="deathmatch" data-index="Doom, Quake and Inkspring’s Deathmatch" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
+            <h2 class="hed hed-lg"><a href="features/deathmatch/">Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its&nbsp;Name</a></h2>
+            <p class="deck">Four people in an office, a month before release, playing a shooter against each other. The word they made up stuck. Inkspring’s Deathmatch borrows the keycards, the doors and the marine.</p>
+          </header>
+          <div class="feature-lead sec-m">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/inkspring/title.png" width="480" height="432" alt="Inkspring’s title screen." loading="lazy" decoding="async">
+              <figcaption>Inkspring, where the word game has a Deathmatch.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">The cable went from the back of one computer, across the hall carpet, under a door and into the back of another. Somebody’s dad had a null-modem cable from work, or somebody’s school had a lab full of networked PCs and a lenient teacher. You picked a map, you both loaded in, and for the first time in your life the thing hunting you through the dark wasn’t a program. It was your friend, in the next room, and you could hear him laughing through the wall.</p>
+              <p class="jump"><a href="features/deathmatch/">Continued in the Weekend Feature<span class="visually-hidden">: Fragged Over a Null Modem: Doom, Quake and the Night Deathmatch Got Its Name</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="connections" data-index="Connections and Only Connect" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/inkspring/">Inkspring</a></p>
@@ -559,7 +523,7 @@
           </header>
           <div class="feature-lead sec-m">
             <figure class="feature-fig" style="--ar:1.333">
-              <img class="art" src="assets/features/connections/grid.png" width="960" height="720" alt="A four-by-four grid of sixteen words: Tide, Laser, Sweep, Mahjong, Orb, Ember, Sheet, Block Run, Starter, Minesweeper, Rocket, Break, Free Cell, Slate, Dawn, Shotgun." loading="lazy">
+              <img class="art" src="assets/features/connections/grid.800.webp" width="960" height="720" alt="A four-by-four grid of sixteen words: Tide, Laser, Sweep, Mahjong, Orb, Ember, Sheet, Block Run, Starter, Minesweeper, Rocket, Break, Free Cell, Slate, Dawn, Shotgun." loading="lazy" decoding="async">
               <figcaption>Our own wall. Find four groups of four. The answer is in the article.</figcaption>
             </figure>
             <div class="copy">
@@ -569,7 +533,45 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="sunday-paper" hidden>
+        <div class="feature-story" data-feature="spelling-bee" data-index="The Spelling Bee and Honey Tilt" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/honey-tilt/">Honey Tilt</a></p>
+            <h2 class="hed hed-lg"><a href="features/spelling-bee/">Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball&nbsp;Table</a></h2>
+            <p class="deck">A word for neighbors helping neighbors became a contest, a British newspaper puzzle became a honeycomb, and millions of people now start the day hunting the pangram. Honey Tilt makes you hit the letters.</p>
+          </header>
+          <div class="feature-lead sec-y">
+            <figure class="feature-fig" style="--ar:1.111">
+              <img class="px" src="assets/honey-tilt/bank-shot.gif" width="480" height="432" alt="A Honey Tilt table. The ball hits the B, A and L bumpers, then a shot into the red BANK cup scores the word BALL." loading="lazy" decoding="async">
+              <figcaption>Honey Tilt banks BALL, one bumper at a time.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">Every morning a lot of people wake up, reach for a phone and look at seven letters in a honeycomb. One sits in the middle, gold. The rule is simple: make words of four letters or more, always using the middle one. The game is not. By lunch they’re stuck on “Amazing,” two words short of “Genius,” sure that there’s one more pangram in there somewhere. Somebody in the family group chat has already reached Queen Bee and won’t stop mentioning it.</p>
+              <p class="jump"><a href="features/spelling-bee/">Continued in the Weekend Feature<span class="visually-hidden">: Seven Letters, One Gold: The Spelling Bee, and the Honeycomb We Put on a Pinball Table</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="pinball" data-index="Pinball on small screens, and Honey Tilt" hidden>
+          <header class="section-head">
+            <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
+            <p class="feature-game">This week: <a href="games/honey-tilt/">Honey Tilt</a></p>
+            <h2 class="hed hed-lg"><a href="features/pinball/">Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a&nbsp;Pocket</a></h2>
+            <p class="deck">A Game Boy table where the alligator eats your ball, a Sonic game where Sonic is the ball, and a pinball machine Microsoft asked for instead of a shooter. Honey Tilt turns pinball’s oldest foul into its best move.</p>
+          </header>
+          <div class="feature-lead sec-y">
+            <figure class="feature-fig" style="--ar:1.333">
+              <img class="art" src="assets/honey-tilt/cover-art.800.webp" width="960" height="720" alt="Honey Tilt cover art." loading="lazy" decoding="async">
+              <figcaption>Honey Tilt, a word game on a pinball table.</figcaption>
+            </figure>
+            <div class="copy">
+              <p class="dropcap">For a lot of us, the first pinball machine we ever played lived inside a beige computer. You found it under Start, then Programs, then Games: <em>3D Pinball for Windows – Space Cadet</em>. It was there on the family PC and on the computer at the office, in the computer lab at school, waiting for whoever had five minutes. You launched the ball, worked the flippers from the keyboard, and tried to climb from Cadet to Ensign before the bell. And sooner or later everyone learned you could bump the table, and what happened when you bumped it too hard.</p>
+              <p class="jump"><a href="features/pinball/">Continued in the Weekend Feature<span class="visually-hidden">: Don’t Tilt: Alligators, a Hedgehog and Space Cadet, the Pinball Tables That Fit in a Pocket</span></a></p>
+              <p class="fa-more"><a href="features/">All the Weekend Features</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-story" data-feature="sunday-paper" data-index="The Sunday paper, its funnies and its puzzles" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
@@ -578,7 +580,7 @@
           </header>
           <div class="feature-lead sec-c">
             <figure class="feature-fig" style="--ar:5.438">
-              <img class="art" src="assets/features/sunday-paper/nameplate.png" width="2088" height="384" alt="The top of this paper’s front page: Weekend Edition, the ear reading All the Games That Fit in Your Pocket, and The Color Pages nameplate with Color printed in cyan, magenta and yellow." loading="lazy">
+              <img class="art" src="assets/features/sunday-paper/nameplate.800.webp" width="2088" height="384" alt="The top of this paper’s front page: Weekend Edition, the ear reading All the Games That Fit in Your Pocket, and The Color Pages nameplate with Color printed in cyan, magenta and yellow." loading="lazy" decoding="async">
               <figcaption>Our own nameplate. The Weekend Edition, in process inks.</figcaption>
             </figure>
             <div class="copy">
@@ -588,7 +590,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="crosswords" hidden>
+        <div class="feature-story" data-feature="crosswords" data-index="Crosswords and Cypher Grid Zero" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/cypher-grid-zero/">Cypher Grid Zero</a></p>
@@ -597,7 +599,7 @@
           </header>
           <div class="feature-lead sec-k">
             <figure class="feature-fig" style="--ar:1.333">
-              <img class="art" src="assets/cypher-grid-zero/cover-art.jpg" width="960" height="720" alt="Cypher Grid Zero cover art: a helmeted soldier pushes a stone marked R into a crossword laid across a quarry, under a watchtower and an orange moon." loading="lazy">
+              <img class="art" src="assets/cypher-grid-zero/cover-art.800.webp" width="960" height="720" alt="Cypher Grid Zero cover art: a helmeted soldier pushes a stone marked R into a crossword laid across a quarry, under a watchtower and an orange moon." loading="lazy" decoding="async">
               <figcaption>Cypher Grid Zero, the tactical crossword still in the works.</figcaption>
             </figure>
             <div class="copy">
@@ -607,7 +609,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="sokoban" hidden>
+        <div class="feature-story" data-feature="sokoban" data-index="Sokoban, Chip’s Challenge and Cypher Grid Zero" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/cypher-grid-zero/">Cypher Grid Zero</a></p>
@@ -616,7 +618,7 @@
           </header>
           <div class="feature-lead sec-k">
             <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/cypher-grid-zero/title.png" width="320" height="288" alt="The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action." loading="lazy">
+              <img class="px" src="assets/cypher-grid-zero/title.png" width="320" height="288" alt="The Cypher Grid Zero title screen. A helmeted soldier looks out over a watchtower under a crescent moon. The tagline reads Tactical Crossword Action." loading="lazy" decoding="async">
               <figcaption>Cypher Grid Zero, where the boxes have letters on them.</figcaption>
             </figure>
             <div class="copy">
@@ -626,7 +628,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="metal-gear" hidden>
+        <div class="feature-story" data-feature="metal-gear" data-index="Metal Gear, Ghost Babel and Cypher Grid Zero" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/cypher-grid-zero/">Cypher Grid Zero</a></p>
@@ -635,7 +637,7 @@
           </header>
           <div class="feature-lead sec-k">
             <figure class="feature-fig" style="--ar:1.111">
-              <img class="px" src="assets/cypher-grid-zero/basalt-quarry.png" width="320" height="288" alt="Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby." loading="lazy">
+              <img class="px" src="assets/cypher-grid-zero/basalt-quarry.png" width="320" height="288" alt="Cypher Grid Zero in Basalt Quarry. A helmeted scout stands beside a crossword of letter stones while a sentry with a question mark over his head patrols nearby." loading="lazy" decoding="async">
               <figcaption>A sentry on patrol in Basalt Quarry. The scout has a stone to push.</figcaption>
             </figure>
             <div class="copy">
@@ -645,7 +647,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="mole-mania" hidden>
+        <div class="feature-story" data-feature="mole-mania" data-index="Mole Mania, Miyamoto, Cypher Grid Zero and Excitebird" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/excitebird/">Excitebird</a></p>
@@ -654,7 +656,7 @@
           </header>
           <div class="feature-lead sec-i">
             <figure class="feature-fig" style="--ar:1.500">
-              <img class="art" src="assets/features/mole-mania/miyamoto.jpg" width="1200" height="800" alt="A watercolor-and-ink caricature of Shigeru Miyamoto, smiling broadly, kneeling in a cabbage garden as a cartoon mole pops out of a hole in the dirt and waves at him." loading="lazy">
+              <img class="art" src="assets/features/mole-mania/miyamoto.800.webp" width="1200" height="800" alt="A watercolor-and-ink caricature of Shigeru Miyamoto, smiling broadly, kneeling in a cabbage garden as a cartoon mole pops out of a hole in the dirt and waves at him." loading="lazy" decoding="async">
               <figcaption>Shigeru Miyamoto meets a mole in a cabbage patch. An illustration made for this paper.</figcaption>
             </figure>
             <div class="copy">
@@ -664,7 +666,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="yokoi" hidden>
+        <div class="feature-story" data-feature="yokoi" data-index="Gunpei Yokoi, the Lefty RX and Lefty Taxi" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/lefty-taxi/">Lefty Taxi</a></p>
@@ -673,7 +675,7 @@
           </header>
           <div class="feature-lead sec-o">
             <figure class="feature-fig" style="--ar:1.500">
-              <img class="art" src="assets/lefty-taxi/cover-art.jpg" width="960" height="640" alt="Lefty Taxi cover art: a red sports-car taxi skids through a left turn by the harbor at sunset while a woman waves from outside a record shop." loading="lazy">
+              <img class="art" src="assets/lefty-taxi/cover-art.800.webp" width="960" height="640" alt="Lefty Taxi cover art: a red sports-car taxi skids through a left turn by the harbor at sunset while a woman waves from outside a record shop." loading="lazy" decoding="async">
               <figcaption>Lefty Taxi, the one-button cab still in the works.</figcaption>
             </figure>
             <div class="copy">
@@ -683,7 +685,7 @@
             </div>
           </div>
         </div>
-        <div class="feature-story" data-feature="nonograms" hidden>
+        <div class="feature-story" data-feature="nonograms" data-index="Nonograms, Picross and Prism Sudoku" hidden>
           <header class="section-head">
             <p class="section-label">The Weekend Feature <span class="folio">Page B1</span></p>
             <p class="feature-game">This week: <a href="games/prism/">Prism Sudoku</a></p>
@@ -692,7 +694,7 @@
           </header>
           <div class="feature-lead sec-c">
             <figure class="feature-fig" style="--ar:0.744">
-              <img class="art" src="assets/features/nonograms/puzzle.png" width="710" height="954" alt="An empty nonogram grid, 11 squares wide and 15 tall, with number clues above each column and beside each row." loading="lazy">
+              <img class="art" src="assets/features/nonograms/puzzle.png" width="710" height="954" alt="An empty nonogram grid, 11 squares wide and 15 tall, with number clues above each column and beside each row." loading="lazy" decoding="async">
               <figcaption>A nonogram made for this paper. The answer is inside.</figcaption>
             </figure>
             <div class="copy">
@@ -748,37 +750,37 @@
             <ol class="shelf-boxes">
             <li class="shelf-slot" style="--box:#00aeef">
               <button type="button" class="shelf-box" data-box="prism" aria-pressed="false" aria-controls="contents-prism" aria-label="Prism Sudoku box art">
-                <span class="carton"><span class="face f-front"><img src="web-spin/assets/prism-sudoku/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/front-gloss.png?v=8a1c7c13f4)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/front-gloss.png?v=8a1c7c13f4)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/prism-sudoku/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/back-gloss.png?v=6c7eea5033)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/back-gloss.png?v=6c7eea5033)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/prism-sudoku/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/spine-left-gloss.png?v=f7d84781b1)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/spine-left-gloss.png?v=f7d84781b1)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/prism-sudoku/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/prism-sudoku/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/top-gloss.png?v=d5348a27b8)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/top-gloss.png?v=d5348a27b8)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/prism-sudoku/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="web-spin/assets/prism-sudoku/front.96.webp" data-full="web-spin/assets/prism-sudoku/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/front-gloss.png?v=8a1c7c13f4)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/front-gloss.png?v=8a1c7c13f4)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/prism-sudoku/back.96.webp" data-full="web-spin/assets/prism-sudoku/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/back-gloss.png?v=6c7eea5033)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/back-gloss.png?v=6c7eea5033)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/prism-sudoku/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/spine-left-gloss.png?v=f7d84781b1)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/spine-left-gloss.png?v=f7d84781b1)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/prism-sudoku/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/prism-sudoku/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/prism-sudoku/top-gloss.png?v=d5348a27b8)"></i><i class="gloss" style="--gloss:url(web-spin/assets/prism-sudoku/top-gloss.png?v=d5348a27b8)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/prism-sudoku/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#ec008c">
               <button type="button" class="shelf-box" data-box="inkspring" aria-pressed="false" aria-controls="contents-inkspring" aria-label="Inkspring box art">
-                <span class="carton"><span class="face f-front"><img src="web-spin/assets/inkspring/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/front-gloss.png?v=d6bdc69a0b)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/front-gloss.png?v=d6bdc69a0b)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/inkspring/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/back-gloss.png?v=269b054d61)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/back-gloss.png?v=269b054d61)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/inkspring/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/inkspring/spine-left-gloss.png?v=aa24544698)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/spine-left-gloss.png?v=aa24544698)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/inkspring/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/inkspring/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/top-gloss.png?v=4809d5ad45)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/top-gloss.png?v=4809d5ad45)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/inkspring/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="web-spin/assets/inkspring/front.96.webp" data-full="web-spin/assets/inkspring/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/front-gloss.png?v=d6bdc69a0b)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/front-gloss.png?v=d6bdc69a0b)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/inkspring/back.96.webp" data-full="web-spin/assets/inkspring/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/back-gloss.png?v=269b054d61)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/back-gloss.png?v=269b054d61)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/inkspring/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/inkspring/spine-left-gloss.png?v=aa24544698)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/spine-left-gloss.png?v=aa24544698)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/inkspring/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/inkspring/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/inkspring/top-gloss.png?v=4809d5ad45)"></i><i class="gloss" style="--gloss:url(web-spin/assets/inkspring/top-gloss.png?v=4809d5ad45)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/inkspring/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#ffe600">
               <button type="button" class="shelf-box" data-box="honey-tilt" aria-pressed="false" aria-controls="contents-honey-tilt" aria-label="Honey Tilt box art">
-                <span class="carton"><span class="face f-front"><img src="web-spin/assets/honey-tilt/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/front-gloss.png?v=8b0b6b08e2)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/front-gloss.png?v=8b0b6b08e2)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/honey-tilt/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/back-gloss.png?v=34503aaea2)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/back-gloss.png?v=34503aaea2)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/honey-tilt/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/spine-left-gloss.png?v=6c9192fab1)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/spine-left-gloss.png?v=6c9192fab1)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/honey-tilt/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/honey-tilt/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/top-gloss.png?v=89b73739fd)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/top-gloss.png?v=89b73739fd)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/honey-tilt/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="web-spin/assets/honey-tilt/front.96.webp" data-full="web-spin/assets/honey-tilt/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/front-gloss.png?v=8b0b6b08e2)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/front-gloss.png?v=8b0b6b08e2)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/honey-tilt/back.96.webp" data-full="web-spin/assets/honey-tilt/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/back-gloss.png?v=34503aaea2)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/back-gloss.png?v=34503aaea2)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/honey-tilt/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/spine-left-gloss.png?v=6c9192fab1)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/spine-left-gloss.png?v=6c9192fab1)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/honey-tilt/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/honey-tilt/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/honey-tilt/top-gloss.png?v=89b73739fd)"></i><i class="gloss" style="--gloss:url(web-spin/assets/honey-tilt/top-gloss.png?v=89b73739fd)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/honey-tilt/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#161616">
               <button type="button" class="shelf-box" data-box="cypher-grid-zero" aria-pressed="false" aria-controls="contents-cypher-grid-zero" aria-label="Cypher Grid Zero box art">
-                <span class="carton"><span class="face f-front"><img src="web-spin/assets/cypher-grid-zero/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/front-gloss.png?v=7601eed58b)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/front-gloss.png?v=7601eed58b)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/cypher-grid-zero/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/back-gloss.png?v=027b119f22)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/back-gloss.png?v=027b119f22)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/cypher-grid-zero/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/spine-left-gloss.png?v=ea9bbd5c6f)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/spine-left-gloss.png?v=ea9bbd5c6f)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/cypher-grid-zero/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/cypher-grid-zero/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/top-gloss.png?v=6d474d2c11)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/top-gloss.png?v=6d474d2c11)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/cypher-grid-zero/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="web-spin/assets/cypher-grid-zero/front.96.webp" data-full="web-spin/assets/cypher-grid-zero/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/front-gloss.png?v=7601eed58b)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/front-gloss.png?v=7601eed58b)"></i><i class="shade"></i></span><span class="face f-back"><img src="web-spin/assets/cypher-grid-zero/back.96.webp" data-full="web-spin/assets/cypher-grid-zero/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/back-gloss.png?v=027b119f22)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/back-gloss.png?v=027b119f22)"></i><i class="shade"></i></span><span class="face f-left"><img src="web-spin/assets/cypher-grid-zero/spine-left.webp" alt=""><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/spine-left-gloss.png?v=ea9bbd5c6f)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/spine-left-gloss.png?v=ea9bbd5c6f)"></i><i class="shade"></i></span><span class="face f-right"><img src="web-spin/assets/cypher-grid-zero/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="web-spin/assets/cypher-grid-zero/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(web-spin/assets/cypher-grid-zero/top-gloss.png?v=6d474d2c11)"></i><i class="gloss" style="--gloss:url(web-spin/assets/cypher-grid-zero/top-gloss.png?v=6d474d2c11)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="web-spin/assets/cypher-grid-zero/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#2e3192">
               <button type="button" class="shelf-box" data-box="excitebird" aria-pressed="false" aria-controls="contents-excitebird" aria-label="Excitebird box art">
-                <span class="carton"><span class="face f-front"><img src="special-features/assets/excitebird/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/front-gloss.png?v=9ae574905f)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/front-gloss.png?v=9ae574905f)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/excitebird/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/back-gloss.png?v=5ff869115f)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/back-gloss.png?v=5ff869115f)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/excitebird/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/excitebird/spine-left-gloss.png?v=1d33189407)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/spine-left-gloss.png?v=1d33189407)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/excitebird/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/excitebird/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/top-gloss.png?v=380feb92ac)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/top-gloss.png?v=380feb92ac)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/excitebird/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="special-features/assets/excitebird/front.96.webp" data-full="special-features/assets/excitebird/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/front-gloss.png?v=9ae574905f)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/front-gloss.png?v=9ae574905f)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/excitebird/back.96.webp" data-full="special-features/assets/excitebird/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/back-gloss.png?v=5ff869115f)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/back-gloss.png?v=5ff869115f)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/excitebird/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/excitebird/spine-left-gloss.png?v=1d33189407)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/spine-left-gloss.png?v=1d33189407)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/excitebird/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/excitebird/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/excitebird/top-gloss.png?v=380feb92ac)"></i><i class="gloss" style="--gloss:url(special-features/assets/excitebird/top-gloss.png?v=380feb92ac)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/excitebird/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#f7941d">
               <button type="button" class="shelf-box" data-box="lefty-taxi" aria-pressed="false" aria-controls="contents-lefty-taxi" aria-label="Lefty Taxi box art">
-                <span class="carton"><span class="face f-front"><img src="special-features/assets/lefty-taxi-blue-rx/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/front-gloss.png?v=06cacdbdda)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/front-gloss.png?v=06cacdbdda)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/lefty-taxi-blue-rx/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/back-gloss.png?v=37cd059252)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/back-gloss.png?v=37cd059252)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/lefty-taxi-blue-rx/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/spine-left-gloss.png?v=22a8296ead)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/spine-left-gloss.png?v=22a8296ead)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/lefty-taxi-blue-rx/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/lefty-taxi-blue-rx/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/top-gloss.png?v=aabac94757)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/top-gloss.png?v=aabac94757)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/lefty-taxi-blue-rx/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="special-features/assets/lefty-taxi-blue-rx/front.96.webp" data-full="special-features/assets/lefty-taxi-blue-rx/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/front-gloss.png?v=06cacdbdda)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/front-gloss.png?v=06cacdbdda)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/lefty-taxi-blue-rx/back.96.webp" data-full="special-features/assets/lefty-taxi-blue-rx/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/back-gloss.png?v=37cd059252)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/back-gloss.png?v=37cd059252)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/lefty-taxi-blue-rx/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/spine-left-gloss.png?v=22a8296ead)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/spine-left-gloss.png?v=22a8296ead)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/lefty-taxi-blue-rx/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/lefty-taxi-blue-rx/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/top-gloss.png?v=aabac94757)"></i><i class="gloss" style="--gloss:url(special-features/assets/lefty-taxi-blue-rx/top-gloss.png?v=aabac94757)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/lefty-taxi-blue-rx/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             <li class="shelf-slot" style="--box:#244d41">
               <button type="button" class="shelf-box" data-box="air-and-fir" aria-pressed="false" aria-controls="contents-air-and-fir" aria-label="Air &amp; Fir box art">
-                <span class="carton"><span class="face f-front"><img src="special-features/assets/air-and-fir/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/front-gloss.png?v=dc5b83f105)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/front-gloss.png?v=dc5b83f105)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/air-and-fir/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/back-gloss.png?v=48bc647726)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/back-gloss.png?v=48bc647726)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/air-and-fir/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/spine-left-gloss.png?v=1be5a58f82)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/spine-left-gloss.png?v=1be5a58f82)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/air-and-fir/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/air-and-fir/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/top-gloss.png?v=6ced79fc15)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/top-gloss.png?v=6ced79fc15)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/air-and-fir/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
+                <span class="carton"><span class="face f-front"><img src="special-features/assets/air-and-fir/front.96.webp" data-full="special-features/assets/air-and-fir/front.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/front-gloss.png?v=dc5b83f105)"></i><i class="dots"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/front-gloss.png?v=dc5b83f105)"></i><i class="shade"></i></span><span class="face f-back"><img src="special-features/assets/air-and-fir/back.96.webp" data-full="special-features/assets/air-and-fir/back.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/back-gloss.png?v=48bc647726)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/back-gloss.png?v=48bc647726)"></i><i class="shade"></i></span><span class="face f-left"><img src="special-features/assets/air-and-fir/spine-left.webp" alt=""><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/spine-left-gloss.png?v=1be5a58f82)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/spine-left-gloss.png?v=1be5a58f82)"></i><i class="shade"></i></span><span class="face f-right"><img src="special-features/assets/air-and-fir/spine-right.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span><span class="face f-top"><img src="special-features/assets/air-and-fir/top.webp" alt="" loading="lazy"><i class="matte" style="--gloss:url(special-features/assets/air-and-fir/top-gloss.png?v=6ced79fc15)"></i><i class="gloss" style="--gloss:url(special-features/assets/air-and-fir/top-gloss.png?v=6ced79fc15)"></i><i class="shade"></i></span><span class="face f-bottom"><img src="special-features/assets/air-and-fir/bottom.webp" alt="" loading="lazy"><i class="matte"></i><i class="shade"></i></span></span>
               </button>
             </li>
             </ol>
@@ -900,13 +902,13 @@
         <p>These games don’t depend on color alone. Grayscale suits the paper too. This paper has a black-and-white edition. The switch is at the top of the page.</p>
         <ul class="foot-access-list">
           <li>
-            <span class="foot-access-thumb"><img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy"></span>
+            <span class="foot-access-thumb"><img class="px" src="assets/prism/grayscale.png" width="160" height="144" alt="A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol." loading="lazy" decoding="async"></span>
             <p><a href="games/prism/">Prism Sudoku</a>
               <span><b>Grayscale.</b> Nine black-and-white symbols. Every display works in both modes and difficulties.</span>
               <span><b>Color-blind.</b> Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.</span></p>
           </li>
           <li>
-            <span class="foot-access-thumb"><img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy"></span>
+            <span class="foot-access-thumb"><img class="px" src="assets/inkspring/black-and-white.png" width="320" height="288" alt="An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter." loading="lazy" decoding="async"></span>
             <p><a href="games/inkspring/">Inkspring</a>
               <span><b>Grayscale.</b> Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape.</span>
               <span><b>Color-blind.</b> Every clue has its own shape as well as its color.</span></p>
@@ -917,6 +919,6 @@
     </footer>
   </div>
 
-  <script src="script.js?v=92c25e7083" defer></script>
+  <script src="script.js?v=08f5b3e263" defer></script>
 </body>
 </html>

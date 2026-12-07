@@ -8,12 +8,22 @@
     });
   }
 
-  // The Weekend Feature (B1) prints every story; show one at random on each load.
+  // The Weekend Feature (B1) prints every story; show one at random on each load, and name it in Inside.
   const stories = [...document.querySelectorAll("#feature .feature-story")];
   if (stories.length > 1) {
     const pick = stories[Math.floor(Math.random() * stories.length)];
     stories.forEach((story) => { story.hidden = story !== pick; });
+    const entry = document.querySelector('.index a[href="#feature"]');
+    if (entry && pick.dataset.index) entry.textContent = pick.dataset.index;
   }
+
+  // Inside starts folded on a phone, so the news comes first; it opens with a tap.
+  const fold = document.querySelector(".index-fold");
+  const wide = matchMedia("(min-width: 721px)");
+  const setFold = () => { if (fold) fold.open = wide.matches; };
+  setFold();
+  wide.addEventListener("change", setFold);
+  fold?.addEventListener("toggle", () => { if (wide.matches && !fold.open) fold.open = true; });
 
   // Section menus: one open at a time. Picking a link, clicking elsewhere, tabbing away or Escape closes them.
   const menus = [...document.querySelectorAll(".sections details.menu")];
@@ -251,7 +261,19 @@
       viewer?.then((v) => v?.turn(...arrows[event.key]));
     });
 
+    // Shelf boxes print their front and back from small copies; the full faces load when a box
+    // is about to come down (hover or focus) or comes down.
+    const fullFaces = (button) => button.querySelectorAll("img[data-full]").forEach((image) => {
+      image.src = image.dataset.full;
+      image.removeAttribute("data-full");
+    });
+    row.querySelectorAll(".shelf-box").forEach((button) => {
+      button.addEventListener("pointerenter", () => fullFaces(button), { once: true });
+      button.addEventListener("focus", () => fullFaces(button), { once: true });
+    });
+
     const takeDown = (button) => {
+      fullFaces(button);
       hideCart();
       putBack();
       fadeLamp(button, lampFor(button));
