@@ -801,7 +801,7 @@
     "index_line": "Five minigames to play right here",
     "text": [
       "Prism Sudoku hands out a minigame when an Insane grid goes wrong. Here they stand alone, with no Sudoku at stake.",
-      "Every mini opens at the goal three unfinished boxes would set and adds to it after each round you win. Your best run stays in this browser. The minis are played on this page only and aren’t offered as downloads."
+      "Every mini opens on its own title page with your best run. Press Start, and round one asks for the goal three unfinished boxes would set, then adds to it after each round you win. Your best run stays in this browser. The minis are played on this page only and aren’t offered as downloads."
     ],
     "from": "prism",
     "items": [
@@ -825,6 +825,14 @@
           [
             "Flag",
             "X"
+          ],
+          [
+            "Dig around a fully flagged digit",
+            "Z"
+          ],
+          [
+            "Start",
+            "Enter"
           ]
         ],
         "ending": "Dig up a mine and the run ends."
@@ -853,6 +861,10 @@
           [
             "Hard drop",
             "↑"
+          ],
+          [
+            "Start",
+            "Enter"
           ]
         ],
         "ending": "Let the stack reach the top and the run ends."
@@ -881,6 +893,10 @@
           [
             "Tricks on a ramp",
             "↑ ↓ ← →"
+          ],
+          [
+            "Start",
+            "Enter"
           ]
         ],
         "ending": "Hit a tree or another skier and the run ends."
@@ -905,6 +921,10 @@
           [
             "Send home",
             "X"
+          ],
+          [
+            "Start",
+            "Enter"
           ]
         ],
         "ending": "Run out the clock and the run ends."
@@ -929,6 +949,14 @@
           [
             "Drop the pick",
             "X"
+          ],
+          [
+            "Show a pair (costs 5 seconds)",
+            "Shift"
+          ],
+          [
+            "Start",
+            "Enter"
           ]
         ],
         "ending": "Run out the clock and the run ends."

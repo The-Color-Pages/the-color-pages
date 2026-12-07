@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rom": "game.gbc?v=f34f93973e",
+  "rom": "game.gbc?v=3dbe00faf8",
   "saveKey": "the-color-pages.mini.minesweeper.sram.v1",
   "project": {
     "name": "Minesweeper",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rom": "game.gbc?v=58e3e68ef8",
+  "rom": "game.gbc?v=eb3a812446",
   "saveKey": "the-color-pages.mini.block-run.sram.v1",
   "project": {
     "name": "Block Run",
