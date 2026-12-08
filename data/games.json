@@ -110,7 +110,12 @@
       "figure": {
         "src": "assets/inkspring/kombat.gif", "width": 320, "height": 288,
         "alt": "Wordle Kombat. A marine’s portrait beside the board takes damage after a guess with no matching letters, then heals.",
-        "caption": "Wordle Kombat. A guess with no matching letters costs a hit point."
+        "caption": "Wordle Kombat. A guess with no matching letters costs a hit point.",
+        "still": {
+          "src": "assets/inkspring/kombat-hit.png", "width": 320, "height": 288,
+          "alt": "Wordle Kombat. STORM sits gray on the top row with no letter matched, and the marine beside the board is down to 3 of 4 hit points while MAJOR is typed below.",
+          "caption": "Wordle Kombat. STORM matched nothing and cost the marine a hit point."
+        }
       },
       "keybox": {
         "title": "Reading the clues",
@@ -174,7 +179,12 @@
       "figure": {
         "src": "assets/honey-tilt/shuffle.gif", "width": 480, "height": 432,
         "alt": "In auto-catch, the player holds Select. The cabinet shakes, the six outer letters move to new bumpers and the next shot hits a letter in its new spot.",
-        "caption": "In auto-catch, hold Select to nudge. The outer six letters shuffle."
+        "caption": "In auto-catch, hold Select to nudge. The outer six letters shuffle.",
+        "still": {
+          "src": "assets/honey-tilt/shuffle-still.png", "width": 480, "height": 432,
+          "alt": "A Honey Tilt table after a nudge. The banner reads OUTER RING SHUFFLED and the six outer letters sit on new bumpers around the gold A.",
+          "caption": "After a nudge in auto-catch, the outer six letters sit on new bumpers."
+        }
       },
       "keybox": {
         "title": "On the scorecard",

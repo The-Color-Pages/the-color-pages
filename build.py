@@ -207,10 +207,30 @@ def pairs_with_plate(game):
     return not f.get("smooth") and f["src"] != game["plate"]["src"]
 
 
+ANIMATED = (".gif", ".mp4", ".webm")
+
+
+def is_clip(f):
+    return f["src"].lower().endswith(ANIMATED)
+
+
+def pane_figure(game):
+    """The right-hand pane. Greg, 2026-12-08: two clips never run side by side, since nobody can
+    follow both at once, unless they show the same thing before and after a change
+    (`"before_after": true` on the figure). Otherwise the second pane prints its `still`."""
+    p, f = game["plate"], game["figure"]
+    if not (is_clip(p) and is_clip(f)) or f.get("before_after"):
+        return f
+    if "still" not in f:
+        raise SystemExit(f"{game['slug']}: the plate and figure are both clips. Give the figure a "
+                         f"`still` (a frame as PNG) or mark it `before_after`.")
+    return {**f, **f["still"]}
+
+
 def plate_figure(game, label, root=""):
     """The story's plate. With a second capture it is one frame cut in half, left and right,
     captioned pane by pane, the way a newspaper runs two pictures in one slot."""
-    p, f = game["plate"], game["figure"]
+    p, f = game["plate"], pane_figure(game)
     frame = f"plate-frame{FRAME[game['ink']]}"
     if not pairs_with_plate(game):
         return f'''<figure class="plate">
