@@ -669,6 +669,30 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .feature-body .clips audio { width: 100%; height: 32px; }
 .feature-body .listing code { background: none; color: inherit; padding: 0; font-size: 1em; white-space: pre; }
 .feature-body .listing { margin: 0 0 1em; padding: 12px 14px; overflow-x: auto; background: #10111c; color: #f5efe0; border-radius: 4px; font-size: .8rem; line-height: 1.5; }
+/* Charts, the roadmap and the full-page advertisement (first used by Home for the Holidays). */
+.feature-body .chart { margin: 1.8em 0; padding: 12px 0 0; border-top: 1px solid var(--ink); }
+.feature-body .chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.feature-body .chart figcaption { margin-top: .5em; }
+@media (max-width: 640px) {
+  .feature-body .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .feature-body .chart-svg { min-width: 600px; }
+}
+.feature-body .chart-data { margin: .4em 0 .2em; font-family: var(--sans); font-size: .78rem; }
+.feature-body .chart-data summary { cursor: pointer; color: var(--ink-3); font-weight: 600; }
+.feature-body .chart-data table { border-collapse: collapse; margin: .5em 0; width: 100%; }
+.feature-body .chart-data th, .feature-body .chart-data td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px dotted var(--hair); }
+.feature-body .roadmap { list-style: none; margin: 1em 0 1.4em; padding: 0 0 0 22px; position: relative; }
+.feature-body .roadmap::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; border-left: 2px solid var(--g); }
+.feature-body .roadmap li { position: relative; margin: 0 0 .85em; font-size: .98rem; line-height: 1.5; }
+.feature-body .roadmap li::before { content: ""; position: absolute; left: -22px; top: .38em; width: 10px; height: 10px; border-radius: 50%; background: var(--g); border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--g); }
+.feature-body .roadmap li.rm-next::before { background: var(--paper); }
+.feature-body .roadmap li.rm-next:first-of-type, .feature-body .roadmap li.rm-done + li.rm-next { margin-top: 1.3em; }
+.feature-body .roadmap .rm-when { display: block; font-family: var(--sans); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); }
+.feature-body .roadmap .rm-next .rm-when { color: #b8322a; }
+.feature-body .feature-ad { width: min(calc(100vw - 32px), 880px); margin: 2.4em 0 2.4em 50%; transform: translateX(-50%); padding: 10px 0 0; border-top: 3px double var(--rule); border-bottom: 3px double var(--rule); }
+.feature-body .feature-ad img { width: 100%; height: auto; border: 0; }
+.feature-body .feature-ad .ad-slug, .feature-body .feature-ad .ad-foot { margin: 0 0 8px; font-family: var(--sans); font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .24em; color: var(--ink-3); text-align: center; }
+.feature-body .feature-ad .ad-foot { margin: 8px 0 10px; letter-spacing: .08em; }
 .feature-body .sources { margin-top: 2.2em; padding-top: .6em; border-top: 3px double var(--rule); }
 .feature-body .sources h2 { border: 0; margin-top: 0; padding-top: 0; font-size: 1.1rem; }
 .feature-body .sources li { font-size: .9rem; line-height: 1.45; margin-bottom: .5em; }

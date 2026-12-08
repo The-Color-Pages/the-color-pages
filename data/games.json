@@ -502,6 +502,21 @@
     "_stories": "Every Weekend Feature, newest or oldest first. B1 on the front always shows the one with the latest `date`: its headline, hero image (or `banner`, if given, a wide promotional image used instead) and first `lede` paragraphs (default 1), then a jump to features/<slug>/. The article itself lives in data/features/<slug>.html; `{root}` in it is the path back to the site root. Each story gets its own page.",
     "stories": [
       {
+        "slug": "home-for-the-holidays",
+        "date": "2026-12-07",
+        "game": "air-and-fir",
+        "kicker": "Love Letters",
+        "headline": "Home for the Holidays: Up the Hudson for a Fir, Home Before&nbsp;Dark",
+        "deck": "A love letter to New York at Christmas, the river road to the tree farms, and the air-cooled coupe with a fir on its roof. Plus the physics of a tree in the wind, and where Air &amp; Fir goes next.",
+        "byline": "From the Games Desk",
+        "index_line": "The tree on the Porsche, the Hudson and Air &amp; Fir",
+        "hero": {
+          "src": "assets/features/home-for-the-holidays/stoop.jpg", "width": 1200, "height": 800, "smooth": true,
+          "alt": "A line illustration in ink with red and green spot color: outside a brownstone, a woman on the door sill of a red fastback coupe pulls a strap over a fir on its roof rack while a friend on the stoop points and a dog in a sweater watches.",
+          "caption": "Loading up on the Upper East Side. An illustration made for this paper."
+        }
+      },
+      {
         "slug": "announcer",
         "date": "2026-12-06",
         "game": "inkspring",
