@@ -1,0 +1,62 @@
+/* The upper drape belongs to the nameplate, so the two masthead ears
+   can keep their usual width and the mobile layout can shed them. */
+.christmas-front .utility-mid { color: #345336; }
+.christmas-front .masthead { grid-template-columns: 1fr minmax(0, auto) 1fr; padding-top: 1px; }
+.holiday-flag {
+  width: clamp(320px, 51vw, 605px);
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+.holiday-garland {
+  position: relative;
+  width: 96%;
+  aspect-ratio: 8.1;
+  margin-bottom: 14px;
+  pointer-events: none;
+}
+.holiday-swag {
+  position: absolute;
+  width: 48.5%;
+  top: 6%;
+  transform-origin: center;
+}
+.holiday-swag:first-child { right: 52%; transform: rotate(-3deg); }
+.holiday-swag:nth-child(2) { left: 52%; transform: scaleX(-1) rotate(-3deg); }
+.holiday-wreath {
+  position: absolute;
+  width: 9.5%;
+  left: 50%;
+  top: -1%;
+  transform: translateX(-50%) rotate(-6deg);
+}
+.around-town.holiday-town { border-top: 0; padding-top: 0; margin-top: 15px; }
+.holiday-town #around-town-hed {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--ink);
+}
+.holiday-town #around-town-hed::after {
+  content: "";
+  width: 61px;
+  aspect-ratio: 787 / 860;
+  background: url("web/lamplighter.webp") center bottom / contain no-repeat;
+  margin-left: auto;
+  margin-bottom: -5px;
+}
+.holiday-coupe {
+  float: right;
+  width: clamp(82px, 8vw, 113px);
+  margin: 0 4px 3px 8px;
+}
+@media (max-width: 720px) {
+  .christmas-front .masthead { grid-template-columns: minmax(0, 1fr); padding-top: 1px; }
+  .holiday-flag { width: min(100%, 410px); margin: 0 auto; }
+  .holiday-garland { width: 94%; margin-bottom: 11px; }
+  .holiday-wreath { width: 10%; }
+  .front .around-town.holiday-town { padding-top: 0 !important; }
+  .holiday-town #around-town-hed::after { width: 52px; }
+}

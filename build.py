@@ -770,15 +770,19 @@ def around_town(games, root=""):
             else:
                 links = [f'<a href="{game_url(g, root)}">Read about it on {g["page"]}</a>']
                 text = g["card"]["blurb"]
+            spot = ""
+            if g["slug"] == "air-and-fir":
+                spot = (f'\n              <img class="holiday-coupe" src="{root}assets/ephemera/christmas/web/air-and-fir-coupe.webp" '
+                        'width="1200" height="631" alt="">')
             events.append(f'''            <li class="event ev-{g["ink"]}">
-              <p class="event-when">{when[kind]}</p>
+              <p class="event-when">{when[kind]}</p>{spot}
               <h4><a href="{game_url(g, root)}">{g["title"]}</a></h4>
               <p>{text}</p>
               <p class="links">{" · ".join(links)}</p>
             </li>''')
     if not events:
         return ""
-    return f'''        <aside class="around-town" aria-labelledby="around-town-hed">
+    return f'''        <aside class="around-town holiday-town" aria-labelledby="around-town-hed">
           <h3 id="around-town-hed">Around Town</h3>
           <ul>
 {chr(10).join(events)}
@@ -1460,6 +1464,7 @@ def build_front(data):
         "access": access_html,
         "colophon": colophon(games, repos=True),
         "v_styles": version_of("styles.css"),
+        "v_christmas": version_of("assets/ephemera/christmas/front-page.css"),
         "v_script": version_of("script.js"),
     })
 
