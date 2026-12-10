@@ -15,6 +15,24 @@
       "version": "3.1",
       "released": "2026-12-02",
       "repo": "your-prism-sudoku",
+      "news": {
+        "tag": "v3.4",
+        "plate": {
+          "src": "assets/news/prism-v3.4-mines.gif",
+          "width": 320,
+          "height": 288,
+          "alt": "Prism Sudoku Minesweeper. The first mine dug is spent on the shield and the screen reads SHIELD SAVED YOU. The next dig hits a mine, which turns red, and every other mine is shown. The screen reads MINE HIT.",
+          "caption": "The shield takes the first mine. The second one ends the run, and the mine that did it turns red.",
+          "credit": "Captured from the v3.4 cartridge"
+        },
+        "figure": {
+          "src": "assets/news/prism-v3.4-cleared.png",
+          "width": 320,
+          "height": 288,
+          "alt": "A cleared Minesweeper board with two flags placed and a counter reading MINES 8.",
+          "caption": "A new counter keeps track of the mines left."
+        }
+      },
       "play": "https://gastevens.github.io/your-prism-sudoku/",
       "release_assets": { "gbc": "Prism-Sudoku-v3.gbc", "pocket": "Prism-Sudoku-v3.pocket" },
       "headline": "Sudoku, Printed in Nine&nbsp;Colors",
@@ -225,7 +243,25 @@
       "status": "pre-release",
       "version": null,
       "released": null,
-      "repo": null,
+      "repo": "your-cypher-grid-zero",
+      "news": {
+        "tag": "v0.9.0-beta.1",
+        "plate": {
+          "src": "assets/news/cypher-grid-zero-v0.9.0-beta.1-push.gif",
+          "width": 320,
+          "height": 288,
+          "alt": "Cypher Grid Zero on Landing Beach. QUILL walks up the sand, pushes an A stone into the grid to spell SAND, and the word locks in. The counter goes from 0 of 3 to 1 of 3.",
+          "caption": "QUILL pushes an A into place on Landing Beach, and SAND locks in.",
+          "credit": "Captured from the beta 1 cartridge"
+        },
+        "figure": {
+          "src": "assets/news/cypher-grid-zero-v0.9.0-beta.1-radio.png",
+          "width": 320,
+          "height": 288,
+          "alt": "The pause-screen radio. Chief Rook is on air at 140.85: QUILL, Rook. You're ashore on Fort Blank, an island cipher relay. The Redactors hold it.",
+          "caption": "Chief Rook calls in on the new radio."
+        }
+      },
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
       "headline": "A Crossword Under Watch",
@@ -364,7 +400,25 @@
       "status": "pre-release",
       "version": null,
       "released": null,
-      "repo": null,
+      "repo": "your-lefty-taxi",
+      "news": {
+        "tag": "v.1.0.0-beta.2",
+        "plate": {
+          "src": "assets/news/lefty-taxi-beta-2-drive.gif",
+          "width": 320,
+          "height": 288,
+          "alt": "The red cab drives east through the city with the new minimap at the right end of the dashboard. It slips past a car for a close call worth three dollars, then clips another and loses a second.",
+          "caption": "A close call is worth $3. The minimap rides at the right end of the dash.",
+          "credit": "Captured from the Beta 2 cartridge"
+        },
+        "figure": {
+          "src": "assets/news/lefty-taxi-beta-2-hand.png",
+          "width": 320,
+          "height": 288,
+          "alt": "A giant hand reaches down from the top of the screen and picks up the red cab. The dashboard reads A helping hand to the main road.",
+          "caption": "The helping hand lifts the cab back to the main road."
+        }
+      },
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
       "headline": "Next Left for the Garden",
@@ -440,7 +494,25 @@
       "status": "pre-release",
       "version": null,
       "released": null,
-      "repo": null,
+      "repo": "your-air-and-fir",
+      "news": {
+        "tag": "v0.1.0-alpha",
+        "plate": {
+          "src": "assets/news/air-and-fir-v0.1.0-alpha-drive.gif",
+          "width": 320,
+          "height": 288,
+          "alt": "The red coupe pulls away between snowy brownstones, picks up speed and slides into the first bend as the road curves right.",
+          "caption": "Out of the city at nine, with an empty roof rack.",
+          "credit": "Captured from the alpha cartridge"
+        },
+        "figure": {
+          "src": "assets/news/air-and-fir-v0.1.0-alpha-garage.png",
+          "width": 320,
+          "height": 288,
+          "alt": "The City Garage, car 4 of 4: Safari, a Dakar rally car numbered 953 with a roof rack. Soft, easy slides. Surefooted in the snow.",
+          "caption": "The Safari, the fourth car in the City Garage."
+        }
+      },
       "play": null,
       "release_assets": { "gbc": null, "pocket": null },
       "headline": "A Fir for the Ride Home",

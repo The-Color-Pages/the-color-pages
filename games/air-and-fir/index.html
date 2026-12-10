@@ -181,8 +181,8 @@
             <span class="btn btn-off">.gbc coming</span>
             <span class="btn btn-off">.pocket coming</span>
             <a class="btn btn-ghost" href="../../manuals/air-and-fir/">Manual <span class="folio-in">M7</span></a>
-            <span class="btn btn-off">Release notes coming</span>
-            <span class="btn btn-off">GitHub coming</span>
+            <a class="btn btn-ghost" href="#changelog">Release notes</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-air-and-fir">GitHub</a>
           </p>
         </article>
 
@@ -225,7 +225,31 @@
             <p class="section-label">From the Changelog</p>
             <h2 class="hed hed-md">Release Notes</h2>
           </header>
-          <p class="cl-empty">No releases yet. The desk will print Air &amp; Fir’s release notes here when its first build ships.</p>
+          <details class="release" open>
+            <summary><span class="rel-tag">v0.1.0-alpha · Air and Fir v0.1.0-alpha</span> <b class="stamp">Pre-release</b><span class="rel-date">December 8, 2026</span></summary>
+            <div class="rel-notes">
+<p>First public alpha of <strong>Air and Fir</strong>, a Game Boy Color game about driving an air-cooled sports car to a Hudson Valley tree farm and getting a Christmas tree home on the roof.</p>
+<p>Play <code>air-and-fir-v0.1.0-alpha.gbc</code> in any Game Boy Color emulator (SameBoy, mGBA, Emulicious, Gambatte) or on a flash cart.</p>
+<h5>What's in this build</h5>
+<ul>
+<li><strong>Drift handling and look-ahead camera.</strong> A tuned drift model with a camera that leads into corners.</li>
+<li><strong>29-heading car art.</strong> Every car is drawn at 29 headings and streamed into VRAM, so slides and spins read smoothly.</li>
+<li><strong>A tree that fights back.</strong> The roof tree sways through the drift range, slides on the rack, warns FIR FALLING, and can fall off and end the run. Each species (balsam, Fraser, Douglas-fir, blue spruce) loads the car differently.</li>
+<li><strong>Graphical HUD and tree market.</strong> Dashboard gauges, a nursery board with heft/sway/hold stats.</li>
+<li><strong>Tree-picking minigame.</strong> Cross the farm lanes to reach the tree you want; hits cost time or condition. Or grab the stand balsam and go.</li>
+<li><strong>Four cars</strong> with a garage picker: Classic, Modern, Sports and Safari.</li>
+<li><strong>Twinkling tree lights</strong> that separate the tree from the car and flash red when it's about to fall.</li>
+</ul>
+<h5>Notes</h5>
+<ul>
+<li>Alpha: expect rough edges and balance changes.</li>
+<li>The reference build is <strong>GB Studio 4.3.2</strong>. This ROM was built with the GB Studio 4.3.2 CLI and a newer GBDK; a build from GB Studio 4.3.2 itself is the canonical one.</li>
+</ul>
+<p>SHA-256: <code>d6ec0104bd006aa8700d34aa752580311ff2b77d968d457a71b472728dfbee45</code></p>
+            </div>
+            <p class="links"><a href="https://github.com/gastevens/your-air-and-fir/releases/tag/v0.1.0-alpha">v0.1.0-alpha on GitHub</a></p>
+          </details>
+          <p class="links cl-all"><a href="https://github.com/gastevens/your-air-and-fir/releases">Every release of Air &amp; Fir on GitHub</a></p>
         </div>
       </section>
 
@@ -241,7 +265,7 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
-      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird, Lefty Taxi and Air & Fir are in pre-release. Air & Fir doesn’t have a public repository yet. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird, Lefty Taxi and Air & Fir are in pre-release. Air & Fir’s source, ROM and release history are in <a href="https://github.com/gastevens/your-air-and-fir">your-air-and-fir</a> on GitHub. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>

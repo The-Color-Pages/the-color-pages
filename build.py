@@ -275,6 +275,48 @@ def latest_release(game):
     return rel[0] if rel else None
 
 
+def latest_update(game):
+    """The game's newest published release of any kind, betas and alphas included. Greg, 2026-12-10:
+    the front page reports every game's latest update, not only the released games'."""
+    rel = releases_of(game) if game.get("repo") else []
+    return rel[0] if rel else None
+
+
+def news_art(game):
+    """The pictures for a game's front-page story. Greg wants new graphics with every release
+    (2026-12-08), so a `news` block in games.json carries captures from that build, keyed by its tag.
+    Until a new release gets its own, the story falls back to the game's standing plate."""
+    r, n = latest_update(game), game.get("news")
+    if n and r and n["tag"] == r["tag"]:
+        return {**game, "plate": n["plate"], "figure": n["figure"]}
+    return game
+
+
+def update_label(r):
+    """"Beta 2", "Version 3.4", "Alpha": a release's version as a reader would say it."""
+    tag = r["tag"].lstrip("v.")
+    m = re.match(r"(\d+(?:\.\d+)*)(?:-(alpha|beta)(?:\.(\d+))?)?$", tag)
+    if not m:
+        return r["tag"]
+    num, stage, n = m.groups()
+    if not stage:
+        return f"Version {num}"
+    return f"{stage.capitalize()} {n}" if n else stage.capitalize()
+
+
+def news_byline(game):
+    """A front story's metadata: the desk, the game's status if it isn't out yet, and the update's
+    version and date. No system name: every game here is for Game Boy Color."""
+    r = latest_update(game)
+    if not r:
+        return byline(game, system=False)
+    parts = ["From the Games Desk"]
+    if status(game) != "released":
+        parts.append(f'<b class="stamp">{STATUS[status(game)]}</b>')
+    parts += [update_label(r), f"Released {long_date(r['date'])}"]
+    return " <span>·</span> ".join(parts)
+
+
 def versioned_asset(game, kind):
     """(tag, file) for the latest release's version-named ROM, e.g. ("v1.0.0", "HoneyTilt-v1.0.0.gbc")."""
     r = latest_release(game)
@@ -295,7 +337,7 @@ def first_sentence(item):
 def release_news(game, root=""):
     """The front page reports each game's latest release: the notes' opening line and first few items,
     then a jump to the full notes on the game's page. Games with no release keep their story lede."""
-    r = latest_release(game)
+    r = latest_update(game)
     if not r:
         return None
     notes = re.sub(r"<table>.*?</table>|<img[^>]*>", "", r["notes"], flags=re.S)
@@ -330,12 +372,13 @@ def story(game, plate_no, layout="lead"):
       thumb   half a row: headline and copy, with a small picture to the right"""
     ink = game["ink"]
     copy = release_news(game) or (paragraphs(lede(game)) + "\n            " + jump(game))
+    game = news_art(game)
     top = f'''<p class="story-top"><span class="kickers">{line_mark(game)}<span class="kicker k-{ink}">{game["section"]}</span></span><a class="folio" href="{game_url(game)}">Page {game["page"]}</a></p>'''
     hed_size = "hed-lg" if layout in ("lead", "mirror") else "hed-md"
     head = f'''{top}
           <h2 class="hed {hed_size}" id="{game["slug"]}-hed"><a href="{game_url(game)}">{game["headline"]}</a></h2>
           <p class="deck">{game["deck"]}</p>
-          <p class="byline">{byline(game, system=False)}</p>'''
+          <p class="byline">{news_byline(game)}</p>'''
     plate = plate_figure(game, f"Plate {plate_no}.")
 
     if layout in ("half", "thumb"):
@@ -406,12 +449,24 @@ def box_card(game):
         </aside>'''
 
 
-def front_stories(games, count=2):
-    """The front prints the newest game news: the `count` games with the most recent releases,
-    a lead and a mirrored second story. Older news lives on each game's page."""
-    news = [g for g in games if latest_release(g)] or [g for g in games if playable(g)]
-    news = sorted(news, key=lambda g: (latest_release(g) or {}).get("date") or g.get("released") or "", reverse=True)
-    return "\n\n".join(story(g, i + 1, "lead" if i == 0 else "mirror") for i, g in enumerate(news[:count]))
+def front_stories(games):
+    """The front prints the latest update from every game, released or not, newest first and one
+    story per game (Greg, 2026-12-10). The two newest run big, as a lead and a mirrored story with the
+    box card; the rest run as pairs of half stories, then pairs of thumbnails. A game with no update
+    to report (no published release yet) stays off the front until it has one."""
+    news = sorted((g for g in games if latest_update(g)), key=lambda g: latest_update(g)["date"], reverse=True)
+    slugs = [g["slug"] for g in news]
+    assert len(slugs) == len(set(slugs)), "a game can only have one story on the front"
+    out = [story(g, i + 1, "lead" if i == 0 else "mirror") for i, g in enumerate(news[:2])]
+    rest = news[2:]
+    for i in range(0, len(rest), 2):
+        pair = rest[i:i + 2]
+        layout = "half" if i < 2 else "thumb"
+        halves = "\n".join(story(g, 3 + i + k, layout) for k, g in enumerate(pair))
+        out.append(f'''      <section class="story-pair" aria-label="More game news">
+{halves}
+      </section>''')
+    return "\n\n".join(out)
 
 
 def card(game):

@@ -4,9 +4,9 @@
     pip install markdown-it-py==3.0.0
     python3 tools/sync_games.py      # then: python3 build.py
 
-For every game in data/games.json with a `repo` and a `manual` block, this writes
+For every game in data/games.json with a `repo`, this writes
 
-  data/manuals/<slug>.html    the README's gameplay sections, from the `manual.from` heading up to
+  data/manuals/<slug>.html    (games with a `manual` block) the README's gameplay sections, from the `manual.from` heading up to
                               (not including) the `manual.to` heading, rendered to HTML
   data/releases/<slug>.json   every published GitHub release, newest first, with its notes rendered
 
@@ -102,7 +102,13 @@ def absolutize(fragment, repo, ref, local_ids):
 
 
 def sync(game, md):
-    repo, slug, man = game["repo"], game["slug"], game["manual"]
+    repo, slug, man = game["repo"], game["slug"], game.get("manual")
+    if man:
+        sync_manual(repo, slug, man, md)
+    sync_releases(repo, slug, md)
+
+
+def sync_manual(repo, slug, man, md):
     meta = json.loads(get(f"https://api.github.com/repos/{OWNER}/{repo}/commits/HEAD"))
     sha = meta["sha"]
     readme = get(f"https://raw.githubusercontent.com/{OWNER}/{repo}/{sha}/README.md", accept="text/plain")
@@ -114,7 +120,11 @@ def sync(game, md):
     (DATA / "manuals" / f"{slug}.html").write_text(
         f"<!-- From {OWNER}/{repo} README.md at {sha[:12]}, '{man['from']}' up to '{man.get('to')}'. "
         f"Regenerate with tools/sync_games.py. -->\n{body}", encoding="utf-8")
+    print(f"{slug}: manual from {repo}@{sha[:7]}")
 
+
+def sync_releases(repo, slug, md):
+    """Pre-release games have no manual yet, but their betas and alphas are news, so every game with a repo syncs."""
     releases = []
     for r in json.loads(get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100")):
         if r["draft"]:
@@ -130,7 +140,7 @@ def sync(game, md):
     (DATA / "releases").mkdir(exist_ok=True)
     (DATA / "releases" / f"{slug}.json").write_text(json.dumps(releases, indent=2, ensure_ascii=False) + "\n",
                                                     encoding="utf-8")
-    print(f"{slug}: manual from {repo}@{sha[:7]}, {len(releases)} releases")
+    print(f"{slug}: {len(releases)} releases")
 
 
 def main():
@@ -138,7 +148,7 @@ def main():
     only = set(sys.argv[1:])
     md = renderer()
     for game in games:
-        if game.get("repo") and game.get("manual") and (not only or game["slug"] in only):
+        if game.get("repo") and (not only or game["slug"] in only):
             sync(game, md)
 
 

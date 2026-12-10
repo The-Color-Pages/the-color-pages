@@ -1,0 +1,13 @@
+[
+  {
+    "tag": "v0.1.0-alpha",
+    "name": "Air and Fir v0.1.0-alpha",
+    "date": "2026-12-08",
+    "prerelease": true,
+    "url": "https://github.com/gastevens/your-air-and-fir/releases/tag/v0.1.0-alpha",
+    "assets": [
+      "air-and-fir-v0.1.0-alpha.gbc"
+    ],
+    "notes": "<p>First public alpha of <strong>Air and Fir</strong>, a Game Boy Color game about driving an air-cooled sports car to a Hudson Valley tree farm and getting a Christmas tree home on the roof.</p>\n<p>Play <code>air-and-fir-v0.1.0-alpha.gbc</code> in any Game Boy Color emulator (SameBoy, mGBA, Emulicious, Gambatte) or on a flash cart.</p>\n<h5>What's in this build</h5>\n<ul>\n<li><strong>Drift handling and look-ahead camera.</strong> A tuned drift model with a camera that leads into corners.</li>\n<li><strong>29-heading car art.</strong> Every car is drawn at 29 headings and streamed into VRAM, so slides and spins read smoothly.</li>\n<li><strong>A tree that fights back.</strong> The roof tree sways through the drift range, slides on the rack, warns FIR FALLING, and can fall off and end the run. Each species (balsam, Fraser, Douglas-fir, blue spruce) loads the car differently.</li>\n<li><strong>Graphical HUD and tree market.</strong> Dashboard gauges, a nursery board with heft/sway/hold stats.</li>\n<li><strong>Tree-picking minigame.</strong> Cross the farm lanes to reach the tree you want; hits cost time or condition. Or grab the stand balsam and go.</li>\n<li><strong>Four cars</strong> with a garage picker: Classic, Modern, Sports and Safari.</li>\n<li><strong>Twinkling tree lights</strong> that separate the tree from the car and flash red when it's about to fall.</li>\n</ul>\n<h5>Notes</h5>\n<ul>\n<li>Alpha: expect rough edges and balance changes.</li>\n<li>The reference build is <strong>GB Studio 4.3.2</strong>. This ROM was built with the GB Studio 4.3.2 CLI and a newer GBDK; a build from GB Studio 4.3.2 itself is the canonical one.</li>\n</ul>\n<p>SHA-256: <code>d6ec0104bd006aa8700d34aa752580311ff2b77d968d457a71b472728dfbee45</code></p>\n"
+  }
+]
