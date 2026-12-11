@@ -1,0 +1,26 @@
+[
+  {
+    "tag": "v.1.0.0-beta.2",
+    "name": "v.1.0.0-beta.2",
+    "date": "2026-12-10",
+    "prerelease": false,
+    "url": "https://github.com/gastevens/your-lefty-taxi/releases/tag/v.1.0.0-beta.2",
+    "assets": [
+      "Lefty-Taxi.gbc",
+      "Lefty-Taxi.pocket"
+    ],
+    "notes": "<h3>Lefty Taxi 1.0 Beta 2</h3>\n<p>The second public build of Lefty Taxi. It adds help for getting around the city, a way past slow traffic, a five-fare leaderboard and the Lefty RX sticker sheet. Your saved driver, car and unlocks carry over from Beta 1, and your best fare moves into the new top five.</p>\n<h4>What's new</h4>\n<ul>\n<li><strong>Dashboard minimap.</strong> The right end of the dashboard is a north-up map of the streets around the cab. A blinking ring marks the next stop, or a pip on the frame shows which way it lies.</li>\n<li><strong>Overtaking.</strong> Hold the D-pad in any direction to pull out into the other lane and pass a slow car. Let go to drop back in.</li>\n<li><strong>The helping hand.</strong> Wedged somewhere? Press Start, then A, and a giant hand lifts the cab back to the main road. The clock stops while it works.</li>\n<li><strong>One-way streets.</strong> The road from the ferry down through the docks now runs north only. White arrows show the way, and the cab stops with NO ENTRY if you try the closed end.</li>\n<li><strong>Top five fares.</strong> The receipt now flips between your shift's meter and the five best shifts on the cartridge, each signed with the driver's initials. A new entry shows in gold.</li>\n<li><strong>The Lefty RX sticker sheet.</strong> Finish 10 rides in one shift, or enter Left ×3 on the title screen, to unlock box-art racing stripes and numbers for the Lefty RX: red no. 75, blue no. 65 and gold no. 58.</li>\n</ul>\n<h4>Fixes</h4>\n<ul>\n<li>The Comet's rocket flame and the jump shadow no longer turn into scrambled tiles after you visit the garage.</li>\n</ul>\n<h4>Download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Lefty-Taxi.gbc</code></td>\n<td>A Game Boy Color emulator with battery saves on, or a ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Lefty-Taxi.pocket</code></td>\n<td>Analogue Pocket.</td>\n</tr>\n</tbody>\n</table>\n<p>Or <a href=\"https://gastevens.github.io/your-lefty-taxi/\">play in your browser</a>, with nothing to install. This is a beta: <a href=\"https://github.com/gastevens/your-lefty-taxi/issues\">report a bug</a>. See the <a href=\"https://github.com/gastevens/your-lefty-taxi#readme\">README</a> for controls and secrets.</p>\n"
+  },
+  {
+    "tag": "v1.0.0-beta",
+    "name": "Lefty Taxi 1.0 Beta",
+    "date": "2026-12-06",
+    "prerelease": true,
+    "url": "https://github.com/gastevens/your-lefty-taxi/releases/tag/v1.0.0-beta",
+    "assets": [
+      "Lefty-Taxi.gbc",
+      "Lefty-Taxi.pocket"
+    ],
+    "notes": "<h3>Lefty Taxi 1.0 Beta</h3>\n<p>The first public build of Lefty Taxi, a left-turn-only arcade taxi game for the Game Boy Color, the ModRetro Chromatic and the Analogue Pocket. Hold A to drive straight, let go to take the next left, and find the fastest left-only way across a big, tangled city before the shift runs out.</p>\n<h4>What's inside</h4>\n<ul>\n<li><strong>A big city</strong> with sixteen stops across seven districts: a Skyway ring road, a broken Skyway spur to jump the river, a corkscrew, the hillside Heights, the Parkside neighbourhood and the docks.</li>\n<li><strong>Orange barrier arcs</strong> on every right-hand bend. Where an arc is an optional turnoff, press B to take it.</li>\n<li><strong>A garage</strong> where you sign in with three initials, pick a Lefty RX coupe, GT Sport or Proto-Type in one of three colors, and tune its screwdriver dial.</li>\n<li><strong>A fare arrow and glowing rings</strong> that run from green through yellow to red as time runs out. Let go of A inside the rings to brake into the stop.</li>\n<li><strong>A look-ahead camera</strong> that runs ahead of the cab at speed so the next junction comes into view in time.</li>\n<li><strong>Two secret cars</strong>: the Righty Cruiser, which can turn right, and the Lefty RX Comet, which can rocket-hop over traffic.</li>\n<li><strong>An original punk and ska soundtrack</strong> of four songs.</li>\n</ul>\n<h4>Download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Lefty-Taxi.gbc</code></td>\n<td>A Game Boy Color emulator with battery saves on, or a ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Lefty-Taxi.pocket</code></td>\n<td>Analogue Pocket.</td>\n</tr>\n</tbody>\n</table>\n<p>Or <a href=\"https://gastevens.github.io/your-lefty-taxi/\">play in your browser</a>, with nothing to install. This is a beta: <a href=\"https://github.com/gastevens/your-lefty-taxi/issues\">report a bug</a>. See the <a href=\"https://github.com/gastevens/your-lefty-taxi#readme\">README</a> for controls and secrets.</p>\n"
+  }
+]

@@ -185,8 +185,8 @@
             <span class="btn btn-off">.gbc coming</span>
             <span class="btn btn-off">.pocket coming</span>
             <a class="btn btn-ghost" href="../../manuals/cypher-grid-zero/">Manual <span class="folio-in">M4</span></a>
-            <span class="btn btn-off">Release notes coming</span>
-            <span class="btn btn-off">GitHub coming</span>
+            <a class="btn btn-ghost" href="#changelog">Release notes</a>
+            <a class="btn btn-ghost" href="https://github.com/gastevens/your-cypher-grid-zero">GitHub</a>
           </p>
         </article>
 
@@ -229,7 +229,132 @@
             <p class="section-label">From the Changelog</p>
             <h2 class="hed hed-md">Release Notes</h2>
           </header>
-          <p class="cl-empty">No releases yet. The desk will print Cypher Grid Zero’s release notes here when its first build ships.</p>
+          <details class="release" open>
+            <summary><span class="rel-tag">v0.9.0-beta.1 · Cypher Grid Zero v0.9.0-beta.1</span> <b class="stamp">Pre-release</b><span class="rel-date">December 7, 2026</span></summary>
+            <div class="rel-notes">
+<p>First public beta of <strong>Cypher Grid Zero</strong>, a stealth crossword game for Game Boy Color and ModRetro Chromatic.</p>
+<h4>Which file do I want?</h4>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cypher-Grid-Zero-v0.9.0-beta.1-play.html</code></td>
+<td>Play in a browser or on a phone: download it and open it</td>
+</tr>
+<tr>
+<td><code>Cypher-Grid-Zero-v0.9.0-beta.1.gbc</code></td>
+<td>An emulator, or a flash cart on ModRetro Chromatic or a Game Boy Color (untested on hardware)</td>
+</tr>
+<tr>
+<td><code>cypher-grid-zero-v0.9.0-beta.1.zip</code></td>
+<td>Everything: ROM, browser page, a web player to host yourself, README, CHANGELOG, KNOWN-ISSUES, screenshots and the trailer</td>
+</tr>
+<tr>
+<td><code>Cypher-Grid-Zero-v0.9.0-beta.1-trailer.mp4</code></td>
+<td>The 50-second trailer</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS.txt</code></td>
+<td>Checksums for the files inside the zip</td>
+</tr>
+</tbody>
+</table>
+<h4>What's in it</h4>
+<h5>Identity</h5>
+<ul>
+<li>Renamed to <strong>Cypher Grid Zero</strong> (&quot;Tactical Crossword Action&quot;), with a new
+title poster, wordmark, cast and story. QUILL is INKWELL's field agent at
+Fort Blank, up against the Redactors.</li>
+</ul>
+<h5>Stealth core</h5>
+<ul>
+<li>Rooms are 10×7 squares of 24 px. The camera follows QUILL, and a HUD shows
+the room name, equipped item, alert state and words solved.</li>
+<li>Guards: <strong>sentries</strong> walk a beat and <strong>lookouts</strong> turn at a post. Sight
+chevrons, a watch meter, noise from pushes, and Clear → Caution → Alert
+states. On Alert guards hunt and spread out, and a capture sends QUILL back
+to the entrance (placed letters stay).</li>
+<li>Tall grass, service hatches and tunnels, and charges that blast barriers,
+trigger relays and stun guards.</li>
+<li>Undo (B) rewinds whole actions, including guard movement and a charge's
+chain reaction.</li>
+</ul>
+<h5>Decoys</h5>
+<ul>
+<li>Decoy stones spell tempting wrong words that never lock. Every story room
+has at least one, and each was checked by a breadth-first solver with and
+without it.</li>
+</ul>
+<h5>Radio</h5>
+<ul>
+<li>Pause-screen radio with four stations (Wren, Rook, Gloss and Dottie),
+caller portraits, calls that ring by themselves, a call log, and 100 calls
+over 612 pages.</li>
+<li>Dr. Gloss's landmark clues, with paid hints (the length, then the first
+letter).</li>
+</ul>
+<h5>Camera and sprites</h5>
+<ul>
+<li>A scrolling camera with slack, and 16×24 sprites for QUILL, the guards, the
+hound and the commander. Native per-room terrain art for 24 rooms.</li>
+</ul>
+<h5>Inventory and stencil</h5>
+<ul>
+<li>Pause screen with Radio, Items and Intel tabs, plus a field guide and
+mission restart.</li>
+<li><strong>Stencil kit</strong>: paint a blank stone any letter on a letter wheel.</li>
+</ul>
+<h5>Takedowns</h5>
+<ul>
+<li><strong>Nightcaps</strong> put unaware guards to sleep for about twelve seconds.
+Patrols wake sleepers, and <strong>radio check-ins</strong> every twenty seconds put the
+room on Alert if a sleeping guard misses one.</li>
+</ul>
+<h5>Story: four operations</h5>
+<ul>
+<li><strong>Operation Margin</strong> (5 rooms, codeword BLEED): the shore and the quarry.</li>
+<li><strong>Operation Overwrite</strong> (5 rooms, ELIDE): relay yards with <strong>security
+cameras</strong> and the stencil kit.</li>
+<li><strong>Operation Strikethrough</strong> (5 rooms, PURGE): a frozen archive with
+<strong>hounds</strong> that track QUILL's scent, and snow drifts.</li>
+<li><strong>Operation Grid Zero</strong> (4 rooms, QUILL): the cipher core, the
+<strong>commander</strong>, a <strong>lockdown</strong> clock, and a final meta-crossword built from
+the four codewords.</li>
+<li>Title cards, chapter screens, Wren's arc as The Setter, a mission report
+with a Ghost / Ink / Smudge rank, three pages of credits, and a
+battery-RAM story save with a Continue page.</li>
+<li>Five training rooms.</li>
+</ul>
+<h5>High Score</h5>
+<ul>
+<li><strong>The Dispatch</strong>: twelve rooms from a 256-room generated catalog, in four
+tiers, with seeded dispatch numbers, three lives, time and Ghost bonuses, a
+streak multiplier, penalties, and a top-ten table with initials, saved in
+battery RAM.</li>
+</ul>
+<h4>Known issues</h4>
+<ul>
+<li>About 60 of the 256 High Score rooms have a guard beat across the solution path, so they need careful timing.</li>
+<li>Not yet tested on real hardware (ModRetro Chromatic, Game Boy Color, flash carts, Analogue Pocket) or in Safari on a real phone.</li>
+<li>Saves in the browser version use local storage and may not last.</li>
+<li>Undo goes back 12 actions. High Score rooms reuse floor and wall art from the story.</li>
+</ul>
+<p>The full list is in <code>KNOWN-ISSUES.md</code> inside the zip.</p>
+<h4>Verify your download</h4>
+<p><code>SHA256SUMS.txt</code> lists the files inside the zip; the ROM, HTML and trailer attached here are the same files. In a folder holding the files:</p>
+<pre><code class="language-bash">shasum -a 256 -c SHA256SUMS.txt --ignore-missing      # macOS
+sha256sum -c SHA256SUMS.txt --ignore-missing          # Linux
+</code></pre>
+<p>Or unzip the package and run the same command inside the unzipped folder to check every file.</p>
+            </div>
+            <p class="links"><a href="https://github.com/gastevens/your-cypher-grid-zero/releases/tag/v0.9.0-beta.1">v0.9.0-beta.1 on GitHub</a></p>
+          </details>
+          <p class="links cl-all"><a href="https://github.com/gastevens/your-cypher-grid-zero/releases">Every release of Cypher Grid Zero on GitHub</a></p>
         </div>
       </section>
 
@@ -246,7 +371,7 @@
         <span class="reg"></span>
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
-      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird, Lefty Taxi and Air & Fir are in pre-release. Cypher Grid Zero doesn’t have a public repository yet. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>Three games are free to play now: Prism Sudoku, Inkspring and Honey Tilt. Honey Tilt is in beta. Cypher Grid Zero, Excitebird, Lefty Taxi and Air & Fir are in pre-release. Cypher Grid Zero’s source, ROM and release history are in <a href="https://github.com/gastevens/your-cypher-grid-zero">your-cypher-grid-zero</a> on GitHub. Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
     </footer>
   </div>

@@ -1,5 +1,20 @@
 [
   {
+    "tag": "v3.4",
+    "name": "Prism Sudoku v3.4 – Polished Minigames",
+    "date": "2026-12-08",
+    "prerelease": false,
+    "url": "https://github.com/gastevens/your-prism-sudoku/releases/tag/v3.4",
+    "assets": [
+      "Prism-Sudoku-v3-notices.zip",
+      "Prism-Sudoku-v3.4.gbc",
+      "Prism-Sudoku-v3.4.pocket",
+      "Prism-Sudoku-v3.gbc",
+      "Prism-Sudoku-v3.pocket"
+    ],
+    "notes": "<p>Prism Sudoku v3.4 gives all five Insane minigames more feedback, clearer endings and a few easier controls. Saves from earlier versions carry over.</p>\n<h4>Choose your download</h4>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>Where to play</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Prism-Sudoku-v3.4.gbc</code></td>\n<td>Open in a Game Boy Color emulator or load onto a compatible ModRetro Chromatic cartridge.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3.4.pocket</code></td>\n<td>Copy to the <code>GB Studio</code> folder on the microSD card. On Analogue Pocket, choose <strong>Tools → GB Studio → Play Creations</strong>.</td>\n</tr>\n<tr>\n<td><code>Prism-Sudoku-v3-notices.zip</code></td>\n<td>License and attribution notices for both builds.</td>\n</tr>\n</tbody>\n</table>\n<p>Both ROMs are also attached under their original names, <code>Prism-Sudoku-v3.gbc</code> and <code>Prism-Sudoku-v3.pocket</code>.</p>\n<h4>New since v3.3</h4>\n<ul>\n<li><strong>Minesweeper.</strong> Press <strong>A</strong> on a number whose mines are all flagged to dig every square around it. The screen shakes when the shield saves you and when you lose, the mine you hit turns red, wrong flags are crossed out, a counter shows mines left, and the cursor wraps at the edges.</li>\n<li><strong>Block Run.</strong> A piece that lands can still slide or turn for a moment before it locks. Turning against a wall or the floor tries a nudge first. Full rows flash before they clear, and a run that tops out says so and fades the board.</li>\n<li><strong>Free Cell.</strong> Cards that can no longer be needed fly home on their own. Picking a column lights the cards that will move with it, and the clock turns red and ticks in the last 10 seconds.</li>\n<li><strong>Mahjong.</strong> A matched pair flickers before it leaves. Press <strong>Select</strong> to show a pair, which costs 5 seconds. The clock blinks and ticks in the last 10 seconds.</li>\n<li><strong>Prism Ski.</strong> The skier glides between lanes instead of jumping, and a crash says whether you hit a tree, another skier or landed before a trick was finished.</li>\n<li><strong>Fixes.</strong> Saved Sane Classic notes are no longer lost when you play another puzzle without notes. The Free Cell, Mahjong and Minesweeper instruction pages match the real rules.</li>\n<li>Game Setup shows the version, <strong>V3.4</strong>.</li>\n</ul>\n<p>The Game Boy Color build passed the minigame, difficulty and starter tests in PyBoy, where automated players won and lost each minigame with the new controls. The Pocket build is made from the same source and was not re-run in a Pocket emulator for this release.</p>\n"
+  },
+  {
     "tag": "v3.2",
     "name": "Prism Sudoku v3.2 – Five Minigames",
     "date": "2026-12-03",
