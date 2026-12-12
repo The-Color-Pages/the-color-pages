@@ -3,7 +3,7 @@
 .christmas-front .utility-mid { color: #345336; }
 .christmas-front .masthead { grid-template-columns: 1fr minmax(0, auto) 1fr; padding-top: 1px; }
 .holiday-flag {
-  width: clamp(320px, 51vw, 605px);
+  width: var(--flag-width);
   display: grid;
   justify-items: center;
   min-width: 0;
@@ -12,12 +12,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 96%;
+  width: var(--garland-width);
   margin-bottom: 8px;
   pointer-events: none;
 }
 /* Overlap the clear ends of the two short strands so the cord stays continuous. */
-.holiday-swag { width: 22.7%; margin-top: 1.6%; }
+.holiday-swag { width: var(--strand-width); margin-top: 1.6%; }
 .holiday-swag + .holiday-swag { margin-left: -.9%; }
 .holiday-wreath ~ .holiday-swag { transform: scaleX(-1); }
 .holiday-wreath {
@@ -50,8 +50,8 @@
 }
 @media (max-width: 720px) {
   .christmas-front .masthead { grid-template-columns: minmax(0, 1fr); padding-top: 1px; }
-  .holiday-flag { width: min(100%, 410px); margin: 0 auto; }
-  .holiday-garland { width: 94%; margin-bottom: 11px; }
+  .holiday-flag { margin: 0 auto; }
+  .holiday-garland { margin-bottom: 11px; }
   .front .around-town.holiday-town { padding-top: 0 !important; }
   .holiday-town #around-town-hed::after { width: 52px; }
 }

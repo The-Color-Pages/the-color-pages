@@ -73,6 +73,10 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
 .edition-toggle:hover { background: var(--ink); color: var(--paper); }
 
 .masthead {
+  /* Size every light strand from the same front-page garland. */
+  --flag-width: clamp(320px, 51vw, 605px);
+  --garland-width: calc(var(--flag-width) * .96);
+  --strand-width: calc(var(--garland-width) * .227);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
   padding: 2px 0 10px;
 }
@@ -492,6 +496,20 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 /* ---------- Inside pages ---------- */
 .masthead-inside { grid-template-columns: 1fr; padding: 2px 0 10px; }
 .masthead-inside .nameplate { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0; }
+/* Mirror the same strand behind the T and the final s. */
+.masthead-inside .nameplate a { display: inline-block; position: relative; isolation: isolate; }
+.inside-lights {
+  position: absolute; z-index: -1; top: .36em; width: var(--strand-width);
+  transform: scaleX(var(--direction, 1)) rotate(6.3deg);
+  transform-origin: 100% 8%;
+  background: radial-gradient(circle closest-side at 3% 11%, #986223 27%, #f9f0be 43% 61%, #16281b 70% 84%, transparent 99%);
+  pointer-events: none;
+}
+.inside-lights:first-child { right: calc(100% - .205em); }
+.inside-lights:last-child { right: .205em; --direction: -1; }
+@media (max-width: 440px) {
+  .masthead-inside .nameplate { font-size: min(2.3rem, 7.7vw); }
+}
 .colophon-name a { text-decoration: none; }
 .sections > a[aria-current="page"] { border-bottom-color: var(--ink); }
 .btn .folio-in { color: inherit; }
@@ -724,7 +742,11 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .sheet { padding: 0 18px 36px; }
   .utility { grid-template-columns: 1fr auto; }
   .utility-mid { display: none; }
-  .masthead { grid-template-columns: 1fr; gap: 0; padding-top: 10px; }
+  .masthead {
+    --flag-width: min(100vw - 36px, 410px);
+    --garland-width: calc(var(--flag-width) * .94);
+    grid-template-columns: 1fr; gap: 0; padding-top: 10px;
+  }
   .ear { display: none; }
   .nameplate { text-shadow: -2px 1px 0 rgba(0, 174, 239, .85), 2px -1px 0 rgba(236, 0, 140, .8), 1px 2px 0 rgba(255, 230, 0, .95); }
   .sections { gap: 6px 18px; font-size: .74rem; }
