@@ -477,8 +477,24 @@ def feature_url(f, root=""):
     return f"{root}features/{f['slug']}/"
 
 
-def feature_story(f, game, shown):
-    """B1 can lead with an illustrated poster or an excerpt. Both link to the full article."""
+def feature_subject(f, by_slug, root=""):
+    """A pitch has no cartridge, game page or download yet."""
+    if "pitch" in f:
+        return f["pitch"]["ink"], f["pitch"]["label"]
+    game = by_slug[f["game"]]
+    return game["ink"], f'<a href="{game_url(game, root)}">{game["title"]}</a>'
+
+
+def feature_story(f, by_slug, shown):
+    """B1 normally uses the same illustration as the archive. A seasonal poster can replace the excerpt."""
+    body = feature_body(f)
+    hero = f["hero"]
+    art = pathlib.PurePosixPath(hero["src"])
+    if (art.parent != pathlib.PurePosixPath("assets/features") / f["slug"]
+            or not hero.get("smooth") or is_clip(hero) or not (ROOT / art).is_file()
+            or not re.search(rf'<img\b[^>]*\ssrc\s*=\s*["\']{re.escape(str(art))}["\']', body)):
+        raise SystemExit(f'{f["slug"]}: use an illustration in assets/features/{f["slug"]}/ that appears in the article')
+    ink, subject = feature_subject(f, by_slug)
     pin = f' data-pin-until="{attr(f["pin_until"])}"' if f.get("pin_until") else ""
     attrs = f'data-feature="{f["slug"]}" data-index="{attr(html.unescape(f["index_line"]))}"{pin}{"" if shown else " hidden"}'
     label = f'{f["label"]} <span class="folio">Page {f["page"]}</span>'
@@ -488,16 +504,15 @@ def feature_story(f, game, shown):
           <h2><a href="{feature_url(f)}">{f["poster_headline"]}</a></h2>
         </div>'''
 
-    lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 1)]
-    hero = f.get("banner") or f["hero"]
+    lede = re.findall(r"<p\b[^>]*>.*?</p>", body, re.S)[:f.get("lede", 1)]
     return f'''        <div class="feature-story" {attrs}>
           <header class="section-head">
             <p class="section-label">{label}</p>
-            <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
+            <p class="feature-game">This week: {subject}</p>
             <h2 class="hed hed-lg"><a href="{feature_url(f)}">{f["headline"]}</a></h2>
             <p class="deck">{f["deck"]}</p>
           </header>
-          <div class="feature-lead sec-{game["ink"]}">
+          <div class="feature-lead sec-{ink}">
             <figure class="feature-fig" style="--ar:{hero["width"] / hero["height"]:.3f}">
               {img(hero, small=800)}
               <figcaption>{hero["caption"]}</figcaption>
@@ -518,7 +533,7 @@ def feature(data, by_slug):
     f = latest_story(data)
     sec = data["feature"]
     stories = "\n".join(
-        feature_story({**x, "page": sec["page"], "label": sec["label"]}, by_slug[x["game"]], x["slug"] == f["slug"])
+        feature_story({**x, "page": sec["page"], "label": sec["label"]}, by_slug, x["slug"] == f["slug"])
         for x in sorted(sec["stories"], key=lambda x: x["date"], reverse=True))
     s = f["sidebar"]
     figs = {x["src"].split("/")[1]: x for x in s["figures"]}
@@ -573,14 +588,21 @@ def feature_page(data, games, story):
     """features/<slug>/: the whole Weekend Feature, one readable column with its figures and clips."""
     f = {**story, "page": data["feature"]["page"], "label": data["feature"]["label"]}
     root = "../../"
-    game = next(g for g in games if g["slug"] == f["game"])
+    by_slug = {g["slug"]: g for g in games}
+    ink, subject = feature_subject(f, by_slug, root)
+    if "pitch" in f:
+        next_link = f'<a class="turn-next" href="{root}">Front page <span class="folio">A1</span></a>'
+    else:
+        game = by_slug[f["game"]]
+        next_link = f'<a class="turn-next" href="{game_url(game, root)}">{game["title"]} <span class="folio">{game["page"]}</span></a>'
+        subject = "About " + subject
     plain = re.sub(r"<[^>]+>|&nbsp;", " ", f["headline"])
-    main = f'''      <article class="feature-article sec-{game["ink"]}" aria-labelledby="hed">
+    main = f'''      <article class="feature-article sec-{ink}" aria-labelledby="hed">
         <header class="feature-head">
-          <p class="story-top"><span class="kickers"><span class="kicker k-{game["ink"]}">{f["kicker"]}</span></span><span class="folio">{f["label"]} · Page {f["page"]}</span></p>
+          <p class="story-top"><span class="kickers"><span class="kicker k-{ink}">{f["kicker"]}</span></span><span class="folio">{f["label"]} · Page {f["page"]}</span></p>
           <h1 class="hed hed-xl" id="hed">{f["headline"]}</h1>
           <p class="deck">{f["deck"]}</p>
-          <p class="byline">{f["byline"]}<span>·</span>About <a href="{game_url(game, root)}">{game["title"]}</a></p>
+          <p class="byline">{f["byline"]}<span>·</span>{subject}</p>
         </header>
         <div class="feature-body copy">
 {feature_body(f, root)}
@@ -589,10 +611,10 @@ def feature_page(data, games, story):
 
       <nav class="turn" aria-label="Turn the page">
         <a class="turn-prev" href="{root}features/">All the Weekend Features</a>
-        <a class="turn-next" href="{game_url(game, root)}">{game["title"]} <span class="folio">{game["page"]}</span></a>
+        {next_link}
       </nav>'''
-    return page(games, root, feature_url(f), plain, re.sub(r"<[^>]+>", "", f["deck"]),
-                f'Section B <span>·</span> Page {f["page"]}', main)
+    return page(games, root, feature_url(f), html.unescape(plain), html.unescape(re.sub(r"<[^>]+>", "", f["deck"])),
+                f'Section B <span>·</span> Page {f["page"]}', main, share_art=f["hero"])
 
 
 # The box shelf (C3). A game joins it as soon as its box faces exist: front.webp and spine-left.webp
@@ -818,18 +840,20 @@ def features_index(data, games):
     stories.sort(key=lambda x: x["date"], reverse=True)
     entries = []
     for f in stories:
-        g = by_slug[f["game"]]
+        ink, subject = feature_subject(f, by_slug, root)
+        if "pitch" not in f:
+            subject = "About " + subject
         hero = f["hero"]
-        entries.append(f'''          <article class="m-entry fa-entry sec-{g["ink"]}">
+        entries.append(f'''          <article class="m-entry fa-entry sec-{ink}">
             <a class="fa-thumb" href="{f["slug"]}/" tabindex="-1" aria-hidden="true">{img({**hero, "alt": ""}, root=root, small=800)}</a>
-            <p class="kickers"><span class="kicker k-{g["ink"]}">{f["kicker"]}</span></p>
+            <p class="kickers"><span class="kicker k-{ink}">{f["kicker"]}</span></p>
             <h2 class="hed hed-sm"><a href="{f["slug"]}/">{f["headline"]}</a></h2>
             <p class="fa-deck">{f["deck"]}</p>
-            <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>About <a href="{game_url(g, root)}">{g["title"]}</a></p>
+            <p class="fa-meta"><time datetime="{f["date"]}">{long_date(f["date"])}</time><span>·</span>{subject}</p>
           </article>''')
     main = f'''      <header class="section-head">
 {pennant_title("Weekend Feature", root + "assets/features/weekend-feature", 792, 132)}
-        <p class="deck">Our love letters to the games, puzzles and papers behind the ones on this shelf, newest first. The front page shows one at random; here are all {number(len(stories))}.</p>
+        <p class="deck">Our love letters to games, puzzles and newspapers, with an occasional peek at a work in progress. The front page shows one at random. Here are all {number(len(stories))}, newest first.</p>
       </header>
       <section class="m-grid fa-grid" aria-label="Weekend Features">
 {chr(10).join(entries)}
@@ -894,13 +918,15 @@ def features_menu(games, root, here, link):
     in the paper's game order and newest first within each game, ending with the archive page."""
     stories = FEATURE.get("data", {}).get("stories", [])
     groups = []
-    for g in games:
-        mine = [x for x in reversed(stories) if x["game"] == g["slug"]]
+    sections = [(g["slug"], g["title"]) for g in games]
+    sections.append((None, "Works in Progress"))
+    for slug, title in sections:
+        mine = [x for x in reversed(stories) if x.get("game") == slug]
         mine.sort(key=lambda x: x["date"], reverse=True)
         if mine:
             rows = "\n".join(f"                <li>{link(feature_url(x), x['index_line'])}</li>" for x in mine)
             groups.append(f'''            <div class="menu-group">
-              <p class="menu-hed">{g["title"]}</p>
+              <p class="menu-hed">{title}</p>
               <ul>
 {rows}
               </ul>
@@ -965,10 +991,17 @@ def hardware_page(games):
                 "Service Journalism <span>·</span> Page D1", main)
 
 
-def page(games, root, path, title, description, section, main, scripts="", game=None, stylesheet=None):
+def page(games, root, path, title, description, section, main, scripts="", game=None, stylesheet=None, share_art=None):
+    og_image = '<meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/boxes/og.jpg">'
+    if share_art:
+        og_image = f'''<meta property="og:image" content="https://the-color-pages.github.io/the-color-pages/{attr(share_art["src"])}">
+  <meta property="og:image:width" content="{share_art["width"]}">
+  <meta property="og:image:height" content="{share_art["height"]}">
+  <meta property="og:image:alt" content="{attr(share_art["alt"])}">'''
     return fill(PAGE_TEMPLATE.read_text(encoding="utf-8"), {
         "title": attr(title),
         "description": attr(description),
+        "og_image": og_image,
         "root": root,
         "section": section,
         "nav": nav(games, root, path),

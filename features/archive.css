@@ -1,3 +1,9 @@
+.fa-grid .fa-thumb img {
+  object-fit: contain;
+  object-position: center;
+  background: white;
+}
+
 .feature-pennants {
   width: min(18rem, 100%);
   margin: 0 auto;
