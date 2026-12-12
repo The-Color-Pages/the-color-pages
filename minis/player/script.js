@@ -185,7 +185,7 @@ class VM {
 const vm = new VM();
 
 async function startPrism() {
-  const config = await fetch("gbstudio.json");
+  const config = await fetch("gbstudio.json", {cache: "no-cache"});
   if (!config.ok) throw new Error("Could not load the game settings.");
   webConfig = { ...DEFAULT_WEB_CONFIG, ...await config.json() };
   const [module, rom] = await Promise.all([Binjgb(), fetch(webConfig.rom)]);

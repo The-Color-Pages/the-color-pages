@@ -1425,7 +1425,8 @@ def mini_config(item):
         "version": 1,
         # The hash keeps a browser from pairing a new page with a cached old ROM.
         "rom": f"game.gbc?v={version_of(rom.relative_to(ROOT))}",
-        "saveKey": f"the-color-pages.mini.{item['slug']}.sram.v1",
+        # Keep the old short-round records separate from full boards, lines and meters.
+        "saveKey": f"the-color-pages.mini.{item['slug']}.sram.v2",
         "project": {"name": item["title"], "author": "The Color Pages"},
         "colorCorrection": "default",
         "customControls": keys,
