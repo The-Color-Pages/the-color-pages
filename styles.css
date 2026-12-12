@@ -211,7 +211,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em;
   padding: 20px 0 24px;
 }
 .front .rail-hed { grid-column: 1 / -1; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(30%, 1fr)); gap: 16px; }
 .cards .game-card { margin-bottom: 0; display: flex; flex-direction: column; }
 .cards .card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .cards .card-body .pill { margin-top: auto; }
@@ -280,7 +280,6 @@ figcaption { font-family: var(--sans); font-size: .76rem; line-height: 1.45; col
   display: inline-block; margin-top: .8em; font-family: var(--sans); font-weight: 700; font-size: .74rem;
   color: var(--paper); background: var(--ink); border-radius: 999px; padding: .42em 1.3em;
 }
-.card-body .pill-soon { color: var(--ink); background: transparent; border: 1.5px solid var(--ink); padding: .32em 1.1em; }
 .mini-grid { display: grid; grid-template-columns: repeat(3, 18px); gap: 3px; padding: 6px; background: #1f2433; border-radius: 6px; border: 1.5px solid var(--ink); }
 .mini-grid i { width: 18px; height: 18px; border-radius: 3px; }
 .mini-grid i:nth-child(1) { background: #f05d5e; } .mini-grid i:nth-child(2) { background: #f79a3e; }
@@ -621,24 +620,9 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .menu-wide .menu-panel li + li a { border-top: 0; }
 .menu-note { margin-left: .4em; margin-right: auto; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
 
-/* ---------- Front-page layouts ----------
-   The stories vary down the page: a lead, a mirrored second story, then pairs. */
+/* ---------- Front-page news: the second story mirrors the first and third. ---------- */
 .story-mirror { grid-template-columns: minmax(0, 5.4fr) minmax(0, 4fr) minmax(0, var(--rail)); }
 .story-mirror .plate-frame { margin: 0 0 18px 8px; box-shadow: -4px 4px 0 var(--sec), -8px 8px 0 var(--m); }
-.story-pair {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  padding: 24px 0; border-top: 3px double var(--rule);
-}
-.story-half { padding: 0 22px; }
-.story-half:first-child { padding-left: 0; }
-.story-half:last-child { padding-right: 0; border-left: 1px solid var(--hair); }
-.story-half .plate { margin-bottom: 14px; }
-.story-half .plate-frame { max-width: 420px; }
-.story-thumb { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 0 18px; align-items: start; }
-.story-thumb .thumb { grid-column: 2; grid-row: 1; margin: 0; }
-.story-thumb .story { grid-column: 1; grid-row: 1; }
-.thumb img { border: 1px solid var(--ink); background: #10111c; }
-.thumb figcaption { margin-top: .4em; font-size: .68rem; }
 
 /* ---------- The collection: every box on one shelf, then the minis ---------- */
 .collection { padding-bottom: 8px; }
@@ -699,16 +683,11 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 1060px) {
   .menu-wide .menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; min-width: min(560px, calc(100vw - 40px)); }
-  .story-mirror { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
 }
 @media (max-width: 720px) {
   .feature-lead { grid-template-columns: 1fr; }
   .feature-body .clips li { grid-template-columns: 1fr; gap: 2px; }
   .menu-wide .menu-panel { grid-template-columns: 1fr; position: fixed; left: 12px; right: 12px; top: auto; min-width: 0; max-height: 70vh; overflow: auto; }
-  .story-pair { grid-template-columns: 1fr; }
-  .story-half { padding: 0 !important; border-left: 0 !important; }
-  .story-half + .story-half { margin-top: 22px; padding-top: 22px !important; border-top: 1px solid var(--hair); }
-  .story-thumb { grid-template-columns: minmax(0, 1fr) 110px; }
 }
 
 @media (max-width: 1020px) {
@@ -723,7 +702,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .index ol { columns: 2; column-gap: 26px; }
   .index li { break-inside: avoid; }
   .story-row { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); row-gap: 28px; }
-  .story-row .story { padding-right: 0; }
+  .story-mirror { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+  .story-row > :nth-child(2) { padding-right: 0; }
   .story-row .briefs { grid-column: 1 / -1; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 1fr 2fr; gap: 26px; align-items: start; }
   .briefs figure { margin: 0; }
   .load-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
@@ -753,13 +733,14 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   .menu-panel { left: 0; right: 0; transform: none; min-width: 0; top: 100%; box-shadow: 4px 4px 0 var(--c); }
   .front, .story-row, .trio, .load-grid, .feature-row { grid-template-columns: minmax(0, 1fr); }
   .front > *, .story-row > *, .mini, .load-grid article { padding: 0 !important; border-left: 0 !important; }
-  .front .plate, .story-row .story, .mini + .mini, .load-grid article + article { padding-top: 26px !important; border-top: 1px solid var(--hair); }
+  .front .plate, .story-row .plate + .story, .mini + .mini, .load-grid article + article { padding-top: 26px !important; border-top: 1px solid var(--hair); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cards .card-art { height: 78px; }
   .cards .card-body { padding: 10px 11px 12px; }
   .cards .card-body strong { font-size: 1.08rem; }
   .cards .card-body > span:nth-last-child(2) { display: none; }
   .cards .card-body .pill { margin-top: .7em; }
+  .mini-word i { width: min(6.6vw, 27px); }
   .mini-hive, .mini-grid, .mini-loop, .mini-fare { transform: scale(.82); }
   .front .rail-side { margin-top: 20px; }
   .front .around-town { padding-top: 10px !important; }
@@ -827,9 +808,9 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .box-card-links a { text-decoration: none; }
 .box-card-links a::after { content: " →"; }
 .box-card-links a:hover { text-decoration: underline; text-decoration-color: var(--sec); }
-@media (max-width: 1060px) {
-  .story-row .briefs.box-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
-  .story-row .box-card .box-card-art { margin: 0 0 14px; }
+@media (max-width: 1020px) {
+  .story-row .briefs.box-card { grid-template-columns: min(31%, 125px) 1fr; grid-template-rows: auto auto auto 1fr; gap: 0 18px; }
+  .story-row .box-card .box-card-art { grid-row: 1 / -1; margin: 0; }
 }
 
 /* ---------- Weekend Features menu ----------

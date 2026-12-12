@@ -1,17 +1,20 @@
 "use strict";
 
 (() => {
+  const now = new Date();
   const today = document.getElementById("today");
   if (today) {
-    today.textContent = new Date().toLocaleDateString("en-US", {
+    today.textContent = now.toLocaleDateString("en-US", {
       weekday: "long", year: "numeric", month: "long", day: "numeric"
     });
   }
 
-  // The Weekend Feature (B1) prints every story; show one at random on each load, and name it in Inside.
+  // Pins expire at the start of their date in the same local time as the masthead.
   const stories = [...document.querySelectorAll("#feature .feature-story")];
   if (stories.length > 1) {
-    const pick = stories[Math.floor(Math.random() * stories.length)];
+    const pinned = stories.find(({ dataset }) =>
+      dataset.pinUntil && now < new Date(`${dataset.pinUntil}T00:00:00`));
+    const pick = pinned || stories[Math.floor(Math.random() * stories.length)];
     stories.forEach((story) => { story.hidden = story !== pick; });
     const entry = document.querySelector('.index a[href="#feature"]');
     if (entry && pick.dataset.index) entry.textContent = pick.dataset.index;
