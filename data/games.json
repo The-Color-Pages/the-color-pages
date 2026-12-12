@@ -571,11 +571,12 @@
   "feature": {
     "page": "B1",
     "label": "The Weekend Feature",
-    "_stories": "Every Weekend Feature, newest or oldest first. B1 on the front always shows the one with the latest `date`: its headline, hero image (or `banner`, if given, a wide promotional image used instead) and first `lede` paragraphs (default 1), then a jump to features/<slug>/. The article itself lives in data/features/<slug>.html; `{root}` in it is the path back to the site root. Each story gets its own page.",
+    "_stories": "B1 picks a random story on each load. Set `pin_until` on a story to hold it until local midnight at the start of that date. Without JavaScript, B1 shows the latest story. Each preview has a headline, hero image (or wide `banner`), the first `lede` paragraphs (default 1) and a jump to features/<slug>/. The article lives in data/features/<slug>.html and uses `{root}` for the path back to the site root.",
     "stories": [
       {
         "slug": "home-for-the-holidays",
         "date": "2026-12-07",
+        "pin_until": "2027-01-15",
         "game": "air-and-fir",
         "kicker": "Love Letters",
         "headline": "Home for the Holidays: Up the Hudson for a Fir, Home Before&nbsp;Dark",

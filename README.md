@@ -29,11 +29,17 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | Box Scores, C2 | `box-scores/` | every game's Box Score, with links to turn its 3D box and cartridge, emulator artwork and the manual; play, downloads, release notes and GitHub stay on the game page |
 | Minis, N | `minis/` and `minis/<slug>/` | `minis` in `data/games.json`, `src/mini.template.html` and the shared player in `minis/player/` |
 
-The front page reports the news: for a game with a GitHub release, its story prints the latest release notes' opening line and first three items, then a jump line ("Full release notes on A1") to the notes on the game's page. A game with no release yet prints the opening of its story, its lede, and a "Continued on A3" jump instead. `lede` in a game's entry sets how many paragraphs that lede has; it defaults to two. Once a game has a release, its version and release date on the site follow that release, and its .gbc and .pocket buttons link to the release's version-named files (for example `HoneyTilt-v1.0.0.gbc`) when the release has them. Each game page opens with the box's cover art (`cover` in `games.json`) and carries the full story, the Box Score and the game's GitHub release notes.
+### Front page
 
-Every guide link on the site goes to the game's manual, including README links inside release notes. Links to a game's repository appear only in its release notes, in its game page's footer and in the front page's footer. Games in beta are listed in the **Around Town** box under the cards.
+**Today’s Games** lists only games with `status` set to `released` in `data/games.json`. **Around Town** lists every other game. Open betas keep their play and bug report links there. A published build can make the news while the game is still in testing.
 
-The section bar under the press strip is built by `nav()` in `build.py`, the same on every page. Games, Box Shelf (box renders and manuals) and Special Features open as menus. Each is a `<details>` element, so it works by tap and keyboard without script; `script.js` only closes the others, and closes menus on Escape or an outside click.
+The news covers the three games with the most recent published updates, including alphas and betas. Each game gets at most one story. Ties follow the game order in `data/games.json`. Each story prints the opening of the release notes and up to three items, then links to the full changelog on the game's page.
+
+**The Weekend Feature** and the Minis appear between stories two and three. B1 rotates randomly on page load. Set `pin_until` on a story in `feature.stories` to hold it until the start of that date in the reader’s local time. For example, `"pin_until": "2027-01-15"` keeps *Home for the Holidays* in place through January 14. The Inside entry follows the displayed story. Without JavaScript the newest feature appears.
+
+The Box Shelf follows the catalog in game order and grows when a new game gets box art. Release dates and news placement do not reorder it.
+
+`nav()` in `build.py` builds the section bar. Games and Weekend Features open as menus. On the front page, readers can find manuals through Inside, Box Scores and the Box Shelf. Interior pages also include Manuals in the section bar.
 
 ## Manuals and release notes
 
@@ -66,7 +72,11 @@ Every game's story, card, byline, download buttons, Box Score table and hardware
 python3 build.py
 ```
 
-Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta`, `pre-release` or `coming-soon`. It sets the badge in the byline and the Status row of the Box Score. Only released and beta games get a square in Today's Games; beta, pre-release and coming-soon games are listed in Around Town. The front-page stories carry no buttons; game pages do. Released and beta games get Play and download buttons; a pre-release game gets dashed "coming" buttons. Download buttons point to each repository's latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button. The Weekend Feature at page B1 is the `feature` block; point its `game` at another slug to rotate it. The front page's footer carries an Accessibility section, from `feature.sidebar`, listing every game with an `access` block: its grayscale support first, then its color-blind modes, with a grayscale picture from `sidebar.figures` when one is in that game's asset folder.
+Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta`, `pre-release` or `coming-soon`. It sets the front-page listing, the badge in the byline and the Status row of the Box Score.
+
+Released and beta games get Play and download buttons. A pre-release game gets dashed "coming" buttons. The latest full GitHub release supplies the version and release date. Download buttons use versioned files when available and otherwise point to the latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button.
+
+The front page's Accessibility section comes from `feature.sidebar`. It lists every game with an `access` block, showing grayscale support first, then color-blind modes, with a grayscale picture from `sidebar.figures` when one is in that game's asset folder.
 
 Each game page leads with the cover art and puts the box art at the top of the sidebar, captioned "<Game> cover art" and "<Game> box art". Both link to full-size PNGs for emulator front ends: `assets/<slug>/cover-art.png` (the box illustration) and `assets/<slug>/box-art.png` (the box front, from the Box Shelf renders). Replace those files when the art changes.
 
