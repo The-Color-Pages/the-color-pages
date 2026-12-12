@@ -571,12 +571,13 @@
   "feature": {
     "page": "B1",
     "label": "The Weekend Feature",
-    "_stories": "B1 picks a random story on each load. Set `pin_until` on a story to hold it until local midnight at the start of that date. Without JavaScript, B1 shows the latest story. Each preview has a headline, hero image (or wide `banner`), the first `lede` paragraphs (default 1) and a jump to features/<slug>/. The article lives in data/features/<slug>.html and uses `{root}` for the path back to the site root.",
+    "_stories": "B1 picks a random story on each load. Set `pin_until` on a story to hold it until local midnight at the start of that date. Without JavaScript, B1 shows the latest story. For Home for the Holidays, `poster_headline` replaces the excerpt with a link over the ad photograph. A standard preview has a headline, hero image (or wide `banner`), the first `lede` paragraphs (default 1) and a jump to features/<slug>/. The article lives in data/features/<slug>.html and uses `{root}` for the path back to the site root.",
     "stories": [
       {
         "slug": "home-for-the-holidays",
         "date": "2026-12-07",
         "pin_until": "2027-01-15",
+        "poster_headline": "Have you seen our<br> <em>full-page advertisement?</em>",
         "game": "air-and-fir",
         "kicker": "Love Letters",
         "headline": "Home for the Holidays: Up the Hudson for a Fir, Home Before&nbsp;Dark",

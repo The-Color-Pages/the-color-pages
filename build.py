@@ -478,14 +478,21 @@ def feature_url(f, root=""):
 
 
 def feature_story(f, game, shown):
-    """One story's B1 block: label, headline, photo (a wide `banner` when the story has one, else the
-    hero figure), opening paragraph and a jump to the full article."""
+    """B1 can lead with an illustrated poster or an excerpt. Both link to the full article."""
+    pin = f' data-pin-until="{attr(f["pin_until"])}"' if f.get("pin_until") else ""
+    attrs = f'data-feature="{f["slug"]}" data-index="{attr(html.unescape(f["index_line"]))}"{pin}{"" if shown else " hidden"}'
+    label = f'{f["label"]} <span class="folio">Page {f["page"]}</span>'
+    if f.get("poster_headline"):
+        return f'''        <div class="feature-story feature-poster" {attrs}>
+          <a class="section-label" href="{feature_url(f)}">{label}<span class="visually-hidden"> — {f["headline"]}</span></a>
+          <h2><a href="{feature_url(f)}">{f["poster_headline"]}</a></h2>
+        </div>'''
+
     lede = re.findall(r"<p[^>]*>.*?</p>", feature_body(f), re.S)[:f.get("lede", 1)]
     hero = f.get("banner") or f["hero"]
-    pin = f' data-pin-until="{attr(f["pin_until"])}"' if f.get("pin_until") else ""
-    return f'''        <div class="feature-story" data-feature="{f["slug"]}" data-index="{attr(html.unescape(f["index_line"]))}"{pin}{"" if shown else " hidden"}>
+    return f'''        <div class="feature-story" {attrs}>
           <header class="section-head">
-            <p class="section-label">{f["label"]} <span class="folio">Page {f["page"]}</span></p>
+            <p class="section-label">{label}</p>
             <p class="feature-game">This week: <a href="{game_url(game)}">{game["title"]}</a></p>
             <h2 class="hed hed-lg"><a href="{feature_url(f)}">{f["headline"]}</a></h2>
             <p class="deck">{f["deck"]}</p>

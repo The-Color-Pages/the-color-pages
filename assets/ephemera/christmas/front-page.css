@@ -55,3 +55,115 @@
   .front .around-town.holiday-town { padding-top: 0 !important; }
   .holiday-town #around-town-hed::after { width: 52px; }
 }
+
+/* The B1 poster uses a WebP copy of tools/ad/photo.png, before the ad's lettering. */
+.feature-sec {
+  --poster-photo: url("../../features/home-for-the-holidays/photo.webp");
+  --poster-gold: #ebcc8f;
+  --poster-rule: rgba(250, 230, 194, .67);
+}
+.feature-poster {
+  position: relative;
+  height: 100%;
+  min-height: clamp(518px, 59vw, 732px);
+  padding: clamp(20px, 2vw, 25px) 1rem 0;
+  text-align: center;
+  color: #fbf4e6;
+  background:
+    linear-gradient(rgba(6, 10, 20, .94), rgba(6, 10, 20, .77) 15%, rgba(6, 10, 20, .46) 25%, transparent 43%),
+    linear-gradient(to top, rgba(5, 10, 16, .38), transparent 15%),
+    #0b111c var(--poster-photo) center 58% / cover no-repeat;
+}
+.feature-poster a { text-decoration: none; }
+.feature-poster .section-label { position: relative; z-index: 1; border-color: currentColor; }
+.feature-poster .section-label:hover { color: var(--poster-gold); border-color: currentColor; }
+.feature-poster h2 {
+  margin-top: clamp(10px, 1vw, 12px);
+  font: 500 clamp(29px, 4.08vw, 50.5px)/1.045 var(--display);
+  letter-spacing: -.012em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+.feature-poster h2 a::after { content: ""; position: absolute; inset: 0; }
+.feature-poster h2 a:is(:hover, :focus-visible) em {
+  text-decoration: underline 1px var(--poster-gold);
+  text-underline-offset: .15em;
+}
+.feature-poster h2 a:focus-visible { outline: none; box-shadow: none; }
+.feature-poster h2 a:focus-visible::after { outline: 3px solid var(--poster-gold); outline-offset: -5px; }
+
+/* Follow the visible story when B1 rotates. Keep the blur behind the Minis only. */
+.feature-sec:has(.feature-poster:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) max(24.2%, 215px);
+  padding: 0;
+  background: #0b111c;
+  color: #fbf4e6;
+
+  & .feature-main { padding: 0; }
+  & .section-label {
+    margin: 0;
+    padding: .38em .05em;
+    line-height: 1.28;
+    letter-spacing: .19em;
+    border-color: var(--poster-rule);
+  }
+  & .folio { color: var(--poster-gold); font-size: .94em; }
+  & .section-label:focus-visible, & .mini-tile:focus-visible {
+    outline: 3px solid var(--poster-gold);
+    outline-offset: 4px;
+  }
+  & .minis-col {
+    --sec: var(--c);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(20px, 2vw, 25px) clamp(17px, 2.05vw, 26px) clamp(30px, 4.5vw, 56px);
+    border-left-color: rgba(248, 225, 176, .48);
+  }
+  & .minis-col::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -26px;
+    background:
+      linear-gradient(rgba(7, 12, 22, .83), rgba(7, 12, 22, .5) 38%, rgba(7, 12, 22, .53) 60%, rgba(7, 12, 22, .76)),
+      var(--poster-photo) 95% 58% / auto 156% no-repeat;
+    filter: blur(11px);
+  }
+  & .minis-col-hed { font-size: clamp(1.25rem, 1.82vw, 1.5rem); margin: .66em 0 1.76em; }
+  & .mini-tiles {
+    width: 100%;
+    flex: 1;
+    grid-auto-rows: max-content;
+    align-content: space-between;
+    gap: 18px clamp(12px, 1.4vw, 17px);
+  }
+  & .mini-tile { color: inherit; }
+  & .mini-tile span { margin-top: .9em; font-size: clamp(.73rem, 1.03vw, .86rem); line-height: 1.24; }
+
+  @media (max-width: 760px) {
+    display: block;
+    & .feature-poster {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1 / 1.05;
+      max-height: 635px;
+      padding-top: clamp(20px, 5vw, 29px);
+      background-position: center 62%;
+    }
+    & .feature-poster h2 { font-size: clamp(22px, 7.85vw, 46px); margin-top: clamp(12px, 3.8vw, 22px); line-height: 1.07; }
+    & .section-label { font-size: .67rem; letter-spacing: .16em; }
+    & .minis-col { border-left: 0; border-top: 1px solid var(--poster-rule); padding: 24px 20px 28px; }
+    & .minis-col::before { background-size: cover; background-position: center 88%; }
+    & .minis-col-hed { margin: .55em 0 1em; }
+    & .mini-tiles { flex: none; max-width: 24rem; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 13px; }
+    & .mini-tile span { font-size: clamp(.67rem, 2.85vw, .74rem); }
+  }
+  @media (min-width: 605px) and (max-width: 760px) {
+    & .feature-poster { padding-top: 22px; background-position: center 58%; }
+    & .feature-poster h2 { margin-top: 12px; font-size: 41px; }
+  }
+}
