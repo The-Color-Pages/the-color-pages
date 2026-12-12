@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rom": "game.gbc?v=23cbd966ef",
-  "saveKey": "the-color-pages.mini.mahjong.sram.v1",
+  "rom": "game.gbc?v=b1ba48febe",
+  "saveKey": "the-color-pages.mini.mahjong.sram.v2",
   "project": {
     "name": "Mahjong",
     "author": "The Color Pages"

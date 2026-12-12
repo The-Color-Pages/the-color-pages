@@ -895,12 +895,12 @@
     }
   },
   "minis": {
-    "headline": "Five Minis, One Round at a Time",
-    "deck": "The win-back games from Prism Sudoku, pulled out to play on their own. Each round raises the goal. Lose once and the run is over.",
+    "headline": "Five Minis, Five Full Games",
+    "deck": "Clear the whole minefield, send every card home or match the last pair. In Block Run and Prism Ski, see how long you can keep going.",
     "index_line": "Five minigames to play right here",
     "text": [
-      "Prism Sudoku hands out a minigame when an Insane grid goes wrong. Here they stand alone, with no Sudoku at stake.",
-      "Every mini opens on its own title page with your best run. Press Start, and round one asks for the goal three unfinished boxes would set, then adds to it after each round you win. Your best run stays in this browser. The minis are played on this page only and aren’t offered as downloads."
+      "Prism Sudoku gives you a short challenge to win back a grid. Here, clearing a board earns you a fresh one. How many can you finish in a row?",
+      "Your browser keeps your best streak in Minesweeper, Free Cell and Mahjong, your most lines in Block Run and your longest run in Prism Ski. The minis are only available to play here."
     ],
     "from": "prism",
     "items": [
@@ -910,8 +910,8 @@
         "ink": "m",
         "folio": "N1",
         "headline": "Four Open Squares and a Field of Ten Mines",
-        "text": "One corner of the 9×9 field starts open, so the first move is a deduction. Round one asks for 9 safe squares. Each round you win adds 2, up to 36.",
-        "alt": "Minesweeper on a nine by nine field with four squares open in one corner and ten mines to find.",
+        "text": "Ten mines hide in a 9×9 field. Four safe squares start open. Reveal all 67 others to win. Each number counts the mines touching that square, including diagonally.",
+        "alt": "A 9×9 minefield with four squares open in the lower left, a shield and 67 safe squares to uncover.",
         "controls": [
           [
             "Move",
@@ -934,7 +934,7 @@
             "Enter"
           ]
         ],
-        "ending": "Dig up a mine and the run ends."
+        "ending": "Your shield absorbs the first mine on each board. A second mine ends your streak."
       },
       {
         "slug": "block-run",
@@ -942,8 +942,8 @@
         "ink": "c",
         "folio": "N2",
         "headline": "Clear the Lines Before the Stack Tops Out",
-        "text": "Move, turn and drop. Round one asks for 3 lines, and each round you win adds one more. The opening straight piece drops into a four-wide gap.",
-        "alt": "Block Run. A straight piece hovers over an empty well with a three-line goal.",
+        "text": "Drop the opening bar into the four-square gap. Fill a row to clear it and make room for more blocks. Every ten lines the pieces fall faster, up to level 10.",
+        "alt": "Block Run at level 1. A straight piece lines up with a gap in the bottom row.",
         "controls": [
           [
             "Move",
@@ -966,16 +966,16 @@
             "Enter"
           ]
         ],
-        "ending": "Let the stack reach the top and the run ends."
+        "ending": "Play until the stack reaches the top. Your record is the number of lines cleared."
       },
       {
         "slug": "prism-ski",
         "title": "Prism Ski",
         "ink": "y",
         "folio": "N3",
-        "headline": "Fifty Meters a Box, Mind the Trees",
-        "text": "Steer past pines and other skiers, thread the gates and hit the ramps for tricks. Round one is 150 meters. Each round you win adds 25, up to 600.",
-        "alt": "Prism Ski. A skier in red heads downhill toward three pine trees with a 150 meter goal.",
+        "headline": "How Far Can You Ski?",
+        "text": "Steer around pines and other skiers on an endless slope. Tuck for speed or hop over a tree. Thread the gates and land tricks off ramps for extra meters.",
+        "alt": "A skier in red starts down the slope. The distance counter reads two meters.",
         "controls": [
           [
             "Steer",
@@ -998,7 +998,7 @@
             "Enter"
           ]
         ],
-        "ending": "Hit a tree or another skier and the run ends."
+        "ending": "A collision or an unfinished trick on landing ends your run."
       },
       {
         "slug": "free-cell",
@@ -1006,8 +1006,8 @@
         "ink": "c",
         "folio": "N4",
         "headline": "Thirty-Two Cards, Four Cells, One Clock",
-        "text": "Ace to 8 in four suits. Build down in alternating colors and send cards home before time runs out. Round one asks for 9 cards. Each round you win adds 2, up to all 32.",
-        "alt": "Free Cell. Eight columns of cards from Ace to 8 under four empty cells and four homes.",
+        "text": "Send all 32 cards home by suit, from Ace through 8, in 5 minutes and 16 seconds. Build down in alternating colors. Each of the four free cells holds one card.",
+        "alt": "Free Cell with eight columns, four empty cells and a counter showing 2 of 32 cards home.",
         "controls": [
           [
             "Move",
@@ -1026,7 +1026,7 @@
             "Enter"
           ]
         ],
-        "ending": "Run out the clock and the run ends."
+        "ending": "Beat the clock to start a new deal and keep your streak going."
       },
       {
         "slug": "mahjong",
@@ -1034,8 +1034,8 @@
         "ink": "m",
         "folio": "N5",
         "headline": "Match the Free Tiles Before Time Runs Out",
-        "text": "Thirty-six tiles of Prism Sudoku’s nine pieces. A tile is free with nothing on top and an open side. Round one asks for 6 pairs. Each round you win adds one, up to 18.",
-        "alt": "Mahjong. Four rows of colored, numbered tiles with a six-pair goal.",
+        "text": "Match all 18 pairs in 2 minutes and 18 seconds. A tile is free when nothing covers it and its left or right side is open.",
+        "alt": "Mahjong with a fresh stack of 36 tiles, 18 pairs to match and 2:18 on the clock.",
         "controls": [
           [
             "Move",
@@ -1058,7 +1058,7 @@
             "Enter"
           ]
         ],
-        "ending": "Run out the clock and the run ends."
+        "ending": "Clear the table before time runs out to keep your streak going."
       }
     ]
   }

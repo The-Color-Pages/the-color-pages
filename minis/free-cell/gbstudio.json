@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rom": "game.gbc?v=78477f2392",
-  "saveKey": "the-color-pages.mini.free-cell.sram.v1",
+  "rom": "game.gbc?v=b21f94a743",
+  "saveKey": "the-color-pages.mini.free-cell.sram.v2",
   "project": {
     "name": "Free Cell",
     "author": "The Color Pages"

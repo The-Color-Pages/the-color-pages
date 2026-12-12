@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rom": "game.gbc?v=4facb01600",
-  "saveKey": "the-color-pages.mini.prism-ski.sram.v1",
+  "rom": "game.gbc?v=5c5be5f397",
+  "saveKey": "the-color-pages.mini.prism-ski.sram.v2",
   "project": {
     "name": "Prism Ski",
     "author": "The Color Pages"
