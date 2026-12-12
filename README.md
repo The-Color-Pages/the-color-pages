@@ -24,6 +24,7 @@ The site is plain HTML, CSS and a few lines of JavaScript.
 | A1–A7, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
 | The Manuals, section front | `manuals/` | every game's manual |
 | M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` or its illustrated print manuscript |
+| Weekend Features, B1 | `features/` and `features/<slug>/` | `feature.stories` in `data/games.json` and the articles in `data/features/` |
 | Special Features, S1 | `special-features/` | `special_features` in `data/games.json`, plus the box shelf |
 | Play on Hardware, D1 | `play-on-hardware/` | `src/hardware.template.html` (steps, official how-to links, emulator listings) and each game's downloads (the Downloads table) |
 | Box Scores, C2 | `box-scores/` | every game's Box Score, with links to turn its 3D box and cartridge, emulator artwork and the manual; play, downloads, release notes and GitHub stay on the game page |
@@ -85,6 +86,14 @@ To preview the site, serve this folder:
 ```sh
 python3 -m http.server 4173
 ```
+
+## Weekend Features
+
+Unless a story is pinned, B1 rotates through `feature.stories` on each visit and shows the latest dated story without JavaScript. Each story’s `lede` controls how many opening paragraphs appear on the front page (one by default).
+
+For a game still at the pitch stage, replace the story’s `game` field with `"pitch": { "label": "A Playdate game in development", "ink": "g" }`. It appears under Works in Progress in the Weekend Features menu without a cartridge listing or game link.
+
+Use an original illustration from the article for `hero`. Store it in `assets/features/<slug>/` and include it in `data/features/<slug>.html` with `src="{root}assets/features/<slug>/…"`. Gameplay captures can illustrate the rules inside the story. The standard front-page excerpt, archive and link preview all use the same key art. A seasonal `poster_headline` uses the article’s full-page advertisement on B1. Run `python3 tools/make_thumbs.py` after changing artwork, then rebuild with `python3 build.py`.
 
 ## Minis
 

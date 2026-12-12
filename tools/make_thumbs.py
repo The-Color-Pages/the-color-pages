@@ -31,7 +31,7 @@ def make(src, width, quality=82):
         return
     out = path.with_name(f"{path.stem}.{width}.webp")
     with Image.open(path) as im:
-        if im.width <= width:
+        if im.width < width:
             return
         im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -52,9 +52,7 @@ def main():
             for face in ("front", "back"):
                 make(f"{d}/{face}.webp", 96, quality=70)
     for story in data["feature"]["stories"]:
-        for f in (story["hero"], story.get("banner")):
-            if f and f.get("smooth"):
-                make(f["src"], 800)
+        make(story["hero"]["src"], 800)
 
 
 if __name__ == "__main__":
