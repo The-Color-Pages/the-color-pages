@@ -529,26 +529,14 @@ def feature_story(f, by_slug, shown):
 def feature(data, by_slug):
     """B1 and the accessibility note on the front, as (feature, accessibility). All stories are printed
     so script.js can show the pinned story or pick one at random. Without script the latest one shows. The
-    accessibility note sits in the footer, after the colophon, grayscale first."""
+    footer describes display options across all games."""
     f = latest_story(data)
     sec = data["feature"]
     stories = "\n".join(
         feature_story({**x, "page": sec["page"], "label": sec["label"]}, by_slug, x["slug"] == f["slug"])
         for x in sorted(sec["stories"], key=lambda x: x["date"], reverse=True))
     s = f["sidebar"]
-    figs = {x["src"].split("/")[1]: x for x in s["figures"]}
-    entries = []
-    for g in by_slug.values():
-        if not g.get("access"):
-            continue
-        fig = figs.get(g["cover"]["src"].split("/")[1])
-        thumb = f'\n            <span class="foot-access-thumb">{img(fig)}</span>' if fig else ""
-        entries.append(f'''          <li>{thumb}
-            <p><a href="{game_url(g)}">{g["title"]}</a>
-              <span><b>Grayscale.</b> {g["access"]["grayscale"]}</span>
-              <span><b>Color-blind.</b> {g["access"]["colorblind"]}</span></p>
-          </li>''')
-    lede = " ".join(re.sub(r"<[^>]+>", "", t) for t in s["text"])
+    access_copy = "\n".join(f"        <p>{line}</p>" for line in s["text"])
     return f'''      <!-- {f["page"]} WEEKEND FEATURE with the Minis column beside it -->
       <section class="supplement feature-sec" id="feature">
         <div class="feature-main">
@@ -557,10 +545,7 @@ def feature(data, by_slug):
 {minis_column(data["minis"])}
       </section>''', f'''      <section class="foot-access" id="access" aria-labelledby="access-hed">
         <h2 class="foot-access-hed" id="access-hed">{s["kicker"]}: {s["headline"]}</h2>
-        <p>{lede}</p>
-        <ul class="foot-access-list">
-{chr(10).join(entries)}
-        </ul>
+{access_copy}
       </section>'''
 
 

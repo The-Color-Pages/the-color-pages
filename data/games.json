@@ -49,10 +49,6 @@
         "caption": "Sane mode turns away a duplicate, then accepts the last pieces of the puzzle.",
         "credit": "Captured from the cartridge"
       },
-      "access": {
-        "colorblind": "Palettes for deuteranopia, protanopia and tritanopia, with color names or digits on every piece.",
-        "grayscale": "Nine black-and-white symbols. Every display works in both modes and difficulties."
-      },
       "cover": {
         "src": "assets/prism/cover-art.jpg", "width": 960, "height": 720, "smooth": true
       },
@@ -117,10 +113,6 @@
         "alt": "An Inkspring board in Marathon mode. The score reaches 53 on the third guess, a heating-up message appears and flames flicker around the D key.",
         "caption": "CRANE, STARE, then FIELD. The third scoring guess in a row sets the selected key on fire.",
         "credit": "Captured from the cartridge"
-      },
-      "access": {
-        "colorblind": "Every clue has its own shape as well as its color.",
-        "grayscale": "Settings → Screen → B&amp;W draws the whole game in grays, with clues told apart by shade and shape."
       },
       "cover": {
         "src": "assets/inkspring/cover-art.jpg", "width": 960, "height": 720, "smooth": true
@@ -901,12 +893,8 @@
       "kicker": "Accessibility",
       "headline": "Grayscale and Color-Blind Modes",
       "text": [
-        "These games don’t depend on color alone. Grayscale suits the paper too.",
-        "<span class=\"aside-note\">This paper has a black-and-white edition. The switch is at the top of the page.</span>"
-      ],
-      "figures": [
-        { "src": "assets/prism/grayscale.png", "width": 160, "height": 144, "alt": "A Prism Sudoku board in grayscale, where each of the nine pieces is a distinct black-and-white symbol.", "caption": "Prism Sudoku in grayscale: nine symbols, no color needed." },
-        { "src": "assets/inkspring/black-and-white.png", "width": 320, "height": 288, "alt": "An Inkspring Marathon board on the black and white screen. Absent letters are pale, misplaced letters mid gray and correct letters black with a white letter.", "caption": "Inkspring on its black and white screen: the clues read by shade." }
+        "Every game we make supports or will soon support grayscale and three color-blind modes, one each for deuteranopia, protanopia and tritanopia.",
+        "To read the paper in black and white, use the <a href=\"#edition-toggle\">switch at the top of the page</a>."
       ]
     }
   },

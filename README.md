@@ -77,7 +77,7 @@ Commit the regenerated pages with your change. A pull request check runs `python
 
 Released and beta games get Play and download buttons. A pre-release game gets dashed "coming" buttons. The latest full GitHub release supplies the version and release date. Download buttons use versioned files when available and otherwise point to the latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button.
 
-The front page's Accessibility section comes from `feature.sidebar`. It lists every game with an `access` block, showing grayscale support first, then color-blind modes, with a grayscale picture from `sidebar.figures` when one is in that game's asset folder.
+The front page’s Accessibility section uses `feature.sidebar` for a catalog-wide note on grayscale and the three color-blind modes, followed by a link to the paper’s black-and-white edition switch.
 
 Each game page leads with the cover art and puts the box art at the top of the sidebar, captioned "<Game> cover art" and "<Game> box art". Both link to full-size PNGs for emulator front ends: `assets/<slug>/cover-art.png` (the box illustration) and `assets/<slug>/box-art.png` (the box front, from the Box Shelf renders). Replace those files when the art changes.
 
