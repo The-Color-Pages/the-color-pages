@@ -9,6 +9,21 @@
     });
   }
 
+  // Give each page a different closing line, keeping it still while the reader is there.
+  const mottos = document.querySelectorAll(".colophon-motto span");
+  if (mottos.length > 1) {
+    let pick = 0;
+    try {
+      const key = "the-color-pages.nextMotto";
+      const next = Number(localStorage.getItem(key));
+      if (mottos[next]) pick = next;
+      localStorage.setItem(key, (pick + 1) % mottos.length);
+    } catch {
+      pick = Math.floor(Math.random() * mottos.length);
+    }
+    mottos.forEach((motto, index) => { motto.hidden = index !== pick; });
+  }
+
   // Pins expire at the start of their date in the same local time as the masthead.
   const stories = [...document.querySelectorAll("#feature .feature-story")];
   if (stories.length > 1) {
