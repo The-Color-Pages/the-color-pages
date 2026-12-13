@@ -32,6 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 DATA = ROOT / "data" / "games.json"
 TEMPLATE = ROOT / "src" / "index.template.html"
 PAGE_TEMPLATE = ROOT / "src" / "page.template.html"
+COLOPHON_TEMPLATE = ROOT / "src" / "colophon.template.html"
 MINI_TEMPLATE = ROOT / "src" / "mini.template.html"
 
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
@@ -744,24 +745,39 @@ def repo_url(game):
     return f"https://github.com/gastevens/{game['repo']}"
 
 
-def colophon(games, repos=False, game=None):
-    """The footer. Repository links live only here and in release notes: every released game's on the
-    front page (`repos`), and just the game's own on its page (`game`). Elsewhere names stay plain."""
+def release_summary(games, repos=False):
+    """Count playable releases, including open betas. Link the titles on the front page."""
     released = [g for g in games if playable(g)]
     coming = [g for g in games if not playable(g)]
-    beta = [g["title"] for g in games if status(g) == "beta"]
-    text = (f"{number(len(released)).capitalize()} games are free to play now: "
-            + words(f'<a href="{repo_url(g)}">{g["title"]}</a>' if repos else g["title"] for g in released) + ".")
-    if beta:
-        text += f" {words(beta)} {'is' if len(beta) == 1 else 'are'} in beta."
+    titles = words(f'<a href="{repo_url(g)}">{attr(g["title"])}</a>'
+                   if repos and g.get("repo") else attr(g["title"]) for g in released)
+    text = f"The Color Pages has released {number(len(released))} {'game' if len(released) == 1 else 'games'}"
+    text += f": {titles}." if titles else "."
     if coming:
-        text += f" {words(g['title'] for g in coming)} {'is' if len(coming) == 1 else 'are'} in pre-release."
-    if game and game.get("repo"):
-        text += (f' {game["title"]}’s source, ROM and release history are in '
-                 f'<a href="{repo_url(game)}">{game["repo"]}</a> on GitHub.')
-    elif game:
-        text += f" {game['title']} doesn’t have a public repository yet."
+        names = words(attr(g["title"]) for g in coming)
+        noun, verb = ("title", "is") if len(coming) == 1 else ("titles", "are")
+        text += f" <br>{number(len(coming)).capitalize()} other {noun}, {names}, {verb} in development."
     return text
+
+
+def game_credit(game):
+    """Keep the individual game's repository link with its credits."""
+    if game and game.get("repo"):
+        return (f'{attr(game["title"])}’s source, ROM and release history are in '
+                f'<a href="{repo_url(game)}">{game["repo"]}</a> on GitHub. ')
+    if game:
+        return f"{attr(game['title'])} doesn’t have a public repository yet. "
+    return ""
+
+
+def colophon(games, root="", game=None, access=""):
+    """The paper's shared footer. Inside pages link the nameplate back to the front."""
+    return fill(COLOPHON_TEMPLATE.read_text(encoding="utf-8").rstrip(), {
+        "nameplate": f'<a href="{root}">The Color Pages</a>' if root else "The Color Pages",
+        "releases": release_summary(games, repos=not root),
+        "access": "\n" + access if access else "",
+        "game_credit": game_credit(game),
+    })
 
 
 def around_town(games, root=""):
@@ -991,7 +1007,7 @@ def page(games, root, path, title, description, section, main, scripts="", game=
         "section": section,
         "nav": nav(games, root, path),
         "main": main,
-        "colophon": colophon(games, game=game),
+        "colophon": colophon(games, root, game),
         "scripts": scripts,
         "section_stylesheet": (f'\n  <link rel="stylesheet" href="{root}{stylesheet}?v={version_of(stylesheet)}">'
                                if stylesheet else ""),
@@ -1490,8 +1506,7 @@ def build_front(data):
         "feature": feature_html,
         "third_story": "\n\n".join(stories[2:]),
         "shelf": shelf(games),
-        "access": access_html,
-        "colophon": colophon(games, repos=True),
+        "colophon": colophon(games, access=access_html),
         "v_styles": version_of("styles.css"),
         "v_christmas": version_of("assets/ephemera/christmas/front-page.css"),
         "v_script": version_of("script.js"),
