@@ -1,27 +1,27 @@
 # The Color Pages
 
-The weekend games section, in full color. A small newspaper of free Game Boy Color games: three to play now and three more on the way.
+The weekend games section, in full color. Three games released, eight in development and illustrated Weekend Features on games for Game Boy Color and Playdate.
 
-**[Read The Color Pages](https://gastevens.github.io/the-color-pages/)**
+**[Read The Color Pages](https://the-color-pages.github.io/the-color-pages/)**
 
-| Game | Status | Version | Play | Source |
+| Game | Status | Version | Play | Public project |
 | --- | --- | --- | --- | --- |
-| Prism Sudoku | Released | 3.2 | [In your browser](https://gastevens.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/gastevens/your-prism-sudoku) |
-| Inkspring | Released | 1.10.0 | [In your browser](https://gastevens.github.io/your-inkspring/) | [your-inkspring](https://github.com/gastevens/your-inkspring) |
-| Honey Tilt | Beta | 1.0.0 | [In your browser](https://gastevens.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/gastevens/your-honey-tilt) |
-| Cypher Grid Zero | Pre-release | In development | Not yet | Not public yet |
+| Prism Sudoku | Released | 3.4 | [In your browser](https://the-color-pages.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/The-Color-Pages/your-prism-sudoku) |
+| Inkspring | Released | 1.12.0 | [In your browser](https://the-color-pages.github.io/your-inkspring/) | [your-inkspring](https://github.com/The-Color-Pages/your-inkspring) |
+| Honey Tilt | Open beta | 1.1.0 | [In your browser](https://the-color-pages.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/The-Color-Pages/your-honey-tilt) |
+| Cypher Grid Zero | Pre-release | 0.9.0 beta 1 | [Download the HTML player](https://github.com/The-Color-Pages/your-cypher-grid-zero/releases/tag/v0.9.0-beta.1) | [your-cypher-grid-zero](https://github.com/The-Color-Pages/your-cypher-grid-zero) |
 | Excitebird | Pre-release | In development | Not yet | Not public yet |
-| Lefty Taxi | Pre-release | In development | Not yet | Not public yet |
-| Air & Fir | Pre-release | In development | Not yet | Not public yet |
+| Lefty Taxi | Pre-release | 1.0.0 beta 2 | [Play the beta](https://the-color-pages.github.io/your-lefty-taxi/) | [your-lefty-taxi](https://github.com/The-Color-Pages/your-lefty-taxi) |
+| Air & Fir | Pre-release | 0.1.0 alpha | [Download the cartridge](https://github.com/The-Color-Pages/your-air-and-fir/releases/tag/v0.1.0-alpha) | [your-air-and-fir](https://github.com/The-Color-Pages/your-air-and-fir) |
 
-The site is plain HTML, CSS and a few lines of JavaScript.
+The Works in Progress section follows [Column Inches](features/column-inches/) and [Out of Sequence](features/out-of-sequence/) for Game Boy Color, and [The Compositor](features/compositor/) and [Stationary](features/one-more-pencil/) for Playdate. These are development stories, with no public builds linked.
 
 ## How the paper is laid out
 
 | Page | Path | Made from |
 | --- | --- | --- |
 | Front page | `index.html` | `src/index.template.html` and `data/games.json` |
-| A1–A7, one page per game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
+| A1–A7, one page per catalog game | `games/<slug>/` | the game's entry in `data/games.json`, plus `data/releases/<slug>.json` |
 | The Manuals, section front | `manuals/` | every game's manual |
 | M1–M7, one manual per game | `manuals/<slug>/` | `data/manuals/<slug>.html` or its illustrated print manuscript |
 | Weekend Features, B1 | `features/` and `features/<slug>/` | `feature.stories` in `data/games.json` and the articles in `data/features/` |
@@ -75,7 +75,7 @@ python3 build.py
 
 Commit the regenerated pages with your change. A pull request check runs `python3 build.py --check` and fails if any generated page is out of date. Each game's `status` is `released`, `beta`, `pre-release` or `coming-soon`. It sets the front-page listing, the badge in the byline and the Status row of the Box Score.
 
-Released and beta games get Play and download buttons. A pre-release game gets dashed "coming" buttons. The latest full GitHub release supplies the version and release date. Download buttons use versioned files when available and otherwise point to the latest release. A game with `"has_releases": false` and a `main_assets` path links to the file on `main` until its first release. A missing file shows a dashed "coming" button.
+The download links use the files listed in the latest public release, including tagged previews for games in pre-release. The site prefers versioned ROMs and offers a standalone browser download when the release includes a `-play.html` file. A missing file shows a dashed “coming” button. Keep `development_note` in a game listing separate from the changelog to distinguish work in progress from changes in the public build.
 
 The front page’s Accessibility section uses `feature.sidebar` for a catalog-wide note on grayscale and the three color-blind modes, followed by a link to the paper’s black-and-white edition switch.
 
@@ -91,7 +91,7 @@ python3 -m http.server 4173
 
 Unless a story is pinned, B1 rotates through `feature.stories` on each visit and shows the latest dated story without JavaScript. Each story’s `lede` controls how many opening paragraphs appear on the front page (one by default).
 
-For a game still at the pitch stage, replace the story’s `game` field with `"pitch": { "label": "A Playdate game in development", "ink": "g" }`. It appears under Works in Progress in the Weekend Features menu without a cartridge listing or game link.
+For a game without a cartridge listing, replace the story’s `game` field with `"pitch": { "label": "Stationary", "platform": "Playdate", "ink": "g" }`. Give each new project one such entry. It appears on the front page under Works in Progress and in both menus. The footer counts each of these titles alongside the games already in the catalog. Once a game has its own listing, use its `game` slug instead. Story-specific `article.css` and `article.js` files in `assets/features/<slug>/` are included only on that feature’s page.
 
 Use an original illustration from the article for `hero`. Store it in `assets/features/<slug>/` and include it in `data/features/<slug>.html` with `src="{root}assets/features/<slug>/…"`. Gameplay captures can illustrate the rules inside the story. The standard front-page excerpt, archive and link preview all use the same key art. A seasonal `poster_headline` uses the article’s full-page advertisement on B1. Run `python3 tools/make_thumbs.py` after changing artwork, then rebuild with `python3 build.py`.
 
@@ -107,7 +107,7 @@ Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.
 
 `#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, read the illustrated manual, download the print PDF or open the game story. `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
 
-The cartridge viewer offers clear plastic, opaque plastic and the exposed board for released games with a verified mapper. Beta and unreleased games, and any build without a mapper, show only the opaque shell, on the homepage shelf too. `build.py` writes each game's `status` from `data/games.json` to `cartridges/status.js`, so a game turns clear when its status becomes `released`. Honey Tilt shows the [v1.0.0 download](https://github.com/gastevens/your-honey-tilt/releases/tag/v1.0.0) with MBC5 first and the [daily-hives browser build](https://gastevens.github.io/your-honey-tilt/) with MBC3 second. The viewer reads its build metadata from `cartridges/catalog.js`. The [illustrated mapper guide](cartridges/mapper-guide.pdf) covers the reference boards.
+The cartridge viewer offers clear plastic, opaque plastic and the exposed board for released games with a verified mapper. Beta and unreleased games, and any build without a mapper, show only the opaque shell, on the homepage shelf too. `build.py` writes each game's `status` from `data/games.json` to `cartridges/status.js`, so a game turns clear when its status becomes `released`. Honey Tilt’s [v1.1.0 download](https://github.com/The-Color-Pages/your-honey-tilt/releases/tag/v1.1.0) and [browser edition](https://the-color-pages.github.io/your-honey-tilt/) both use the same MBC3 build. The viewer keeps the v1.0.0 MBC5 cartridge for comparison. The viewer reads its build metadata from `cartridges/catalog.js`. The [illustrated mapper guide](cartridges/mapper-guide.pdf) covers the reference boards.
 
 The [cartridge studio](cartridge-studio/README.md) contains the editable Blender collection, print labels, full-resolution renders and [mapper atlas](cartridge-studio/mapper-reference/README.md).
 

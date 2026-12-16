@@ -80,23 +80,29 @@ def number(n):
 
 
 def downloads(game):
-    """Return {"gbc": url|None, "pocket": url|None} for a game."""
-    repo = game.get("repo")
-    out = {}
-    for kind in ("gbc", "pocket"):
-        asset = (game.get("release_assets") or {}).get(kind)
-        main = (game.get("main_assets") or {}).get(kind)
-        versioned = versioned_asset(game, kind)
-        if repo and versioned:
-            # The archive copy named for the release, e.g. HoneyTilt-v1.0.0.gbc, so a saved file keeps its version.
-            out[kind] = f"https://github.com/gastevens/{repo}/releases/download/{versioned[0]}/{versioned[1]}"
-        elif repo and asset and game.get("has_releases", True):
-            out[kind] = f"https://github.com/gastevens/{repo}/releases/latest/download/{asset}"
-        elif repo and main:
-            out[kind] = f"https://github.com/gastevens/{repo}/raw/main/{main}"
+    """Use the named release for previews too. GitHub's /latest excludes prereleases."""
+    release = latest_release(game) if playable(game) else latest_update(game)
+    files = dict.fromkeys(("gbc", "pocket", "html"))
+    if not release:
+        for kind, path in (game.get("main_assets") or {}).items():
+            if game.get("repo") and kind in files and path:
+                files[kind] = f"{repo_url(game)}/raw/main/{path}"
+        return files
+    for kind in files:
+        candidates = [name for name in release["assets"] if name.endswith("." + kind)]
+        if kind == "html":
+            names = [name for name in candidates if name.endswith("-play.html")]
         else:
-            out[kind] = None
-    return out
+            names = [name for name in candidates if name.endswith(f"-{release['tag']}.{kind}")]
+        if not names and kind != "html":
+            alias = game.get("release_assets", {}).get(kind)
+            if alias in candidates:
+                names = [alias]
+            elif len(candidates) == 1:
+                names = candidates
+        files[kind] = (f'{repo_url(game)}/releases/download/{release["tag"]}/{names[0]}'
+                       if len(names) == 1 else None)
+    return files
 
 
 def byline(game, system=True):
@@ -104,6 +110,8 @@ def byline(game, system=True):
     parts = ["From the Games Desk"] + (["Game Boy Color"] if system else [])
     if not playable(game):
         parts.append('<b class="stamp">Pre-release</b>')
+        if release := latest_update(game):
+            parts.extend([update_label(release), long_date(release["date"])])
     else:
         if status(game) == "beta":
             parts.append('<b class="stamp">Beta</b>')
@@ -145,8 +153,9 @@ def manual_pdf_link(game, root="", css=""):
     if not (ROOT / path).is_file():
         raise FileNotFoundError(f"{game['title']} print manual is missing: {path}")
     style = f' class="{css}"' if css else ""
+    edition = f' · {attr(game["manual_edition"])}' if game.get("manual_edition") else ""
     return (f'<a{style} href="{attr(root + path)}" download aria-label="Download the '
-            f'{attr(game["title"])} print manual (PDF)">Download print manual (PDF)</a>')
+            f'{attr(game["title"])} print manual (PDF){edition}">Download print manual (PDF){edition}</a>')
 
 
 def actions(game, root="", manual=True, gateway=False):
@@ -161,8 +170,15 @@ def actions(game, root="", manual=True, gateway=False):
     def off(label):
         return f'<span class="btn btn-off">{label}</span>'
 
+    if game.get("play"):
+        label = "Play the beta" if status(game) == "pre-release" else "Play in your browser"
+        browser = on(game["play"], label, True)
+    elif links["html"]:
+        browser = on(links["html"], "Download browser file", True)
+    else:
+        browser = off("Play coming")
     row = [
-        on(game["play"], "Play in your browser", True) if game.get("play") else off("Play coming"),
+        browser,
         on(links["gbc"], ".gbc") if links["gbc"] else off(".gbc coming"),
         on(links["pocket"], ".pocket") if links["pocket"] else off(".pocket coming"),
     ]
@@ -307,17 +323,6 @@ def news_byline(game, update):
     return " <span>·</span> ".join(parts)
 
 
-def versioned_asset(game, kind):
-    """(tag, file) for the latest release's version-named ROM, e.g. ("v1.0.0", "HoneyTilt-v1.0.0.gbc")."""
-    r = latest_release(game)
-    if not r:
-        return None
-    for name in r.get("assets", []):
-        if name.endswith(f"-{r['tag']}.{kind}"):
-            return r["tag"], name
-    return None
-
-
 def first_sentence(item):
     """A notes item cut to its bold lead and the sentence after it, so the front page stays a digest."""
     m = re.match(r"(<strong>.*?</strong>\s*)?(.*?[.!?])(?=\s+[A-Z<]|\s*$)", item, re.S)
@@ -396,8 +401,9 @@ def box_card(game):
     links = [f'<a href="{game_url(game)}">Game page<span class="visually-hidden">: {attr(game["title"])}</span></a>']
     if game.get("repo"):
         links.append(f'<a href="{repo_url(game)}">GitHub</a>')
-    if playable(game) and game.get("play"):
-        links.append(f'<a href="{attr(game["play"])}">Play in browser</a>')
+    if game.get("play"):
+        label = "Play the beta" if status(game) == "pre-release" else "Play in browser"
+        links.append(f'<a href="{attr(game["play"])}">{label}</a>')
     when = f'First released {long_date(first)}' if first and playable(game) else STATUS[status(game)]
     return f'''        <aside class="briefs box-card" aria-label="{attr(game["title"])} at a glance">
           <a class="box-card-art" href="{game_url(game)}" tabindex="-1">{art}</a>
@@ -437,7 +443,9 @@ def card(game):
 def box_score(game):
     b = game["box_score"]
     if not playable(game):
-        rows = [("Version", "In development"), ("Released", "Not yet")]
+        update = latest_update(game)
+        rows = ([("Public build", update_label(update)), ("Published", long_date(update["date"]))]
+                if update else [("Version", "In development"), ("Released", "Not yet")])
     else:
         # The front's box cards give the first release, so a game with a later one shows both here.
         first, latest = first_release(game), game["released"]
@@ -481,7 +489,8 @@ def feature_url(f, root=""):
 def feature_subject(f, by_slug, root=""):
     """A pitch has no cartridge, game page or download yet."""
     if "pitch" in f:
-        return f["pitch"]["ink"], f["pitch"]["label"]
+        pitch = f["pitch"]
+        return pitch["ink"], f'{attr(pitch["label"])} · In development for {attr(pitch["platform"])}'
     game = by_slug[f["game"]]
     return game["ink"], f'<a href="{game_url(game, root)}">{game["title"]}</a>'
 
@@ -577,7 +586,7 @@ def feature_page(data, games, story):
     by_slug = {g["slug"]: g for g in games}
     ink, subject = feature_subject(f, by_slug, root)
     if "pitch" in f:
-        next_link = f'<a class="turn-next" href="{root}">Front page <span class="folio">A1</span></a>'
+        next_link = f'<a class="turn-next" href="{root}#works-in-progress">More works in progress</a>'
     else:
         game = by_slug[f["game"]]
         next_link = f'<a class="turn-next" href="{game_url(game, root)}">{game["title"]} <span class="folio">{game["page"]}</span></a>'
@@ -599,8 +608,15 @@ def feature_page(data, games, story):
         <a class="turn-prev" href="{root}features/">All the Weekend Features</a>
         {next_link}
       </nav>'''
+    # Story-specific puzzles and diagrams load only with their article.
+    assets = f'assets/features/{f["slug"]}/article'
+    stylesheet = assets + ".css" if (ROOT / (assets + ".css")).is_file() else None
+    script = assets + ".js"
+    scripts = (f'  <script src="{root}{script}?v={version_of(script)}" defer></script>'
+               if (ROOT / script).is_file() else "")
     return page(games, root, feature_url(f), html.unescape(plain), html.unescape(re.sub(r"<[^>]+>", "", f["deck"])),
-                f'Section B <span>·</span> Page {f["page"]}', main, share_art=f["hero"])
+                f'Section B <span>·</span> Page {f["page"]}', main, share_art=f["hero"],
+                stylesheet=stylesheet, scripts=scripts)
 
 
 # The box shelf (C3). A game joins it as soon as its box faces exist: front.webp and spine-left.webp
@@ -742,19 +758,20 @@ def fill(template, values):
 
 
 def repo_url(game):
-    return f"https://github.com/gastevens/{game['repo']}"
+    return f"https://github.com/The-Color-Pages/{game['repo']}"
 
 
 def release_summary(games, repos=False):
     """Count playable releases, including open betas. Link the titles on the front page."""
     released = [g for g in games if playable(g)]
-    coming = [g for g in games if not playable(g)]
+    coming = [g["title"] for g in games if not playable(g)]
+    coming.extend(story["pitch"]["label"] for story in works_in_progress())
     titles = words(f'<a href="{repo_url(g)}">{attr(g["title"])}</a>'
                    if repos and g.get("repo") else attr(g["title"]) for g in released)
     text = f"The Color Pages has released {number(len(released))} {'game' if len(released) == 1 else 'games'}"
     text += f": {titles}." if titles else "."
     if coming:
-        names = words(attr(g["title"]) for g in coming)
+        names = words(attr(title) for title in coming)
         noun, verb = ("title", "is") if len(coming) == 1 else ("titles", "are")
         text += f" <br>{number(len(coming)).capitalize()} other {noun}, {names}, {verb} in development."
     return text
@@ -763,7 +780,7 @@ def release_summary(games, repos=False):
 def game_credit(game):
     """Keep the individual game's repository link with its credits."""
     if game and game.get("repo"):
-        return (f'{attr(game["title"])}’s source, ROM and release history are in '
+        return (f'{attr(game["title"])}’s public builds and release history are in '
                 f'<a href="{repo_url(game)}">{game["repo"]}</a> on GitHub. ')
     if game:
         return f"{attr(game['title'])} doesn’t have a public repository yet. "
@@ -794,12 +811,13 @@ def around_town(games, root=""):
                 if g.get("play"):
                     links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
                 if g.get("repo"):
-                    links.append(f'<a href="https://github.com/gastevens/{g["repo"]}/issues">Report a bug</a>')
-                text = (f'Version {g["version"]} of the {g["section"].lower()} game is in open beta. '
-                        f'Try it and tell the desk what breaks.')
+                    links.append(f'<a href="{repo_url(g)}/issues">Report a bug</a>')
+                text = f'Version {g["version"]}. {g["card"]["blurb"]}'
             else:
                 links = [f'<a href="{game_url(g, root)}">Read about it on {g["page"]}</a>']
                 text = g["card"]["blurb"]
+                if g.get("play"):
+                    links.append(f'<a href="{attr(g["play"])}">Play the beta</a>')
             spot = ""
             if g["slug"] == "air-and-fir":
                 spot = (f'\n              <img class="holiday-coupe" src="{root}assets/ephemera/christmas/web/air-and-fir-coupe.webp" '
@@ -832,13 +850,40 @@ def pennant_title(title, image_prefix, width, height):
         </h1>'''
 
 
+def works_in_progress():
+    """Games covered by the desk before they have box art or their own game pages."""
+    return [f for f in FEATURE.get("data", {}).get("stories", []) if "pitch" in f]
+
+
+def development_features():
+    """Give the new games a permanent place outside the rotating B1 slot."""
+    stories = []
+    for f in works_in_progress():
+        pitch = f["pitch"]
+        stories.append(f'''          <article>
+            <a href="{feature_url(f)}">
+              {img({**f["hero"], "alt": ""}, small=800)}
+              <p class="work-platform">{attr(pitch["platform"])}</p>
+              <h3 class="hed">{attr(pitch["label"])}</h3>
+              <p>{f["headline"]}</p>
+            </a>
+          </article>''')
+    if not stories:
+        return ""
+    return f'''      <section id="works-in-progress" class="works" aria-labelledby="works-hed">
+        <h2 id="works-hed" class="section-label">Works in Progress <span class="folio">Weekend Features</span></h2>
+        <div class="works-stories">
+{chr(10).join(stories)}
+        </div>
+      </section>'''
+
+
 def features_index(data, games):
     """features/: every Weekend Feature, newest first, so past stories stay easy to find after B1 moves on."""
     root = "../"
     by_slug = {g["slug"]: g for g in games}
     sec = data["feature"]
-    stories = list(reversed(sec["stories"]))
-    stories.sort(key=lambda x: x["date"], reverse=True)
+    stories = sorted(sec["stories"], key=lambda x: x["date"], reverse=True)
     entries = []
     for f in stories:
         ink, subject = feature_subject(f, by_slug, root)
@@ -854,7 +899,7 @@ def features_index(data, games):
           </article>''')
     main = f'''      <header class="section-head">
 {pennant_title("Weekend Feature", root + "assets/features/weekend-feature", 792, 132)}
-        <p class="deck">Our love letters to games, puzzles and newspapers, with an occasional peek at a work in progress. The front page shows one at random. Here are all {number(len(stories))}, newest first.</p>
+        <p class="deck">Our love letters to games, puzzles and newspapers, with an occasional peek at a work in progress. Here are all {number(len(stories))}, newest first.</p>
       </header>
       <section class="m-grid fa-grid" aria-label="Weekend Features">
 {chr(10).join(entries)}
@@ -885,6 +930,8 @@ def nav(games, root, here=None, front=False, minis=None):
             </div>'''
 
     def note(g):
+        if status(g) == "pre-release" and latest_update(g):
+            return "Preview"
         return {"released": "", "beta": "Beta", "pre-release": "Coming", "coming-soon": "Coming"}[status(g)]
 
     main = [g for g in games if g.get("line") != "special"]
@@ -896,6 +943,9 @@ def nav(games, root, here=None, front=False, minis=None):
     if minis:
         cols.append(column("Minis", [(f"minis/{m['slug']}/", m["title"], m["folio"]) for m in minis["items"]]
                            + [("minis/", "All the minis", "N")]))
+    if works_in_progress():
+        cols.append(column("In Development", [(feature_url(f), attr(f["pitch"]["label"]), "", f["pitch"]["platform"])
+                                              for f in works_in_progress()]))
     active = " is-here" if (here or "").startswith(("games/", "special-features/", "minis/")) else ""
     games_menu = f'''        <details class="menu menu-wide{active}">
           <summary>Games</summary>
@@ -910,7 +960,7 @@ def nav(games, root, here=None, front=False, minis=None):
     if not front:
         out.append(f"        {link('manuals/', 'Manuals')}")
     out.append(f"        {link('play-on-hardware/', 'Play on Hardware')}")
-    out.append('        <a href="https://github.com/gastevens">GitHub</a>')
+    out.append('        <a href="https://github.com/The-Color-Pages">GitHub</a>')
     return "\n".join(out)
 
 
@@ -922,7 +972,7 @@ def features_menu(games, root, here, link):
     sections = [(g["slug"], g["title"]) for g in games]
     sections.append((None, "Works in Progress"))
     for slug, title in sections:
-        mine = [x for x in reversed(stories) if x.get("game") == slug]
+        mine = [x for x in stories if x.get("game") == slug]
         mine.sort(key=lambda x: x["date"], reverse=True)
         if mine:
             rows = "\n".join(f"                <li>{link(feature_url(x), x['index_line'])}</li>" for x in mine)
@@ -951,7 +1001,8 @@ def download_rows(games, root):
     for g in games:
         files = downloads(g)
         if not playable(g):
-            edition = "Pre-release"
+            update = latest_update(g)
+            edition = update_label(update) if update else "In development"
         else:
             v = g["version"]
             edition = ("Beta, " if status(g) == "beta" else "") + (v if not v[0].isdigit() else f"Version {v}")
@@ -961,7 +1012,7 @@ def download_rows(games, root):
 
         rows.append(f'''              <tr>
                 <th scope="row"><a href="{game_url(g, root)}">{attr(g["title"])}</a><span class="dl-meta">{edition} · Page {g["page"]}</span></th>
-                <td>{cell(g.get("play") if playable(g) else None, "Play")}</td>
+                <td>{cell(files["html"], "Download HTML") if files["html"] else cell(g.get("play"), "Play" if playable(g) else "Play beta")}</td>
                 <td>{cell(files["gbc"], ".gbc")}</td>
                 <td>{cell(files["pocket"], ".pocket")}</td>
               </tr>''')
@@ -982,7 +1033,7 @@ def hardware_page(games):
         noun = "a Pocket build" if len(no_pocket) == 1 else "Pocket builds"
         pocket_missing = f" {words(no_pocket)} {verb} have {noun} yet."
     values = {
-        "links_play": link_list((g["title"], g.get("play")) for g in released),
+        "links_play": link_list((attr(g["title"]) + ("" if playable(g) else " beta"), g.get("play")) for g in games),
         "pocket_missing": pocket_missing,
         "downloads": download_rows(games, root),
     }
@@ -993,7 +1044,7 @@ def hardware_page(games):
 
 
 def page(games, root, path, title, description, section, main, scripts="", game=None, stylesheet=None, share_art=None):
-    og_image = '<meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/boxes/og.jpg">'
+    og_image = '<meta property="og:image" content="https://the-color-pages.github.io/the-color-pages/assets/boxes/og.jpg">'
     if share_art:
         og_image = f'''<meta property="og:image" content="https://the-color-pages.github.io/the-color-pages/{attr(share_art["src"])}">
   <meta property="og:image:width" content="{share_art["width"]}">
@@ -1033,7 +1084,7 @@ def changelog(game):
           <p class="cl-empty">No releases yet. The desk will print {attr(game["title"])}’s release notes here {when}.</p>'''
     items = []
     ids = {i for i, _ in manual_toc(manual_body(game))} if has_manual(game) else set()
-    readme = re.compile(r'href="https://github\.com/gastevens/' + re.escape(game["repo"])
+    readme = re.compile(r'href="https://github\.com/The-Color-Pages/' + re.escape(game["repo"])
                         + r'(/blob/[^/"]+/README\.md)?(?:#([^"]*))?"')
 
     def to_manual(m):
@@ -1070,7 +1121,7 @@ def changelog(game):
     repo = game["repo"]
     return f'''{head}
 {chr(10).join(items)}
-          <p class="links cl-all"><a href="https://github.com/gastevens/{repo}/releases">Every release of {attr(game["title"])} on GitHub</a></p>'''
+          <p class="links cl-all"><a href="https://github.com/The-Color-Pages/{repo}/releases">Every release of {attr(game["title"])} on GitHub</a></p>'''
 
 
 def art_png(game, kind):
@@ -1164,6 +1215,9 @@ def game_page(game, games):
             {img(f, root=root)}
             <figcaption>{f["caption"]}</figcaption>
           </figure>'''
+    development = ""
+    if game.get("development_note"):
+        development = f'\n          <p class="development-note"><strong>In development.</strong> {game["development_note"]}</p>'
     keys = "\n".join(
         f'              <li><span class="tile t-{tone}">{mark}</span><span>{text}</span></li>'
         for mark, tone, text in game["keybox"]["rows"])
@@ -1188,7 +1242,7 @@ def game_page(game, games):
           <p class="byline">{byline(game)}</p>
           <div class="copy cols-2">
 {paragraphs(game["copy"])}
-          </div>
+          </div>{development}
           <p class="actions">
 {actions(game, root, gateway=True)}
           </p>
@@ -1471,10 +1525,10 @@ def build_front(data):
     games = data["games"]
     by_slug = {g["slug"]: g for g in games}
     released = [g for g in games if playable(g)]
-    coming = [g for g in games if not playable(g)]
-
     f = latest_story(data)
     index = [(game_url(g), g["index_line"], g["page"]) for g in games]
+    if works_in_progress():
+        index.append(("#works-in-progress", "New games in development", "B"))
     index += [("#feature", f["index_line"], f["page"]),
               ("minis/", "More games: the minis", "N"), ("box-scores/", "Box scores, art and manuals", "C2"),
               ("#shelf", "The box shelf", "C3"),
@@ -1483,13 +1537,9 @@ def build_front(data):
               ("special-features/", data["special_features"]["index_line"], "S1")]
 
     titles = [g["title"] for g in released]
-    meta = (f"The weekend games section, in full color. {words(titles)} are free games for Game Boy Color, "
-            f"ModRetro Chromatic and Analogue Pocket. Play in your browser or download the ROMs.")
-    if coming:
-        meta += f" {words(g['title'] for g in coming)} {'is' if len(coming) == 1 else 'are'} on the way."
-    og = "The weekend games section, in full color: " + words(
-        f"{g['section'].lower()}" for g in games) + ", for Game Boy Color."
-
+    meta = (f"Play {words(titles)} in your browser or on Game Boy Color. "
+            "Read illustrated Weekend Features on games in development for Game Boy Color and Playdate.")
+    og = "The Color Pages, a fictional newspaper with a very real games department."
 
     stories = front_stories(games)
     feature_html, access_html = feature(data, by_slug)
@@ -1503,6 +1553,7 @@ def build_front(data):
         "index": "\n".join(f'            <li><a href="{attr(u)}">{t}</a><span>{p}</span></li>' for u, t, p in index),
         "around_town": around_town(games),
         "top_stories": "\n\n".join(stories[:2]),
+        "development": development_features(),
         "feature": feature_html,
         "third_story": "\n\n".join(stories[2:]),
         "shelf": shelf(games),

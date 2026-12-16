@@ -9,12 +9,12 @@
   <meta property="og:title" content="Honey Tilt manual · The Color Pages">
   <meta property="og:description" content="How to play Honey Tilt: controls, modes and scoring.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://gastevens.github.io/the-color-pages/assets/boxes/og.jpg">
+  <meta property="og:image" content="https://the-color-pages.github.io/the-color-pages/assets/boxes/og.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf6ec'/%3E%3Ccircle cx='12' cy='12' r='9' fill='%2300aeef' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='20' cy='12' r='9' fill='%23ec008c' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23ffe600' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=efad2de3b7">
+  <link rel="stylesheet" href="../../styles.css?v=53aab6ba50">
   <script>
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
@@ -60,15 +60,15 @@
                 <li><a href="../../games/prism/">Prism Sudoku <span class="folio">A1</span></a></li>
                 <li><a href="../../games/inkspring/">Inkspring <span class="folio">A2</span></a></li>
                 <li><a href="../../games/honey-tilt/">Honey Tilt <span class="menu-note">Beta</span> <span class="folio">A3</span></a></li>
-                <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="menu-note">Coming</span> <span class="folio">A4</span></a></li>
+                <li><a href="../../games/cypher-grid-zero/">Cypher Grid Zero <span class="menu-note">Preview</span> <span class="folio">A4</span></a></li>
               </ul>
             </div>
             <div class="menu-col">
               <p class="menu-hed">Special Features</p>
               <ul>
                 <li><a href="../../games/excitebird/">Excitebird <span class="menu-note">Coming</span> <span class="folio">A5</span></a></li>
-                <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="menu-note">Coming</span> <span class="folio">A6</span></a></li>
-                <li><a href="../../games/air-and-fir/">Air & Fir <span class="menu-note">Coming</span> <span class="folio">A7</span></a></li>
+                <li><a href="../../games/lefty-taxi/">Lefty Taxi <span class="menu-note">Preview</span> <span class="folio">A6</span></a></li>
+                <li><a href="../../games/air-and-fir/">Air & Fir <span class="menu-note">Preview</span> <span class="folio">A7</span></a></li>
                 <li><a href="../../special-features/">The section <span class="folio">S1</span></a></li>
               </ul>
             </div>
@@ -81,6 +81,15 @@
                 <li><a href="../../minis/free-cell/">Free Cell <span class="folio">N4</span></a></li>
                 <li><a href="../../minis/mahjong/">Mahjong <span class="folio">N5</span></a></li>
                 <li><a href="../../minis/">All the minis <span class="folio">N</span></a></li>
+              </ul>
+            </div>
+            <div class="menu-col">
+              <p class="menu-hed">In Development</p>
+              <ul>
+                <li><a href="../../features/column-inches/">Column Inches <span class="menu-note">Game Boy Color</span></a></li>
+                <li><a href="../../features/compositor/">The Compositor <span class="menu-note">Playdate</span></a></li>
+                <li><a href="../../features/out-of-sequence/">Out of Sequence <span class="menu-note">Game Boy Color</span></a></li>
+                <li><a href="../../features/one-more-pencil/">Stationary <span class="menu-note">Playdate</span></a></li>
               </ul>
             </div>
           </div>
@@ -147,7 +156,10 @@
             <div class="menu-group">
               <p class="menu-hed">Works in Progress</p>
               <ul>
-                <li><a href="../../features/one-more-pencil/">The pencil sharpener, the bulldozer and You’ve Got Mail</a></li>
+                <li><a href="../../features/column-inches/">A runaway trolley and the small ads in Column Inches</a></li>
+                <li><a href="../../features/compositor/">The Compositor and the hatter’s ad</a></li>
+                <li><a href="../../features/out-of-sequence/">Out of Sequence, from the piano to the funny papers</a></li>
+                <li><a href="../../features/one-more-pencil/">Stationary and the bouquet from You’ve Got Mail</a></li>
               </ul>
             </div>
             </div>
@@ -157,7 +169,7 @@
         <a href="../../box-scores/">Box Scores</a>
         <a href="../../manuals/">Manuals</a>
         <a href="../../play-on-hardware/">Play on Hardware</a>
-        <a href="https://github.com/gastevens">GitHub</a>
+        <a href="https://github.com/The-Color-Pages">GitHub</a>
       </nav>
     </header>
 
@@ -173,16 +185,21 @@
           <h3>In this manual</h3>
           <ol>
             <li><a href="#first-ball">First ball</a></li>
+            <li><a href="#two-decks-and-three-gates">Two decks and three gates</a></li>
+            <li><a href="#pangram-multiball">Pangram multiball</a></li>
+            <li><a href="#display-modes">Display modes</a></li>
             <li><a href="#daily-hive">Daily hive</a></li>
             <li><a href="#scorecard">Scorecard</a></li>
           </ol>
-          <p class="links"><a href="../../games/honey-tilt/">The story, page A3</a><br><a href="../../assets/honey-tilt/manual/honey-tilt-manual.pdf" download aria-label="Download the Honey Tilt print manual (PDF)">Download print manual (PDF)</a><br><a href="https://gastevens.github.io/your-honey-tilt/">Play in your browser</a></p>
+          <p class="links"><a href="../../games/honey-tilt/">The story, page A3</a><br><a href="../../assets/honey-tilt/manual/honey-tilt-manual.pdf" download aria-label="Download the Honey Tilt print manual (PDF) · Original table">Download print manual (PDF) · Original table</a><br><a href="https://the-color-pages.github.io/your-honey-tilt/">Play in your browser</a></p>
         </nav>
         <article class="manual">
-<!-- From gastevens/your-honey-tilt README.md at 019ff198e3be, 'First ball' up to 'Get it running'. Regenerate with tools/sync_games.py. -->
+<!-- From The-Color-Pages/your-honey-tilt README.md at 4f20abdd78c9, 'First ball' up to 'Get it running'. Regenerate with tools/sync_games.py. -->
 <h2 id="first-ball">First ball</h2>
-<p>Choose <strong>Brass Arcade</strong> and press A. Hold A to pull the spring back and release to launch. Use D-pad Left for the left flipper and A for the right flipper. Change when you flip to change the shot.</p>
-<p>Try <strong>BALL</strong>. Press Right or tap B until B lights up, then hit B with the ball. Light the gold A and hit it. Light L and hit it twice. Once you have four letters, shoot the red BANK cup to submit. The lamp steps clockwise from the gold center around the ring and ends on the cup, where it turns off letter collection. If the ball drains, the next ball gets the same draft.</p>
+<p>Press Start, choose a hive with Left or Right, and press A. In <strong>Live Pinball</strong>, hold A to compress the spring and release to launch. The view follows the ball between decks while the scorecard stays at the top. D-pad Left controls both left flippers and A controls both right flippers. A drain keeps your word in progress.</p>
+<p>The scorecard lists the seven letters and <strong>BANK</strong> in selection order. The <code>*</code> beside your draft marks the gold key, which every word must include. The <code>&gt;</code> points to your current choice, even when its bumper is offscreen. Press Right or tap B to move forward, or press Down to go back.</p>
+<p>A direct bumper hit always works when the matching lamp is lit. A flipper stroke that sends the ball back up also earns a <strong>WILD</strong>. Cross a starred gate to collect the selected letter. The check mark beside a bumper means you already collected that letter on this shot. Choose another letter or press either flipper to light it again.</p>
+<p>Try <strong>BALL</strong> in Brass Arcade. Select B before launching and release A when <strong>FULL</strong> points to B. Releasing at <strong>MID</strong> reaches I. After B, collect the key A and then L. Flip to light L again for the second hit. Press Right once from L to select <strong>BANK</strong>. Follow the flashing arrows across the table to the lower left cup, or use a WILD gate showing a cup. Both routes require BANK. If another letter is lit the cup returns the ball without submitting.</p>
 <table>
 <thead>
 <tr>
@@ -198,12 +215,12 @@
 <td>Hold and release Z or J</td>
 </tr>
 <tr>
-<td>Left flipper</td>
+<td>Both left flippers</td>
 <td>D-pad Left</td>
 <td>Left arrow or A</td>
 </tr>
 <tr>
-<td>Right flipper</td>
+<td>Both right flippers</td>
 <td>A</td>
 <td>Z or J</td>
 </tr>
@@ -243,8 +260,48 @@
 <p><strong>Up bumps the cabinet.</strong> A loose ball is shoved up the table and a little toward the nearer flipper. A mark beside your word shows a warm table, and two marks mean the next bump will tilt it. A tilt kills the flippers until the ball drains and costs you the word you were spelling. The table cools in about three seconds.</p>
 <p><strong>Hold B for about a third of a second to scramble.</strong> All six outer letters move to new bumpers and the ball is left alone. The gold letter and your word stay put, and the lamp follows its letter.</p>
 <p><strong>Prefer auto-catch?</strong> Choose it with Up or Down on the hive selection screen, or switch in the pause menu. A returning ball settles on a flipper. Use Left or Right to aim, Up for the required letter, Down for BANK and A to shoot. A bank shot in the gold timing zone adds two points, and a rim-out leaves the word on the table. Auto-catch keeps its own buttons: B erases, a tap of Select opens the ledger, and a hold of Select nudges and shuffles.</p>
-<p><strong>Black and white.</strong> Choose Full Color in the pause menu to switch the whole game to greys, and choose it again to switch back.</p>
-<p>On a phone, the browser player shows touch buttons under the screen.</p>
+<h2 id="two-decks-and-three-gates">Two decks and three gates</h2>
+<p>The shooter lane sends each ball up to three letter bumpers and a pair of flippers. The lower deck has four bumpers, including the gold key, and a second pair of flippers. Shoot back up from below to reach the top three letters again. For a cross-table shot, let the ball roll toward the tip of a flipper before you flip.</p>
+<p>Look for the three gates under the upper middle bumper, beside the upper left flipper and above the lower right bumper. Each gate lights one pip next to the hive number. Cross all three to show <strong>+2</strong>. The next successful word takes the bonus and resets the lights. A drain or rejected bank keeps them.</p>
+<p><strong>Center post.</strong> Lighting all three gates also raises a post between the lower flippers. The first ball to hit it bounces back and uses up the post. The points stay lit even after a save.</p>
+<p><strong>Spring save.</strong> On the first ordinary drain of each word, watch the spring compress below the flippers. Tap A at <strong>SPRING! TAP A NOW!</strong> to jump straight back in. Release A before tapping. A miss gives you another serve with your draft intact. A tilt clears the draft and skips the spring.</p>
+<h2 id="pangram-multiball">Pangram multiball</h2>
+<p>Bank a new word containing all seven letters in Live Pinball. The word and its points save immediately. Two balls launch together and the clock starts after <strong>PANGRAM!</strong>. Both pairs of flippers still use Left and A. Watch the lower ball. An arrow along the top edge marks the other one when it goes out of view.</p>
+<p>Both balls collect nectar only. Each of the three gates adds one point once. A check replaces each collected drop. The round ends after 12 seconds, when both balls drain or as soon as you collect all three. The bonus saves then. A fresh ball waits in the shooter lane. Start pauses the clock. You can check the ledger and guide or change the display while paused. Choose another hive or change play modes after the bonus.</p>
+<p><strong>Example.</strong> PINBALLS in Brass Arcade scores eight letters plus seven for the pangram. Complete the gates before banking to make 17, then collect all three drops during multiball to finish with 20.</p>
+<h2 id="display-modes">Display modes</h2>
+<p>During regular play, press <strong>Start</strong>, then <strong>Up twice</strong> to highlight the current display mode. Press <strong>Left</strong> or <strong>Right</strong> to change it and see the new colors immediately. <strong>A</strong> also moves forward. Press <strong>B</strong> to resume. The cartridge saves the setting for the whole game, including the title screen.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full Color</td>
+<td>The original mint, gold and coral table</td>
+</tr>
+<tr>
+<td>Grayscale</td>
+<td>Gray tones with bright flippers and a darker center letter</td>
+</tr>
+<tr>
+<td>Deuteranopia</td>
+<td>Blue bumpers and an amber center letter</td>
+</tr>
+<tr>
+<td>Protanopia</td>
+<td>Teal bumpers and a bright yellow center letter</td>
+</tr>
+<tr>
+<td>Tritanopia</td>
+<td>Turquoise bumpers and a rose center letter</td>
+</tr>
+</tbody>
+</table>
+<p>Earlier <strong>Black + White</strong> saves open in <strong>Grayscale</strong>. In every mode, arrows point at the lit target and the HUD names the required center letter beside <strong>KEY</strong> in Auto-catch and beside <code>*</code> in Live.</p>
 <h2 id="daily-hive">Daily hive</h2>
 <p>Press Left from the first hive, or Right from the last, to open the daily hive. There is a different hive for each of 366 days, each with seven letters, 20 to 50 words and at least one word that uses all seven.</p>
 <p>On a cartridge with a clock, the game asks for the date and time once. Left and Right move between the fields, Up and Down change one, and A saves. From then on a new hive opens at midnight. Left and Right step back through earlier days, Up and Down move a week, and tomorrow stays closed. Select opens the clock again if it needs correcting.</p>
@@ -272,7 +329,15 @@
 <td>+7</td>
 </tr>
 <tr>
-<td>Auto-catch bank shot in the gold zone</td>
+<td>Three different nectar gates before banking in Live</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Each distinct gate in pangram multiball</td>
+<td>+1, up to +3</td>
+</tr>
+<tr>
+<td>Auto-catch bank shot near the center of the meter</td>
 <td>+2</td>
 </tr>
 </tbody>
@@ -314,8 +379,8 @@
       </div>
       <p class="colophon-name"><a href="../../">The Color Pages</a></p>
       <p class="colophon-intro"><strong>The Color Pages is a fictional newspaper with a very real games department.</strong> We publish original games, long-form features and the occasional breaking story, all rendered in 8-bit color and halftone.</p>
-      <p>The Color Pages has released three games: Prism Sudoku, Inkspring and Honey Tilt. <br>Four other titles, Cypher Grid Zero, Excitebird, Lefty Taxi and Air &amp; Fir, are in development.</p>
-      <p class="fine">Each repository carries its own license and credits. Built with GB Studio. Box art is from The Color Pages print set.</p>
+      <p>The Color Pages has released three games: Prism Sudoku, Inkspring and Honey Tilt. <br>Eight other titles, Cypher Grid Zero, Excitebird, Lefty Taxi, Air &amp; Fir, Column Inches, The Compositor, Out of Sequence and Stationary, are in development.</p>
+      <p class="fine">Each repository carries its own license and credits. Our original cartridge line was built with GB Studio. Box art is from The Color Pages print set.</p>
       <p class="fine">The Color Pages is a hobby project. It isn’t affiliated with any newspaper, or with Nintendo, ModRetro or Analogue. Game Boy Color is a trademark of Nintendo.</p>
       <p class="colophon-motto">
         <span>All the news that’s fit to play.</span>

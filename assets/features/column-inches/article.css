@@ -1,0 +1,7 @@
+#lost-dog-desk { margin: 1.6em auto; padding: 1em; border: 3px double var(--rule); background: var(--paper-2); }
+#lost-dog-desk label { display: block; font: 800 .8rem/1.4 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+#lost-dog-desk textarea { display: block; width: 100%; margin: .55em 0; padding: .6em; resize: vertical; font: 1.1rem/1.5 var(--serif); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
+#lost-dog-desk div { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; justify-content: space-between; font: 600 .85rem/1.5 var(--sans); }
+#lost-dog-desk button { font: inherit; color: var(--ink); background: var(--paper); padding: .6em .9em; border: 1px solid var(--rule); cursor: pointer; }
+#lost-dog-desk button:disabled { color: var(--ink-3); border-color: var(--hair); cursor: default; }
+#lost-dog-desk small { display: block; margin-top: .7em; color: var(--ink-2); }

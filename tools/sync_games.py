@@ -25,7 +25,7 @@ from markdown_it import MarkdownIt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OWNER = "gastevens"
+OWNER = "The-Color-Pages"
 
 
 def get(url, accept="application/vnd.github+json"):
@@ -83,10 +83,17 @@ def absolutize(fragment, repo, ref, local_ids):
     raw = f"https://raw.githubusercontent.com/{OWNER}/{repo}/{ref}/"
     blob = f"https://github.com/{OWNER}/{repo}/blob/{ref}/"
     readme = f"https://github.com/{OWNER}/{repo}#"
+    old_repo = f"https://github.com/gastevens/{repo}"
 
     def fix(m):
         attr, url = m.group(1), html.unescape(m.group(2))
-        if re.match(r"^(https?:|mailto:|//|data:)", url):
+        # Older notes predate the repository transfers. Keep their original prose but
+        # point links for this game at the organization's repository and browser player.
+        if url.startswith(f"https://gastevens.github.io/{repo}/"):
+            new = url.replace("gastevens.github.io", f"{OWNER.lower()}.github.io", 1)
+        elif url == old_repo or url.startswith((old_repo + "/", old_repo + "#", old_repo + "?")):
+            new = url.replace("/gastevens/", f"/{OWNER}/", 1)
+        elif re.match(r"^(https?:|mailto:|//|data:)", url):
             new = url
         elif url.startswith("#"):
             new = url if url[1:] in local_ids else readme + url[1:]
@@ -111,7 +118,8 @@ def sync(game, md):
 def sync_manual(repo, slug, man, md):
     meta = json.loads(get(f"https://api.github.com/repos/{OWNER}/{repo}/commits/HEAD"))
     sha = meta["sha"]
-    readme = get(f"https://raw.githubusercontent.com/{OWNER}/{repo}/{sha}/README.md", accept="text/plain")
+    readme = get(f"https://api.github.com/repos/{OWNER}/{repo}/readme?ref={sha}",
+                 accept="application/vnd.github.raw+json")
     env = {}
     body = md.render(section(readme, man["from"], man.get("to")), env)
     ids = set(re.findall(r'<h[1-6] id="([^"]+)"', body))

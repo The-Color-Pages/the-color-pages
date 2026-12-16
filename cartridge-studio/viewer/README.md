@@ -2,7 +2,7 @@
 
 Open **index.html** in a WebGL 2 browser. The six cartridges, labels, typeface and lighting all load locally. Keep the viewer folder beside the models and web folders when unpacking the collection.
 
-Choose a title, drag the cartridge to rotate, then scroll or pinch to zoom. Front and Back return to preset angles. With the canvas focused, the arrow keys rotate, + and − zoom, and Home and End select the front and rear views. Clear, Opaque and Board only switch the shell finish or expose the hardware. Honey Tilt’s Game build selector swaps between the current browser game and its v1.0.0 download. A browser without WebGL displays the matching still for each selection.
+Choose a title, drag the cartridge to rotate, then scroll or pinch to zoom. Front and Back return to preset angles. With the canvas focused, the arrow keys rotate, + and − zoom, and Home and End select the front and rear views. Clear, Opaque and Board only switch the shell finish or expose the hardware. Honey Tilt’s Game build selector swaps between v1.1.0 (browser and download) and the original v1.0.0 cartridge. A browser without WebGL displays the matching still for each selection.
 
 ## Rebuilding
 

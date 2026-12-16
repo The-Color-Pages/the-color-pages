@@ -1,0 +1,20 @@
+/* Six trial layouts in The Compositor. Each table preserves the page's four columns. */
+.sunday-proofs { margin: 1.6em 0; padding: 1em 0; border-block: 3px double var(--rule); }
+.sunday-proofs figcaption { font-size: .9rem; color: var(--ink); }
+.sunday-proofs figcaption strong { font-family: var(--display); font-size: 1.15rem; }
+.proof-sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .85rem; margin: 1rem 0; }
+.proof-sheets table { table-layout: fixed; background: #fffdf6; font-size: .85rem; }
+.proof-sheets caption { font: 800 .75rem var(--sans); letter-spacing: .09em; text-transform: uppercase; text-align: center; }
+.proof-sheets tr { height: 2rem; }
+.proof-sheets td { padding: 0; border: 1px solid var(--rule); text-align: center; vertical-align: middle; }
+.proof-sheets [colspan="4"] { font: 800 1rem var(--display); }
+.proof-sheets .hats { background: var(--gold); font-weight: 800; letter-spacing: .05em; }
+.proof-sheets .wind { background: #d4edf5; font-weight: 800; }
+.sunday-proofs summary { cursor: pointer; font: 700 .9rem var(--sans); text-decoration: underline; text-underline-offset: .18em; }
+.sunday-proofs details p { margin: .7em 0 0; }
+@media (max-width: 590px) {
+  .proof-sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem .5rem; }
+  .proof-sheets table { font-size: clamp(.65rem, 3vw, .85rem); }
+  .proof-sheets [colspan="4"] { font-size: clamp(.72rem, 3.55vw, 1rem); }
+  .proof-sheets tr { height: 1.7rem; }
+}

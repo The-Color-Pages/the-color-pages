@@ -1,0 +1,19 @@
+#the-local table { table-layout: fixed; font-size: .92rem; }
+#the-local th { width: auto; }
+#the-local th:first-child { width: 20%; }
+#the-local td { vertical-align: top; }
+.rehearsal { margin: .8rem 0; }
+.rehearsal div:not([hidden]) { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .4rem; }
+.rehearsal button {
+  flex: 1 1 auto; padding: .6rem .4rem; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--rule); cursor: pointer; font: 700 .84rem/1.25 var(--sans);
+}
+.rehearsal button:hover:enabled { background: var(--gold); }
+.rehearsal button:disabled { color: var(--ink-3); cursor: default; border-color: var(--hair); }
+.rehearsal output { display: block; margin: .8rem 0; font-size: .88rem; font-weight: 600; }
+.rehearsal small { flex-basis: 100%; font: italic .92rem/1.35 var(--serif); }
+@media (max-width: 440px) {
+  #the-local table, .rehearsal button { font-size: .75rem; }
+  #the-local th:first-child { width: 24%; }
+}
+@media print { .rehearsal { display: none; } }

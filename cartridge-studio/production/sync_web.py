@@ -20,14 +20,14 @@ def website_catalog():
     lefty.update({
         "slug": BLUE_SLUG, "edition": "Blue RX", "box": "lefty-taxi",
         "shell": "#AED8FC", "finish": "Clear sky blue", "opaqueFinish": "Cobalt lacquer",
-        "build": "Dec 5 pre-release · b2680ba4", "romKiB": 256,
+        "build": "v.1.0.0-beta.2", "romKiB": 256,
         "modelUrl": "../" + (BLUE_RX / "lefty-taxi.glb").as_posix(), "alternate": original,
     })
     entries.append({
         "title": "Air & Fir", "series": "Special Features", "slug": "air-and-fir",
         "shell": "#ADE8C6", "finish": "Fir glass", "opaqueFinish": "Fir enamel",
-        "mapper": "MBC5", "romKiB": 256, "ramKiB": 32, "headerType": "0x1E",
-        "features": "Rumble · battery-backed RAM", "build": "Dec 5 pre-release · a5d92fb",
+        "mapper": "MBC5", "romKiB": 512, "ramKiB": 32, "headerType": "0x1E",
+        "features": "Rumble · battery-backed RAM", "build": "v0.1.0-alpha",
         "modelUrl": "../" + (AIR_AND_FIR / "air-and-fir.glb").as_posix(),
     })
     return entries
