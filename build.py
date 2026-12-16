@@ -755,6 +755,15 @@ def shelf(games):
               <canvas aria-label="Cartridge. Drag to turn it." tabindex="0"></canvas>
             </div>
           </div>
+          <div class="shelf-nav" role="group" aria-label="Browse the shelf" hidden>
+            <button type="button" class="shelf-prev" aria-label="Previous box">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <span class="shelf-position"></span>
+            <button type="button" class="shelf-next" aria-label="Next box">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+          </div>
           <div class="shelf-caption" aria-live="polite">
 {chr(10).join(captions)}
           </div>
