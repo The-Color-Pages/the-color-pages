@@ -697,11 +697,12 @@ def shelf_caption(game, directory):
         if (ROOT / poster).is_file():
             # The thumbnail shows whichever object the reader has put away.
             front = f"{directory}/front.webp?v={version_of(directory + '/front.webp')}"
-            art = (f'<img class="art" src="{poster}?v={version_of(poster)}" width="960" height="1093"'
-                   f' alt="{attr(title)} cartridge" loading="lazy" data-box-art="{front}">')
+            art = (f'<button type="button" class="shelf-thumb" aria-labelledby="switch-{slug}">'
+                   f'<img class="art" src="{poster}?v={version_of(poster)}" width="960" height="1093"'
+                   f' alt="{attr(title)} cartridge" loading="lazy" data-box-art="{front}"></button>')
             frames = f"cartridges/posters/opaque/{cartridge}/"
             spin = f' data-spin="{frames}"' if not released and (ROOT / frames / "00.webp").is_file() else ""
-            links.append(f'<a class="shelf-switch" href="cartridges/#{cartridge}" data-model="{attr(model)}?v={version_of(model)}"'
+            links.append(f'<a class="shelf-switch" id="switch-{slug}" href="cartridges/#{cartridge}" data-model="{attr(model)}?v={version_of(model)}"'
                          f' data-released="{str(released).lower()}"{spin}>Switch to cartridge</a>')
     if "story" in game:
         note = f'<p class="shelf-platform">In development for {attr(game["platform"])}</p>'

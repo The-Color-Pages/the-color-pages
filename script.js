@@ -372,7 +372,7 @@
     shelf.addEventListener("dragstart", (event) => event.preventDefault());
 
     shelf.addEventListener("click", (event) => {
-      const swap = event.target.closest(".shelf-switch");
+      const swap = event.target.closest(".shelf-switch, .shelf-thumb");
       if (swap) {
         if (cartFor) { event.preventDefault(); takeDown(cartFor); }
         else if (open && showCart(open)) event.preventDefault();

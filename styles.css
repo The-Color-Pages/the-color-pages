@@ -1010,6 +1010,10 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 /* Clicks go to the spine's own button; a box that is out takes clicks wherever it's drawn. */
 .is-out .carton { pointer-events: auto; cursor: grab; touch-action: none; }
 .is-out .carton:active { cursor: grabbing; }
+/* Keep the shadow on the faces. A filter on the carton would flatten the 3D folds. */
+.is-out .face {
+  box-shadow: 0 0 0 1px rgb(52 40 25 / .25), 3px 5px 10px rgb(44 29 13 / .18), 10px 15px 30px rgb(44 29 13 / .24);
+}
 .face { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 
 .bookend { flex: 0 1 calc(var(--h) * 1.02); min-width: calc(var(--h) * .55); width: calc(var(--h) * 1.02); height: auto; margin: 0 -2px; position: relative; }
@@ -1028,7 +1032,13 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
   display: flex; align-items: center; gap: 17px; width: fit-content; max-width: 100%; margin: 24px auto 0;
   padding: 12px 23px 8px; border-top: 1px solid var(--rule); text-align: left;
 }
-.shelf-contents img { width: 82px; height: auto; flex: none; }
+.shelf-thumb {
+  flex: none; width: 82px; aspect-ratio: 96 / 122; padding: 0; border: 0; background: none;
+  cursor: pointer; filter: drop-shadow(1px 2px 2px rgb(45 31 16 / .26));
+}
+.shelf-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.shelf-thumb:hover { filter: drop-shadow(2px 3px 3px rgb(45 31 16 / .42)); }
+.shelf-thumb:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .shelf-contents h3 { margin: 0 0 4px; font: 800 1.5rem/1.1 var(--display); letter-spacing: -.04em; }
 .shelf-platform { margin: 0 0 3px; color: var(--ink-2); }
 .shelf-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 13px; font-size: .82rem; }
@@ -1036,7 +1046,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf-coming { color: var(--ink-3); font-weight: 500; }
 @media (max-width: 520px) {
   .shelf-contents:not([hidden]) { width: 100%; gap: 8px; margin-top: 16px; padding: 10px 6px 0; }
-  .shelf-contents img { width: 70px; }
+  .shelf-thumb { width: 70px; }
   .shelf-contents h3 { font-size: 1.375rem; }
   .shelf-links { column-gap: 10px; }
 }
@@ -1049,6 +1059,7 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .shelf-cart {
   position: absolute; left: 50%; bottom: calc(var(--board) + 4px); z-index: 5;
   height: var(--cart-h, 300px); aspect-ratio: 960 / 1093; transform: translateX(-50%);
+  filter: drop-shadow(2px 4px 4px rgb(44 29 13 / .18)) drop-shadow(7px 12px 12px rgb(44 29 13 / .23));
   animation: cart-in .45s cubic-bezier(.2, .7, .2, 1);
 }
 .shelf-cart[hidden] { display: none; }
@@ -1063,8 +1074,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .shelf-cart { animation: none; } }
 /* While a box is out, everything else on the shelf drops out of focus. */
 .shelf-slot, .bookend, .board-top, .board-edge, .shelf-sec .section-head { transition: filter .5s ease, opacity .5s ease; }
-.is-inspecting .shelf-slot:not(.is-out), .is-inspecting .bookend, .is-inspecting .board-top, .is-inspecting .board-edge { filter: blur(3px); }
-.shelf-sec.is-inspecting .section-head { filter: blur(2px); opacity: .55; }
+.is-inspecting .shelf-slot:not(.is-out), .is-inspecting .bookend, .is-inspecting .board-top, .is-inspecting .board-edge { filter: blur(3px); opacity: .5; }
+.shelf-sec.is-inspecting .section-head { filter: blur(2px); opacity: .28; }
 @media (prefers-reduced-motion: reduce) {
   .carton { transition: none; }
 }
