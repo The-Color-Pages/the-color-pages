@@ -107,6 +107,8 @@ Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.
 
 `#shelf` on the homepage lets readers turn each box and switch to its cartridge when there is one. A catalog box links to its game and available manuals. A work in progress links to its Weekend Feature and full-size box art. Each feature and the Box Scores gallery link back to the matching spine through `?box=<slug>#shelf`.
 
+The previous and next buttons loop through the boxes or cartridges in shelf order. Cartridge browsing skips titles without a cartridge. The left and right arrow keys browse when either button has focus and rotate the item when its spine or canvas has focus.
+
 For games in development, set `feature.stories[].pitch.box_slug` in `data/games.json` to the folder name under `web-spin/assets/`. The article slug can differ, as it does for Stationary. Put the downloadable front at `assets/<slug>/box-art.png`. Playdate boxes use the landscape 200 × 110 × 24 mm format and have no cartridge. The Game Boy Color format is 96 × 122 × 20 mm.
 
 `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name. The two new Game Boy Color cartridges also have 36 views in `cartridges/posters/opaque/<slug>/` for dragging on the shelf without WebGL.

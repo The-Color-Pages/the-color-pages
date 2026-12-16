@@ -73,7 +73,12 @@
   if (shelf) {
     const row = shelf.querySelector(".shelf-row");
     const section = shelf.closest(".shelf-sec") || shelf;
+    const boxes = [...row.querySelectorAll(".shelf-box")];
     const captions = [...shelf.querySelectorAll(".shelf-caption [data-box]")];
+    const captionFor = (button) => captions.find((c) => c.dataset.box === button.dataset.box);
+    const cartridges = boxes.filter((button) => captionFor(button)?.querySelector(".shelf-switch"));
+    const nav = shelf.querySelector(".shelf-nav");
+    const prev = nav.querySelector(".shelf-prev"), next = nav.querySelector(".shelf-next");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let open = null;
     // How the box out front is turned: dragging, swiping or the arrow keys spin it.
@@ -106,7 +111,7 @@
       };
     };
 
-    const move = (button, to) => {
+    const move = (button, to, duration) => {
       const carton = button.querySelector(".carton");
       const p = poses(button);
       const from = getComputedStyle(carton).transform;
@@ -118,22 +123,19 @@
       const frames = to === "front"
         ? [{ transform: from, easing: "ease-out" }, { transform: p.out, offset: 0.32, easing: "cubic-bezier(.4,0,.2,1)" }, { transform: end }]
         : [{ transform: from, easing: "cubic-bezier(.4,0,.2,1)" }, { transform: p.out, offset: 0.68, easing: "ease-in" }, { transform: end }];
-      carton.animate(frames, { duration: 900 });
+      carton.animate(frames, { duration });
     };
 
-    const putBack = (keepCaption = false) => {
+    const putBack = (duration = 900) => {
       if (!open) return;
       const button = open;
       open = null;
       drag = null;
       button.setAttribute("aria-pressed", "false");
       button.closest(".shelf-slot").classList.remove("is-out");
-      move(button, "home");
+      move(button, "home", duration);
       // Back on the shelf, the slot's own hover lift takes over again.
-      setTimeout(() => { if (open !== button) button.querySelector(".carton").removeAttribute("style"); }, still.matches ? 0 : 920);
-      if (keepCaption) return;
-      section.classList.remove("is-inspecting");
-      captions.forEach((c) => { c.hidden = true; });
+      setTimeout(() => { if (open !== button) button.querySelector(".carton").removeAttribute("style"); }, still.matches ? 0 : duration + 20);
     };
 
     // "Switch to cartridge": the box goes back on the shelf and its cartridge takes its place out
@@ -142,7 +144,7 @@
     const cart = shelf.querySelector(".shelf-cart");
     const cartStill = cart?.querySelector(".shelf-cart-still");
     const cartCanvas = cart?.querySelector("canvas");
-    let cartFor = null, viewer = null;
+    let cartFor = null, viewer = null, cartRequest = 0;
     const load = (src) => new Promise((done, fail) => {
       const script = document.createElement("script");
       script.src = src; script.onload = done; script.onerror = fail;
@@ -158,7 +160,19 @@
       const h = Math.min(window.innerWidth < 721 ? 300 : 360, window.innerHeight * 0.6, r.width * 0.75 * 122 / 96);
       cart.style.setProperty("--cart-h", `${Math.round(h)}px`);
     };
-    const captionFor = (button) => captions.find((c) => c.dataset.box === button.dataset.box);
+    // Keep the same two controls in place as the reader steps through the shelf.
+    const updateShelf = () => {
+      const active = cartFor || open;
+      const items = cartFor ? cartridges : boxes;
+      section.classList.toggle("is-inspecting", Boolean(active));
+      captions.forEach((c) => { c.hidden = c.dataset.box !== active?.dataset.box; });
+      nav.hidden = !active || items.length < 2;
+      if (nav.hidden) return;
+      const kind = cartFor ? "cartridge" : "box";
+      prev.setAttribute("aria-label", `Previous ${kind}`);
+      next.setAttribute("aria-label", `Next ${kind}`);
+      nav.querySelector(".shelf-position").textContent = `${kind} ${items.indexOf(active) + 1} of ${items.length}`;
+    };
     const setSwitch = (caption, toBox) => {
       const link = caption?.querySelector(".shelf-switch");
       const art = caption?.querySelector(".art");
@@ -195,6 +209,8 @@
     });
     const hideCart = () => {
       if (!cartFor) return;
+      // Browsing away and back can leave two requests for the same cartridge.
+      cartRequest++;
       stillSpin = null;
       setSwitch(captionFor(cartFor), false);
       cartFor = null;
@@ -206,31 +222,31 @@
       const caption = captionFor(button);
       const link = caption?.querySelector(".shelf-switch");
       if (!cart || !link) return false;
-      putBack(true);
+      putBack();
+      hideCart();
       cartFor = button;
       setSwitch(caption, true);
+      updateShelf();
       cartStill.src = caption.querySelector(".art").dataset.cartArt || caption.querySelector(".art").src;
       cartStill.alt = `${caption.querySelector("h3").textContent} cartridge`;
       placeCart();
       cart.classList.remove("is-ready");
       cart.hidden = false;
+      const request = cartRequest;
       getViewer()
-        .then((v) => v && v.show(link.dataset.model, link.dataset.released === "true"))
+        .then((v) => request === cartRequest && v?.show(link.dataset.model, link.dataset.released === "true"))
         .catch(() => false)
         .then((drawn) => {
-          if (cartFor !== button) return;
+          if (request !== cartRequest) return;
           if (drawn) cart.classList.add("is-ready");
           else if (link.dataset.spin) stillSpin = {path: link.dataset.spin, angle: 20};
         });
       return true;
     };
     const closeAll = () => {
-      if (cartFor) {
-        hideCart();
-        section.classList.remove("is-inspecting");
-        captions.forEach((c) => { c.hidden = true; });
-      }
+      hideCart();
       putBack();
+      updateShelf();
     };
     cartCanvas?.addEventListener("keydown", (event) => {
       if (stillSpin && ["ArrowRight", "ArrowLeft"].includes(event.key)) {
@@ -250,23 +266,37 @@
       image.src = image.dataset.full;
       image.removeAttribute("data-full");
     });
-    row.querySelectorAll(".shelf-box").forEach((button) => {
+    boxes.forEach((button) => {
       button.addEventListener("pointerenter", () => fullFaces(button), { once: true });
       button.addEventListener("focus", () => fullFaces(button), { once: true });
     });
 
-    const takeDown = (button) => {
+    const takeDown = (button, duration = 900) => {
       fullFaces(button);
       hideCart();
-      putBack();
+      putBack(duration);
       open = button;
       yaw = -12; pitch = 0;
       button.setAttribute("aria-pressed", "true");
       button.closest(".shelf-slot").classList.add("is-out");
-      section.classList.add("is-inspecting");
-      move(button, "front");
-      captions.forEach((c) => { c.hidden = c.dataset.box !== button.dataset.box; });
+      move(button, "front", duration);
+      updateShelf();
     };
+
+    // Playdate titles have boxes only. Go straight to the next available cartridge.
+    const browse = (step) => {
+      const items = cartFor ? cartridges : boxes;
+      const index = items.indexOf(cartFor || open);
+      const button = items[(index + step + items.length) % items.length];
+      if (cartFor) showCart(button);
+      else takeDown(button, 450);
+    };
+    nav.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      browse(event.key === "ArrowLeft" ? -1 : 1);
+    });
 
     // Turn the box out front: drag with a mouse, swipe on a phone. A drag doesn't count as the
     // click that puts the box back.
@@ -299,6 +329,8 @@
     shelf.addEventListener("dragstart", (event) => event.preventDefault());
 
     shelf.addEventListener("click", (event) => {
+      const arrow = event.target.closest(".shelf-nav button");
+      if (arrow) return browse(arrow === prev ? -1 : 1);
       const swap = event.target.closest(".shelf-switch, .shelf-thumb");
       if (swap) {
         if (cartFor) { event.preventDefault(); takeDown(cartFor); }
@@ -311,7 +343,7 @@
       if (dragged) { dragged = false; return; }
       const button = event.target.closest(".shelf-box");
       if (!button) return closeAll();
-      if (button === open) putBack(); else takeDown(button);
+      if (button === open) closeAll(); else takeDown(button);
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && (open || cartFor)) { const b = open || cartFor; closeAll(); b.focus(); return; }
@@ -324,7 +356,7 @@
     });
     const openLinkedBox = () => {
       const slug = new URLSearchParams(location.search).get("box");
-      const button = [...row.querySelectorAll(".shelf-box")].find((b) => b.dataset.box === slug);
+      const button = boxes.find((b) => b.dataset.box === slug);
       if (button && button !== open) takeDown(button);
     };
     document.addEventListener("click", (event) => {
