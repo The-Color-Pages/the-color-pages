@@ -18,7 +18,7 @@ def edition(slug, opaque=False):
     hardware = json.loads((PRODUCTION / "game-hardware.json").read_text()).get(label_slug(slug))
     if slug == HONEY_RELEASE:
         variant = hardware["evidence"]["other_verified_build"]
-        hardware = {**variant, "title": original["title"], "build": variant["build"] + " download"}
+        hardware = {**variant, "title": original["title"]}
     verified = bool(hardware and hardware.get("mapper"))
     clear = verified and not opaque
     solid = {key: value for key, value in original.items() if key != "clear"}
@@ -42,16 +42,15 @@ def catalog():
             "features": ({"0x10": "Real-time clock · battery-backed RAM", "0x1E": "Rumble · battery-backed RAM"}
                          .get(hardware["header_type"]) if hardware else None),
             "build": hardware["build"] if hardware else None,
-            "hardwareNote": ("The browser player runs a newer build from main, which moved to MBC3 for its clock. "
-                             "The v1.0.0 download uses MBC5."
-                             if hardware and slug == "honey-tilt" and hardware.get("evidence", {}).get("other_verified_build") else None),
+            "hardwareNote": None,
         }
-    # The site leads with the build it offers as a download: Honey Tilt's v1.0.0 release (MBC5), with
-    # the daily-hives browser build (MBC3) as the alternate. `box` names the shelf box when it differs.
+    # Honey Tilt's current ROM runs in the browser and on cartridge. Keep the first build for comparison.
     entries = []
     for slug in FINISHES:
         if slug == "honey-tilt":
-            entry = {**make_entry(HONEY_RELEASE), "box": "honey-tilt", "alternate": make_entry(slug)}
+            entry = make_entry(slug)
+            entry["alternate"] = make_entry(HONEY_RELEASE)
+            entry["hardwareNote"] = "The browser and the download use the same ROM. Its clock advances the daily hive at midnight."
         else:
             entry = make_entry(slug)
             if slug == "prism-sudoku":

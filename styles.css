@@ -487,6 +487,38 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .event h4 a { text-decoration: none; }
 .event p { font-size: .88rem; line-height: 1.4; margin: 0 0 .4em; }
 .event .links { margin: 0; }
+.story .development-note { border-top: 1px solid var(--hair); margin: 1em 0 0; padding-top: .85em; font-size: .95rem; }
+
+/* The front page's illustrated strip links to the reporting on each new game. */
+.works { padding: 16px 0 24px; border-top: 3px double var(--rule); }
+.works .section-label { margin: 0 0 14px; }
+.works-stories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 28px; }
+.works-stories article { position: relative; }
+.works-stories article + article::before {
+  content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: 1px solid var(--hair);
+}
+.works-stories a { display: block; text-decoration: none; }
+.works-stories img { width: 100%; border: 1px solid var(--ink); }
+.works-stories .work-platform {
+  font: 800 .67rem/1.35 var(--sans); text-transform: uppercase; letter-spacing: .12em;
+  margin: 12px 0 5px; color: var(--ink-2);
+}
+.works-stories .hed { font-size: clamp(1.25rem, 1.85vw, 1.55rem); margin: 0 0 .25em; }
+.works-stories p { margin: 0; line-height: 1.3; text-wrap: pretty; }
+.works-stories a:hover .hed { text-decoration: underline 2px var(--m); text-underline-offset: 3px; }
+@media (max-width: 850px) {
+  .works-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .works-stories article:nth-child(odd)::before { display: none; }
+}
+@media (max-width: 520px) {
+  .works-stories { grid-template-columns: 1fr; gap: 12px; }
+  .works-stories article + article { border-top: 1px solid var(--hair); padding-top: 12px; }
+  .works-stories article + article::before { display: none; }
+  .works-stories a { display: grid; grid-template-columns: 36% 1fr; column-gap: 12px; }
+  .works-stories img { grid-row: 1 / span 3; }
+  .works-stories .work-platform { margin-top: 0; }
+  .works-stories p { font-size: .9rem; }
+}
 
 /* ---------- Special Features teaser on the front ---------- */
 .sf-teaser { padding: 34px 0; border-top: 3px double var(--rule); }
@@ -542,7 +574,8 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 .rel-tag { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
 .rel-date { margin-left: auto; font-family: var(--sans); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
 .release .stamp { font-family: var(--sans); font-size: .62rem; }
-.rel-notes { font-size: .97rem; }
+.rel-notes { font-size: .97rem; overflow-wrap: anywhere; }
+.rel-notes pre { white-space: pre-wrap; }
 .rel-notes h4, .rel-notes h5, .rel-notes h6 { font-family: var(--sans); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin: 1.1em 0 .4em; }
 .rel-notes ul { padding-left: 1.2em; margin: 0 0 .8em; }
 .rel-notes li { margin-bottom: .35em; }
@@ -632,11 +665,14 @@ a.folio:hover { color: var(--ink); text-decoration: underline; }
 }
 /* The wide panel hangs from the whole section bar, centered, so it never runs off the page. */
 .menu.menu-wide { position: static; }
+@media (min-width: 901px) {
+  .menu-wide .menu-panel:has(.menu-col:nth-child(4)) { grid-template-columns: 1.1fr 1fr .78fr 1.12fr; min-width: min(1000px, calc(100vw - 64px)); }
+}
 .menu-hed {
   margin: 0 0 .3em; padding-bottom: .4em; border-bottom: 1px solid var(--ink);
   font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-2);
 }
-.menu-wide .menu-panel a { margin: 0 -8px; padding: .5em 8px; }
+.menu-wide .menu-panel a { gap: 8px; margin: 0 -8px; padding: .5em 8px; }
 /* The current page's bar sits in its own gutter, so it never covers the first letter. */
 .menu-wide .menu-panel a[aria-current="page"] { padding-left: 14px; font-weight: 800; }
 .menu-wide .menu-panel li + li a { border-top: 0; }
