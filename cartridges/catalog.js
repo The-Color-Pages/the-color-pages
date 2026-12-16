@@ -139,5 +139,23 @@ window.cartridgeCatalog = [
     "features": "Rumble · battery-backed RAM",
     "build": "v0.1.0-alpha",
     "modelUrl": "../artwork/air-and-fir/cartridge/air-and-fir.glb"
+  },
+  {
+    "title": "Column Inches",
+    "series": "Weekend Edition",
+    "slug": "column-inches",
+    "shell": "#16777D",
+    "finish": "Lagoon teal",
+    "poster": "opaque/column-inches.webp",
+    "backPoster": "opaque/column-inches-back.webp"
+  },
+  {
+    "title": "Out of Sequence",
+    "series": "Weekend Edition",
+    "slug": "out-of-sequence",
+    "shell": "#DA4425",
+    "finish": "Poppy red",
+    "poster": "opaque/out-of-sequence.webp",
+    "backPoster": "opaque/out-of-sequence-back.webp"
   }
 ];

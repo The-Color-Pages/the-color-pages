@@ -6,5 +6,7 @@ window.cartridgeStatus = {
   "cypher-grid-zero": "pre-release",
   "excitebird": "pre-release",
   "lefty-taxi-blue-rx": "pre-release",
-  "air-and-fir": "pre-release"
+  "air-and-fir": "pre-release",
+  "column-inches": "pre-release",
+  "out-of-sequence": "pre-release"
 };

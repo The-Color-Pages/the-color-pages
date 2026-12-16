@@ -599,6 +599,7 @@
         "date": "2026-12-16",
         "pitch": {
           "label": "Column Inches",
+          "box_slug": "column-inches",
           "platform": "Game Boy Color",
           "ink": "g"
         },
@@ -622,6 +623,7 @@
         "date": "2026-12-16",
         "pitch": {
           "label": "The Compositor",
+          "box_slug": "compositor",
           "platform": "Playdate",
           "ink": "i"
         },
@@ -645,6 +647,7 @@
         "date": "2026-12-16",
         "pitch": {
           "label": "Out of Sequence",
+          "box_slug": "out-of-sequence",
           "platform": "Game Boy Color",
           "ink": "m"
         },
@@ -666,7 +669,12 @@
         "slug": "one-more-pencil",
         "lede": 2,
         "date": "2026-12-12",
-        "pitch": { "label": "Stationary", "platform": "Playdate", "ink": "g" },
+        "pitch": {
+          "label": "Stationary",
+          "box_slug": "stationary",
+          "platform": "Playdate",
+          "ink": "g"
+        },
         "kicker": "Love Letters",
         "headline": "Would You Knock Down a City Block for One More&nbsp;Pencil?",
         "deck": "Joe Fox imagined a bouquet he couldn’t send. The pitch for Stationary, a Playdate riff on You’ve Got Mail, puts you in charge of the pencil sharpener, the arrangement and, regrettably, the bulldozer.",

@@ -11,6 +11,12 @@ from editions import EDITION_SLUGS, PRODUCTION, catalog, edition
 BLUE_RX = Path("artwork/lefty-taxi/rx-oval-light/cartridge")
 BLUE_SLUG = "lefty-taxi-blue-rx"
 AIR_AND_FIR = Path("artwork/air-and-fir/cartridge")
+# The Weekend Edition proofs ship as finished GLBs and stills in cartridges/.
+# They have no audited ROM headers or separate board and clear-shell views.
+PROOF_FINISHES = {
+    "column-inches": ("#16777D", "Lagoon teal"),
+    "out-of-sequence": ("#DA4425", "Poppy red"),
+}
 
 
 def website_catalog():
@@ -30,6 +36,18 @@ def website_catalog():
         "features": "Rumble · battery-backed RAM", "build": "v0.1.0-alpha",
         "modelUrl": "../" + (AIR_AND_FIR / "air-and-fir.glb").as_posix(),
     })
+    games = json.loads((PRODUCTION.parents[1] / "data/games.json").read_text())
+    for story in games["feature"]["stories"]:
+        pitch = story.get("pitch") or {}
+        slug = pitch.get("box_slug")
+        if pitch.get("platform") != "Game Boy Color" or slug not in PROOF_FINISHES:
+            continue
+        shell, finish = PROOF_FINISHES[slug]
+        entries.append({
+            "title": pitch["label"], "series": "Weekend Edition", "slug": slug,
+            "shell": shell, "finish": finish,
+            "poster": f"opaque/{slug}.webp", "backPoster": f"opaque/{slug}-back.webp",
+        })
     return entries
 
 

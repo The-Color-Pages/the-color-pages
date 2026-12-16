@@ -9,10 +9,10 @@
     try { if (localStorage.getItem("edition") === "bw") document.documentElement.classList.add("bw"); } catch (e) {}
   </script>
   <script defer src="runtime/three-viewer.min.js"></script>
-  <script defer src="catalog.js?v=honey-tilt-1.1.0"></script>
-  <script defer src="status.js?v=honey-tilt-1.1.0"></script>
-  <script defer src="inspection.js?v=blue-rx-2"></script>
-  <script defer src="viewer.js?v=blue-rx-2"></script>
+  <script defer src="catalog.js?v=periodicals-1"></script>
+  <script defer src="status.js?v=periodicals-1"></script>
+  <script defer src="inspection.js?v=periodicals-1"></script>
+  <script defer src="viewer.js?v=periodicals-1"></script>
 </head>
 <body>
   <header>
@@ -34,7 +34,7 @@
         <label id="build-label" for="build-choice">Game build</label>
         <select id="build-choice"></select>
       </div>
-      <div class="inspection-bar">
+      <div class="inspection-bar" id="inspection-bar">
         <fieldset id="inspection">
           <legend>Cartridge display</legend>
           <label><input type="radio" name="appearance" value="clear"><span>Clear</span></label>
@@ -62,7 +62,7 @@
       <p id="layout-note" hidden>The board layout is illustrative. Mapper and memory sizes follow this build’s ROM header.</p>
       <noscript>
         <style>#stage,.toolbar,aside,#inspection,#specs{display:none}main{display:block}</style>
-        <p>Enable JavaScript to rotate a cartridge, or choose a front view.</p>
+        <p>Enable JavaScript to rotate a cartridge, or choose a still image.</p>
         <ul>
           <li><a href="posters/inkspring.webp">Inkspring</a></li>
           <li><a href="posters/prism-sudoku.webp">Prism Sudoku</a></li>
@@ -71,6 +71,8 @@
           <li>Lefty Taxi · <a href="posters/opaque/lefty-taxi-blue-rx.webp">Blue RX</a> · <a href="posters/opaque/lefty-taxi.webp">Original red</a></li>
           <li><a href="posters/opaque/excitebird.webp">Excitebird</a></li>
           <li><a href="posters/opaque/air-and-fir.webp">Air &amp; Fir</a></li>
+          <li>Column Inches · <a href="posters/opaque/column-inches.webp">Front</a> · <a href="posters/opaque/column-inches-back.webp">Back</a></li>
+          <li>Out of Sequence · <a href="posters/opaque/out-of-sequence.webp">Front</a> · <a href="posters/opaque/out-of-sequence-back.webp">Back</a></li>
         </ul>
       </noscript>
     </section>

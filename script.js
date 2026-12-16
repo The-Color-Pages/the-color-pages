@@ -79,19 +79,22 @@
     // How the box out front is turned: dragging, swiping or the arrow keys spin it.
     let yaw = -12, pitch = 0;
 
-    // The box out front is always the same size, whatever the shelf holds: about 400px tall on a
-    // desktop and 300px on a phone, never taller than 60% of the window. Perspective scales a box by
-    // P / (P - z), so the depth sets the size and the offsets put it over the middle of the shelf.
+    // Use each carton's proportions to fit the open box to the screen independently of shelf size.
     const poses = (button) => {
       const carton = button.querySelector(".carton");
-      const h = button.offsetHeight, w = h * 96 / 122;
+      const ratio = carton.offsetWidth / carton.offsetHeight;
+      const h = button.offsetHeight, w = h * ratio;
       const k = `scale3d(${h / carton.offsetHeight}, ${h / carton.offsetHeight}, ${h / carton.offsetHeight})`;
       const r = row.getBoundingClientRect(), b = button.getBoundingClientRect();
       const P = parseFloat(getComputedStyle(row).perspective) || 1300;
       const board = parseFloat(getComputedStyle(shelf).getPropertyValue("--board")) || 14;
-      const target = Math.min(window.innerWidth < 721 ? 300 : 360, window.innerHeight * 0.6, r.width * 0.75 * 122 / 96);
+      const target = Math.min(window.innerWidth < 721 ? 300 : 360, window.innerHeight * 0.6,
+        r.width * (ratio > 1 ? 0.85 : 0.75) / ratio);
       const scale = target / h;
-      const z = P * (1 - 1 / scale);
+      // On a wide box, hold the nearest end at reading distance as the spine comes around.
+      // Otherwise perspective brings that edge over the caption halfway through the turn.
+      const reach = ratio > 1 ? w / 2 * Math.abs(Math.sin(yaw * Math.PI / 180)) : 0;
+      const z = P * (1 - 1 / scale) - reach;
       // Positions relative to the perspective origin (top center of the row), before scaling.
       const sx = b.left + b.width / 2 - (r.left + r.width / 2);
       const sy = b.top + h / 2 - r.top;
@@ -238,8 +241,32 @@
         art.alt = art.alt.replace(/ (cartridge|box)$/, toBox ? " box" : " cartridge");
       }
     };
+    // Proof cartridges also have a studio view every ten degrees. Keep them turnable when
+    // WebGL is unavailable. Fetch an angle only when the reader turns the cartridge to it.
+    let stillSpin = null;
+    const turnStill = (angle) => {
+      const spin = stillSpin;
+      spin.angle = angle;
+      const frame = (Math.round(angle / 10) % 36 + 36) % 36;
+      if (frame === spin.frame) return;
+      spin.frame = frame;
+      const image = new Image();
+      image.onload = () => {
+        if (stillSpin === spin && frame === spin.frame) cartStill.src = image.src;
+      };
+      image.src = spin.path + String(frame).padStart(2, "0") + ".webp";
+    };
+    cartCanvas?.addEventListener("pointerdown", (event) => {
+      if (!stillSpin || event.button !== 0) return;
+      cartCanvas.setPointerCapture(event.pointerId);
+      stillSpin.start = stillSpin.angle - event.clientX;
+    });
+    cartCanvas?.addEventListener("pointermove", (event) => {
+      if (stillSpin && cartCanvas.hasPointerCapture(event.pointerId)) turnStill(stillSpin.start + event.clientX);
+    });
     const hideCart = () => {
       if (!cartFor) return;
+      stillSpin = null;
       setSwitch(captionFor(cartFor), false);
       cartFor = null;
       cart.hidden = true;
@@ -260,8 +287,12 @@
       cart.hidden = false;
       getViewer()
         .then((v) => v && v.show(link.dataset.model, link.dataset.released === "true"))
-        .then((drawn) => { if (drawn && cartFor === button) cart.classList.add("is-ready"); })
-        .catch(() => {});
+        .catch(() => false)
+        .then((drawn) => {
+          if (cartFor !== button) return;
+          if (drawn) cart.classList.add("is-ready");
+          else if (link.dataset.spin) stillSpin = {path: link.dataset.spin, angle: 20};
+        });
       return true;
     };
     const closeAll = () => {
@@ -273,6 +304,11 @@
       putBack();
     };
     cartCanvas?.addEventListener("keydown", (event) => {
+      if (stillSpin && ["ArrowRight", "ArrowLeft"].includes(event.key)) {
+        event.preventDefault();
+        turnStill(stillSpin.angle + (event.key === "ArrowRight" ? 30 : -30));
+        return;
+      }
       const arrows = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] };
       if (!arrows[event.key]) return;
       event.preventDefault();
@@ -359,16 +395,24 @@
         turn(...arrows[event.key]);
       }
     });
-    document.addEventListener("click", (event) => { if ((open || cartFor) && !shelf.contains(event.target)) closeAll(); });
+    const openLinkedBox = () => {
+      const slug = new URLSearchParams(location.search).get("box");
+      const button = [...row.querySelectorAll(".shelf-box")].find((b) => b.dataset.box === slug);
+      if (button && button !== open) takeDown(button);
+    };
+    document.addEventListener("click", (event) => {
+      if (shelf.contains(event.target)) return;
+      // Following the same box link twice only scrolls to the fragment. Reopen it here as well.
+      const link = event.target.closest("a.work-box");
+      if (link && link.search === location.search && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        openLinkedBox();
+      } else if (open || cartFor) closeAll();
+    });
     window.addEventListener("resize", () => {
       if (cartFor) placeCart();
       if (open) { open.querySelector(".carton").style.transform = poses(open).front; light(open); }
     });
-    if (location.hash === "#shelf") {
-      const slug = new URLSearchParams(location.search).get("box");
-      const button = [...row.querySelectorAll(".shelf-box")].find((b) => b.dataset.box === slug);
-      if (button) takeDown(button);
-    }
+    if (location.hash === "#shelf") openLinkedBox();
   }
 
   const root = document.documentElement;
