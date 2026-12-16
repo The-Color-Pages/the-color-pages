@@ -31,16 +31,17 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
     redraw();
   }
 
-  function updatePoster() {
+  function updatePoster(rear = false) {
     const poster = get('poster');
     let subdir = '';
     if (active.mapper && mode === 'opaque') subdir = 'opaque/';
     if (mode === 'board') subdir = 'boards/';
-    const src = posterRoot + subdir + (active.assetSlug || active.slug) + '.webp' + revision;
+    const still = rear && active.backPoster ? active.backPoster : active.poster;
+    const src = posterRoot + (still || subdir + (active.assetSlug || active.slug) + '.webp') + revision;
     if (poster.getAttribute('src') !== src) poster.src = src;
     poster.alt = active.title + (mode === 'board'
       ? ' circuit board with ' + active.mapper.toUpperCase() + ' mapper'
-      : ' cartridge with ' + mode + ' shell');
+      : ' cartridge with ' + mode + ' shell' + (rear && active.backPoster ? ', back view' : ''));
   }
 
   function setMode(value) {
@@ -66,9 +67,11 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
       showBoard = Boolean(game.mapper) && released;
       caseParts = [];
       plastics = new Map();
+      get('inspection-bar').hidden = !game.mapper;
       const specs = get('specs');
       specs.replaceChildren();
-      const facts = [['Mapper', game.mapper?.toUpperCase() || 'Unspecified']];
+      const facts = [];
+      if (game.mapper) facts.push(['Mapper', game.mapper.toUpperCase()]);
       if (game.romKiB != null) facts.push(['ROM', game.romKiB + ' KiB']);
       if (game.ramKiB != null) facts.push(['RAM', game.ramKiB + ' KiB']);
       if (game.headerType != null) {
@@ -78,6 +81,7 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
       }
       if (game.features) facts.push(['Header features', game.features]);
       if (game.build) facts.push(['Build', game.build]);
+      specs.hidden = !facts.length;
       for (const [name, value] of facts) {
         const group = document.createElement('div');
         const term = document.createElement('dt');

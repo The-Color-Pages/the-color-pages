@@ -24,6 +24,7 @@ button:focus-visible, summary:focus-visible, .stage:focus-visible {
 h2 { margin: 0; font: 900 clamp(1.8rem, 3.4vw, 2.6rem)/1.02 var(--shelf-display); letter-spacing: -.03em; }
 .intro { margin: .5rem 0 1rem; font-size: .95rem; }
 .line {
+  grid-column: 1 / -1;
   margin: .9rem 0 0; padding: 0 0 .35rem; border-bottom: 1px solid var(--shelf-ink);
   font: 800 .68rem/1.2 var(--shelf-sans); text-transform: uppercase; letter-spacing: .16em;
 }
@@ -42,7 +43,7 @@ h2 { margin: 0; font: 900 clamp(1.8rem, 3.4vw, 2.6rem)/1.02 var(--shelf-display)
 .game:hover { background: #1616160c; }
 figure, figcaption, .description { margin: 0; }
 .stage {
-  position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
+  position: relative; container-type: size; isolation: isolate; overflow: hidden;
   height: clamp(18rem, 36vw, 25rem); border: 1px solid var(--shelf-rule);
   background: radial-gradient(ellipse at 32% 24%, #f3f0e8, #e8e4d9 65%, #ded9cd);
 }
@@ -51,10 +52,16 @@ figure, figcaption, .description { margin: 0; }
 .stage img { display: block; user-select: none; -webkit-user-drag: none; }
 .poster { width: 100%; height: 100%; object-fit: contain; }
 .scene {
-  --w: clamp(10rem, 46cqw, 18rem); --h: calc(var(--w) * 1.270833333);
-  --d: calc(var(--w) * .208333333);
+  --w: clamp(10rem, 46cqw, 18rem); --h: calc(var(--w) * 122 / 96);
+  --d: calc(var(--w) * 20 / 96);
   position: absolute; inset: 0; display: grid; place-items: center; perspective: 1100px;
   user-select: none; pointer-events: none;
+}
+/* Allow the long edge to turn through the vertical as well as the horizontal. */
+.landscape .scene {
+  --w: min(84cqw, 84cqh);
+  --h: calc(var(--w) * 110 / 200);
+  --d: calc(var(--w) * 24 / 200);
 }
 .scene::before {
   content: ""; position: absolute; top: calc(50% + var(--h) * .48);
@@ -87,11 +94,14 @@ summary { width: fit-content; min-height: 2.4rem; padding: .4rem 0; cursor: poin
 .description { margin: .3rem 0; }
 .facts { padding-left: 1.2rem; margin: .65rem 0 0; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 681px) {
+  :host(:not([line])) .stage { height: min(50vw, 34rem); }
+}
 @media (max-width: 680px) {
   .shelf { grid-template-columns: 1fr; gap: 1rem; }
   .intro { margin: .5rem 0 .8rem; }
-  .games { grid-template-columns: 1fr 1fr; gap: 0 .6rem; }
-  .game { min-height: 2.75rem; padding: .55rem .18rem; gap: .45rem; }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; }
+  .game { min-height: 2.75rem; padding: .55rem .18rem; gap: .45rem; overflow-wrap: anywhere; }
   .stage { height: clamp(19rem, 75vw, 25.5rem); }
   .scene { --w: clamp(10rem, 65cqw, 16rem); }
   details { margin-top: .45rem; }

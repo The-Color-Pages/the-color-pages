@@ -30,7 +30,19 @@
       facts: ["On the meter — Clock in for 75 seconds. Every delivery buys you more time.", "Close call — Slip past oncoming traffic for a three-dollar bonus."] },
     { slug: "air-and-fir", title: "Air & Fir", ink: "#244D41", line: "Special Features", dir: "../special-features/assets",
       back: "Leave the city at nine, follow the Hudson to the nursery and bring a tree home for the Christmas portrait. The photographer loses the light at 16:20.",
-      facts: ["At the nursery — Arrive early for the widest choice of trees.", "On the return — Ease off in the bends to steady the crown."] }
+      facts: ["At the nursery — Arrive early for the widest choice of trees.", "On the return — Ease off in the bends to steady the crown."] },
+    { slug: "column-inches", title: "Column Inches", ink: "#146e75", line: "Works in Progress", platform: "Game Boy Color",
+      back: "Miso won by a single vote. Can you fit his victory speech on page one? Draw a rectangle around each number. A six needs six squares. Fill the page and read the news.",
+      facts: ["12 pages — Start with 30 squares. Work your way up to 63.", "117 stories — Open the archive to read yesterday’s paper."] },
+    { slug: "out-of-sequence", title: "Out of Sequence", ink: "#ef502a", line: "Works in Progress", platform: "Game Boy Color",
+      back: "Kit promises clear skies. One panel later she’s soaked. Sort the pictures into a Sunday strip and a daily, then work out when the watering can tipped.",
+      facts: ["Visiting Hours — Join the stairs before a lost mitten misses its train.", "The Late Show — Time Hattie’s tap shoes to a silent film."] },
+    { slug: "compositor", title: "The Compositor", ink: "#ffb729", line: "Works in Progress", platform: "Playdate",
+      back: "The harbor beacon shines again after six dark days. The editor wants the engraving on the left, the ad at the bottom and the weather above the story. Where does the headline go?",
+      facts: ["At the desk — Fit the pieces into sixteen spaces. Each Sunday brings three new notes from the editor.", "At the press — Turn the crank once to print. Read the dispatch and keep the first layout in your collection."] },
+    { slug: "stationary", title: "Stationary", ink: "#ffb729", line: "Works in Progress", platform: "Playdate",
+      back: "Joe Fox wants to buy the bookshop. The owner won’t sell. Now he wants to give her a bouquet of perfectly sharpened pencils. Every time a point snaps, another block of the Village is at risk.",
+      facts: ["At the sharpener — Turn the crank to pare the wood. Stop when the pointer enters the striped band.", "At the counter — Press A to check the point. For a fresh pencil, press B at the desk."] }
   ];
   const faces = [
     ["front", "front"], ["back", "back"], ["side left", "spine-left"],
@@ -118,7 +130,7 @@
         button.className = "game";
         button.style.setProperty("--game-ink", game.ink);
         button.textContent = game.title;
-        button.setAttribute("aria-label", game.title);
+        button.setAttribute("aria-label", [game.title, game.platform].filter(Boolean).join(", "));
         button.addEventListener("click", () => this.select(game));
         $(".games").append(button);
       }
@@ -156,13 +168,14 @@
       if (edition) picker.value = edition.id;
       this.edition = edition;
       this.game = game;
+      this.stage.classList.toggle("landscape", game.platform === "Playdate");
       this.request = Symbol();
       this.yaw = defaultYaw;
       this.pitch = defaultPitch;
       this.updatePose(false);
       this.ready(false);
       const $ = this.$;
-      const label = [game.title, edition?.name, "box art"].filter(Boolean).join(" ");
+      const label = [game.title, edition?.name, game.platform, "box art"].filter(Boolean).join(" ");
       this.stage.setAttribute("aria-label", label);
       $(".poster").alt = label;
       $(".poster").src = imageURL(game, "poster", edition);

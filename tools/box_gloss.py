@@ -7,9 +7,9 @@ under the nameplate) and the two rules above and below the cover art. This scrip
 elements in each box's faces and writes a mask beside each face, <face>-gloss.png: white where the
 varnish goes, transparent elsewhere. build.py hands the masks to the shelf when they exist.
 
-Every box shares the print set's template (576 x 732 front and back, 120 x 732 spine, 576 x 120
-top), so the elements sit in the same bands on every game; within a band only the inked pixels
-are varnished, so the gloss follows the letters exactly.
+The portrait print template places the art below the title. The landscape Playdate template
+places the art to its right. Within each template's bands only the inked pixels are varnished,
+so the gloss follows the letters exactly at any resolution.
 
 Run it again after a box face changes:  python3 tools/box_gloss.py
 """
@@ -43,8 +43,25 @@ def ink_against(a, bg):
     return ramp(np.abs(a - bg).sum(2), 90, 260)
 
 
+def landscape_front_mask(a):
+    h, w, _ = a.shape
+    m = np.zeros((h, w))
+    # Positions in millimeters on the Playdate wrap. Keep the illustration matte.
+    sx, sy = w / 200, h / 110
+    for top, bottom in ((30, 62), (89, 92)):
+        region = np.s_[round(top * sy):round(bottom * sy), :round(95 * sx)]
+        m[region] = ink_against(a[region], PAPER)
+    divider = np.s_[:, round(95.6 * sx):round(96 * sx)]
+    m[divider] = ink_against(a[divider], PAPER)
+    strip = np.s_[round(18 * sy):round(19.5 * sy), round(8 * sx):round(88 * sx)]
+    m[strip] = ramp(np.abs(a[strip] - PAPER).sum(2), 25, 80)
+    return m
+
+
 def front_mask(a):
     h, w, _ = a.shape
+    if w > h:
+        return landscape_front_mask(a)
     sy = h / 732
     m = np.zeros((h, w))
     # The title: dark type between the category label and the top of the cover art.
@@ -68,11 +85,14 @@ def front_mask(a):
 
 def back_mask(a):
     h, w, _ = a.shape
-    sy = h / 732
     m = np.zeros((h, w))
     # The headline: the big two-line deck under The Games Desk, above the body copy.
-    y0, y1 = round(90 * sy), round(232 * sy)
-    x0, x1 = round(20 * w / 576), round(560 * w / 576)
+    if w > h:
+        y0, y1 = round(15 * h / 110), round(38 * h / 110)
+        x0, x1 = round(4 * w / 200), round(97 * w / 200)
+    else:
+        y0, y1 = round(90 * h / 732), round(232 * h / 732)
+        x0, x1 = round(20 * w / 576), round(560 * w / 576)
     m[y0:y1, x0:x1] = ramp(255 - a[y0:y1, x0:x1].mean(2), 120, 200)
     return m
 
@@ -92,8 +112,8 @@ def top_mask(a):
     h, w, _ = a.shape
     bg = np.median(a.reshape(-1, 3), 0)
     m = np.zeros((h, w))
-    # The title, left of the rule that sets off GBC.
-    x0, x1 = round(10 * w / 576), round(462 * w / 576)
+    # Measure the title area in flap heights. The wider Playdate flap also carries a section label.
+    x0, x1 = round(10 * h / 120), round(462 * h / 120)
     m[:, x0:x1] = ink_against(a[:, x0:x1], bg)
     return m
 
@@ -107,7 +127,9 @@ def box_dirs():
     build = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(build)
     import json
-    games = json.loads((ROOT / "data/games.json").read_text())["games"]
+    data = json.loads((ROOT / "data/games.json").read_text())
+    build.FEATURE["data"] = data["feature"]
+    games = [*data["games"], *build.development_boxes()]
     return [ROOT / d for d in (build.box_dir(g) for g in games) if d]
 
 

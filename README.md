@@ -38,7 +38,7 @@ The news covers the three games with the most recent published updates, includin
 
 **The Weekend Feature** and the Minis appear between stories two and three. B1 rotates randomly on page load. Set `pin_until` on a story in `feature.stories` to hold it until the start of that date in the reader’s local time. For example, `"pin_until": "2027-01-15"` keeps *Home for the Holidays* in place through January 14. The Inside entry follows the displayed story. Without JavaScript the newest feature appears.
 
-The Box Shelf follows the catalog in game order and grows when a new game gets box art. Release dates and news placement do not reorder it.
+The periodicals shelf follows the catalog in game order. Works in Progress follow at the right, grouped by platform. Release dates and news placement do not reorder it.
 
 `nav()` in `build.py` builds the section bar. Games and Weekend Features open as menus. On the front page, readers can find manuals through Inside, Box Scores and the Box Shelf. Interior pages also include Manuals in the section bar.
 
@@ -105,7 +105,11 @@ Each mini has a page at `minis/<slug>/` with the browser player and a `gbstudio.
 
 ## The Box Shelf
 
-`#shelf` on the homepage pairs each selected box with its cartridge. Readers can spin the cartridge, read the illustrated manual, download the print PDF or open the game story. `cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The homepage loads the preview when its box opens. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name.
+`#shelf` on the homepage lets readers turn each box and switch to its cartridge when there is one. A catalog box links to its game and available manuals. A work in progress links to its Weekend Feature and full-size box art. Each feature and the Box Scores gallery link back to the matching spine through `?box=<slug>#shelf`.
+
+For games in development, set `feature.stories[].pitch.box_slug` in `data/games.json` to the folder name under `web-spin/assets/`. The article slug can differ, as it does for Stationary. Put the downloadable front at `assets/<slug>/box-art.png`. Playdate boxes use the landscape 200 × 110 × 24 mm format and have no cartridge. The Game Boy Color format is 96 × 122 × 20 mm.
+
+`cartridges/` contains the interactive viewer, build-specific GLB models and their WebP previews. The viewer’s return link reopens the same box. Cartridge files use the game slug unless `cartridge_slug` in `data/games.json` specifies another name. The two new Game Boy Color cartridges also have 36 views in `cartridges/posters/opaque/<slug>/` for dragging on the shelf without WebGL.
 
 The cartridge viewer offers clear plastic, opaque plastic and the exposed board for released games with a verified mapper. Beta and unreleased games, and any build without a mapper, show only the opaque shell, on the homepage shelf too. `build.py` writes each game's `status` from `data/games.json` to `cartridges/status.js`, so a game turns clear when its status becomes `released`. Honey Tilt’s [v1.1.0 download](https://github.com/The-Color-Pages/your-honey-tilt/releases/tag/v1.1.0) and [browser edition](https://the-color-pages.github.io/your-honey-tilt/) both use the same MBC3 build. The viewer keeps the v1.0.0 MBC5 cartridge for comparison. The viewer reads its build metadata from `cartridges/catalog.js`. The [illustrated mapper guide](cartridges/mapper-guide.pdf) covers the reference boards.
 

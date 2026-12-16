@@ -21,7 +21,22 @@
     if (renderer && modelReady) renderer.render(scene, camera);
   }
 
+  function showStill(message) {
+    modelReady = false;
+    canvas.hidden = true;
+    poster.hidden = false;
+    inspection.updatePoster();
+    buttons.forEach(button => { button.disabled = true; });
+    if (active.backPoster) {
+      get('front').disabled = get('rear').disabled = false;
+      status.textContent = 'Use Front and Back to view both sides.';
+    } else {
+      status.textContent = message;
+    }
+  }
+
   function setCamera(rear = false) {
+    if (!modelReady) return inspection.updatePoster(rear);
     const direction = rear ? new T.Vector3(-.29, -.16, -1) : new T.Vector3(.23, .13, 1);
     controls.target.set(0, 0, 0);
     camera.position.copy(direction.normalize().multiplyScalar(distance));
@@ -158,7 +173,7 @@
     inspection.select(game, preferredMode, window.cartridgeStatus?.[entry.slug] === 'released');
     canvas.hidden = true;
     buttons.forEach(button => { button.disabled = true; });
-    if (!renderer) { status.textContent = 'Still image · 3D viewing requires WebGL 2.'; return; }
+    if (!renderer) return showStill('Still image · 3D viewing requires WebGL 2.');
     status.textContent = 'Loading cartridge…';
     try {
       download = new AbortController();
@@ -187,9 +202,8 @@
       status.textContent = 'Drag to rotate · scroll or pinch to zoom';
     } catch (error) {
       if (ticket !== request) return;
-      modelReady = false;
       console.warn('Cartridge viewer:', error.message);
-      status.textContent = 'Still image · 3D model unavailable.';
+      showStill('Still image · 3D model unavailable.');
     }
   }
 
@@ -233,12 +247,7 @@
     event.preventDefault();
     request++;
     download?.abort();
-    modelReady = false;
-    canvas.hidden = true;
-    poster.hidden = false;
-    buttons.forEach(button => { button.disabled = true; });
-    inspection.updatePoster();
-    status.textContent = 'Still image · graphics context interrupted.';
+    showStill('Still image · graphics context interrupted.');
   });
   canvas.addEventListener('webglcontextrestored', () => { if (active) select(active.slug, inspection.mode); });
   try { if (T) setup(); }
