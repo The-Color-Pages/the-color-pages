@@ -72,10 +72,11 @@ figure, figcaption, .description { margin: 0; }
 .face {
   position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  outline: 1px solid rgb(31 30 28 / .20); outline-offset: -1px;
 }
 .front { transform: translate(-50%, -50%) translateZ(calc(var(--d) * .5)); }
 .back { transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) * .5)); }
-.side { width: var(--d); filter: brightness(.9); }
+.side { width: var(--d); filter: brightness(.92); }
 .left { transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) * .5)); }
 .right { transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) * .5)); }
 .end { height: var(--d); filter: brightness(.96); }

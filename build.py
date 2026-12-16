@@ -648,26 +648,15 @@ def box_dir(game):
 
 
 def box_face(d, name, cls):
-    """One panel of a shelf box: the printed face, then the newsprint layers over it (see C3 in
-    styles.css): the matte paper, the halftone screen over the cover art, the spot gloss where
-    tools/box_gloss.py left a mask, and the shading that script.js sets as the box turns."""
+    """One printed panel. CSS adds the folds and a halftone screen on the illustration."""
     if not (ROOT / d / f"{name}.webp").exists():
-        return f'<span class="face {cls}"><i class="shade"></i></span>'
+        return f'<span class="face {cls}"></span>'
     lazy = "" if name == "spine-left" else ' loading="lazy"'
-    mask = f"{d}/{name}-gloss.png"
-    if (ROOT / mask).exists():
-        url = f"url({mask}?v={version_of(mask)})"
-        matte = f'<i class="matte" style="--gloss:{url}"></i>'
-        gloss = f'<i class="gloss" style="--gloss:{url}"></i>'
-    else:
-        matte, gloss = '<i class="matte"></i>', ""
-    dots = '<i class="dots"></i>' if name == "front" else ""
     # On the shelf only a sliver of the front and back shows, so they print from a 96px copy;
     # script.js swaps in the full face when the box is taken down.
     full, src = f"{d}/{name}.webp", thumb(f"{d}/{name}.webp", 96)
     swap = f' data-full="{full}"' if src != full else ""
-    return (f'<span class="face {cls}"><img src="{src}"{swap} alt=""{lazy}>'
-            f'{matte}{dots}{gloss}<i class="shade"></i></span>')
+    return f'<span class="face {cls}"><img src="{src}"{swap} alt=""{lazy}></span>'
 
 
 def cartridge_status(games):
@@ -758,7 +747,10 @@ def shelf(games):
             </ol>
             <img class="bookend bookend-r" src="assets/shelf/lion.svg" width="240" height="200" alt="">
             <div class="shelf-board" aria-hidden="true"><i class="board-top"></i><i class="board-edge"></i></div>
-            <div class="shelf-cart" hidden data-runtime="cartridges/runtime/three-viewer.min.js?v={version_of('cartridges/runtime/three-viewer.min.js')}" data-script="cartridges/shelf-cartridge.js?v={version_of('cartridges/shelf-cartridge.js')}">
+            <div class="shelf-cart" hidden
+              data-runtime="cartridges/runtime/three-viewer.min.js?v={version_of('cartridges/runtime/three-viewer.min.js')}"
+              data-finishes="cartridges/finishes.js?v={version_of('cartridges/finishes.js')}"
+              data-script="cartridges/shelf-cartridge.js?v={version_of('cartridges/shelf-cartridge.js')}">
               <img class="shelf-cart-still" alt="">
               <canvas aria-label="Cartridge. Drag to turn it." tabindex="0"></canvas>
             </div>
