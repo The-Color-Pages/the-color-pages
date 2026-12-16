@@ -92,7 +92,8 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.setClearColor(0, 0);
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.07;
+    // Match the exposure and lights on the front page in shelf-cartridge.js.
+    renderer.toneMappingExposure = .86;
     renderer.transmissionResolutionScale = .7;
     scene = new T.Scene();
     // The transmission pass needs a paper backdrop behind the transparent shells.
@@ -109,12 +110,12 @@
     const studio = new T.RoomEnvironment();
     const pmrem = new T.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(studio, .035).texture;
-    scene.environmentIntensity = .88;
+    scene.environmentIntensity = .5;
     studio.dispose();
     pmrem.dispose();
-    const light = new T.DirectionalLight(0xfff5e8, 1.7);
+    const light = new T.DirectionalLight(0xfff5e8, 1.35);
     light.position.set(-2.8, 3.3, 4.2);
-    scene.add(light, new T.HemisphereLight(0xffffff, 0xd7bca8, .8));
+    scene.add(light, new T.HemisphereLight(0xffffff, 0xd7bca8, .4));
     camera = new T.PerspectiveCamera(34, 1, .0005, 4);
     camera.position.set(0, 0, .15);
     controls = new T.OrbitControls(camera, canvas);
