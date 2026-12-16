@@ -94,9 +94,8 @@
     renderer.toneMapping = T.ACESFilmicToneMapping;
     // Match the exposure and lights on the front page in shelf-cartridge.js.
     renderer.toneMappingExposure = .86;
-    renderer.transmissionResolutionScale = .7;
     scene = new T.Scene();
-    // The transmission pass needs a paper backdrop behind the transparent shells.
+    // Keep a paper backdrop behind the transparent shells.
     const paper = document.createElement('canvas');
     paper.width = paper.height = 256;
     const paint = paper.getContext('2d');

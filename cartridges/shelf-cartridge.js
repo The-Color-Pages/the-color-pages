@@ -1,10 +1,7 @@
 'use strict';
 
-// The cartridge that trades places with a box on the front page's Box Shelf (C3). script.js loads
-// this, and three-viewer.min.js before it, the first time a reader presses "Switch to cartridge".
-// It draws one cartridge model at a time into the shelf's canvas, lit by the same lamp as the boxes
-// (above and to the left), and the reader turns it by dragging, like the box. A game that isn't
-// released yet shows the opaque shell, as on the cartridge page.
+// The shelf loads the WebGL runtime, finishes and this viewer on the first switch to a cartridge.
+// Unreleased games keep the opaque shell, as on the cartridge page.
 window.createShelfCartridge = function (canvas) {
   const T = window.Cartridge3D;
   const options = {antialias: true, alpha: true};
@@ -16,7 +13,6 @@ window.createShelfCartridge = function (canvas) {
   renderer.toneMapping = T.ACESFilmicToneMapping;
   // Match viewer.js. Keep the fill low so the printed label holds its color under the lamp.
   renderer.toneMappingExposure = .86;
-  renderer.transmissionResolutionScale = .7;
   const scene = new T.Scene();
   const studio = new T.RoomEnvironment();
   const pmrem = new T.PMREMGenerator(renderer);
@@ -82,41 +78,6 @@ window.createShelfCartridge = function (canvas) {
     controls.update();
   }
 
-  // The models carry their opaque finish in the material extras (see inspection.js).
-  function finish(root, released) {
-    root.traverse(node => {
-      for (const material of [].concat(node.material || [])) {
-        // Bias the printed label toward the viewer at grazing angles, away from the adhesive.
-        if (node.userData.cpPart === 'case' && material.map) {
-          material.polygonOffset = true;
-          material.polygonOffsetFactor = -.25;
-          material.polygonOffsetUnits = -1;
-        }
-        const solid = material.userData;
-        if (!solid.opaqueColor) continue;
-        if (!solid.clear) {
-          solid.clear = {color: material.color.clone()};
-          for (const key of ['roughness', 'metalness', 'clearcoat', 'clearcoatRoughness',
-                             'transmission', 'opacity', 'transparent']) solid.clear[key] = material[key];
-        }
-        if (released) {
-          material.color.copy(solid.clear.color);
-          for (const key of Object.keys(solid.clear)) if (key !== 'color') material[key] = solid.clear[key];
-        } else {
-          material.color.set(solid.opaqueColor);
-          material.roughness = solid.opaqueRoughness;
-          material.metalness = solid.opaqueMetallic;
-          material.clearcoat = solid.opaqueCoat;
-          material.clearcoatRoughness = solid.opaqueCoatRoughness;
-          material.transmission = 0;
-          material.opacity = 1;
-          material.transparent = false;
-        }
-        material.needsUpdate = true;
-      }
-    });
-  }
-
   new ResizeObserver(fit).observe(canvas);
 
   return {
@@ -127,7 +88,9 @@ window.createShelfCartridge = function (canvas) {
         cache.set(url, fetch(url).then(r => {
           if (!r.ok) throw new Error('The cartridge model could not be loaded.');
           return r.arrayBuffer();
-        }).then(bytes => loader.parseAsync(bytes, '')).catch(error => { cache.delete(url); throw error; }));
+        }).then(bytes => loader.parseAsync(bytes, '')).then(({scene}) => ({
+          scene, applyFinish: window.createCartridgeFinish(scene)
+        })).catch(error => { cache.delete(url); throw error; }));
       }
       const asset = await cache.get(url);
       if (mine !== ticket) return false;
@@ -135,7 +98,7 @@ window.createShelfCartridge = function (canvas) {
       model = asset.scene;
       const bounds = new T.Box3().setFromObject(model);
       model.position.sub(bounds.getCenter(new T.Vector3()));
-      finish(model, released);
+      asset.applyFinish(released ? 'clear' : 'opaque');
       scene.add(model);
       face(bounds.getSize(new T.Vector3()));
       fit();

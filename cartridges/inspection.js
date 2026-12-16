@@ -1,35 +1,9 @@
 'use strict';
 
-// Use the same model for all three views. GLTFLoader exposes the Blender export's
-// extras on node.userData and material.userData, including the opaque finish.
 window.createCartridgeInspection = function (posterRoot, redraw, revision = '') {
   const get = id => document.getElementById(id);
   const controls = [...get('inspection').querySelectorAll('input')];
-  let active, mode, showBoard, caseParts = [], plastics = new Map();
-
-  function updateModel() {
-    for (const part of caseParts) part.visible = mode !== 'board';
-    for (const [material, clear] of plastics) {
-      const solid = material.userData;
-      if (mode === 'opaque') {
-        material.color.set(solid.opaqueColor);
-        material.roughness = solid.opaqueRoughness;
-        material.metalness = solid.opaqueMetallic;
-        material.clearcoat = solid.opaqueCoat;
-        material.clearcoatRoughness = solid.opaqueCoatRoughness;
-        material.transmission = 0;
-        material.opacity = 1;
-        material.transparent = false;
-      } else {
-        material.color.copy(clear.color);
-        for (const key of Object.keys(clear)) {
-          if (key !== 'color') material[key] = clear[key];
-        }
-      }
-      material.needsUpdate = true;
-    }
-    redraw();
-  }
+  let active, mode, showBoard, applyFinish;
 
   function updatePoster(rear = false) {
     const poster = get('poster');
@@ -53,7 +27,8 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
     get('finish').textContent = mode === 'board' ? 'Exposed circuit board'
       : mode === 'opaque' ? (active.opaqueFinish || active.finish) : active.finish;
     if (!get('poster').hidden) updatePoster();
-    updateModel();
+    applyFinish?.(mode);
+    redraw();
   }
 
   for (const control of controls) {
@@ -65,8 +40,7 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
     select(game, preferredMode, released = true) {
       active = game;
       showBoard = Boolean(game.mapper) && released;
-      caseParts = [];
-      plastics = new Map();
+      applyFinish = undefined;
       get('inspection-bar').hidden = !game.mapper;
       const specs = get('specs');
       specs.replaceChildren();
@@ -98,17 +72,8 @@ window.createCartridgeInspection = function (posterRoot, redraw, revision = '') 
       setMode(preferredMode || (showBoard ? 'clear' : 'opaque'));
     },
     attach(root) {
-      root.traverse(node => {
-        if (node.userData.cpPart === 'case') caseParts.push(node);
-        for (const material of [].concat(node.material || [])) {
-          if (!material.userData.opaqueColor || plastics.has(material)) continue;
-          const clear = {color: material.color.clone()};
-          for (const key of ['roughness', 'metalness', 'clearcoat', 'clearcoatRoughness',
-                             'transmission', 'opacity', 'transparent']) clear[key] = material[key];
-          plastics.set(material, clear);
-        }
-      });
-      updateModel();
+      applyFinish = window.createCartridgeFinish(root);
+      applyFinish(mode);
     },
     updatePoster,
     get mode() { return mode; },
