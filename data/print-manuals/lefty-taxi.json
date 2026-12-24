@@ -2,61 +2,57 @@
   "title": "Lefty Taxi",
   "folio": "M6",
   "ink": "#92430D",
-  "subtitle": "One throttle. Ten stops. A city of left turns.",
+  "subtitle": "One throttle. Sixteen stops. A city of left turns.",
   "cover": "artwork/lefty-taxi/rx-oval-light/illustration.png",
   "pages": [
     {
       "title": "Clock in",
-      "kicker": "Dispatch RX-07",
-      "intro": "Two presses of Start take you from the title, through dispatch, to the driver’s seat.",
-      "image": "assets/lefty-taxi/manual/dispatch.png",
-      "caption": "Dispatch pairs the straight arrow with a held A button and the left arrow with a release.",
+      "kicker": "Beta 3.1",
+      "intro": "Press Start once to drive your saved cab. In the browser, press Enter.",
+      "image": "assets/lefty-taxi/manual/title-31.png",
+      "caption": "A opens the garage. B opens the road guide.",
       "rows": [
+        [
+          "Take a look",
+          "The clock stays at 99 seconds until you accelerate."
+        ],
         [
           "Pull away",
-          "Tap A a few times to find grip. Hold it once the tires catch."
-        ],
-        [
-          "At a junction",
-          "Hold A to go straight. Release it before the corner to take the next left."
+          "Hold A to go straight. In the browser, hold Z."
         ]
       ]
     },
     {
-      "title": "Find the first rider",
-      "kicker": "The museum run",
-      "intro": "Kit is waiting at the museum when the first 99-second shift begins.",
-      "image": "assets/lefty-taxi/manual/first-fare.png",
-      "caption": "The gold arrow points up and left. The meter shows 99 seconds, $0 and zero rides.",
+      "title": "Pick up Kit",
+      "kicker": "First fare",
+      "intro": "Kit is waving outside the diner. Hold A to drive straight past the spiral.",
+      "image": "assets/lefty-taxi/manual/diner-31.png",
+      "caption": "Drive toward the green rings around Kit.",
       "rows": [
         [
-          "Find Kit",
-          "Follow the arrow at the screen edge. Drive through the waving rider."
+          "Stay on course",
+          "Leave B alone. It takes the spiral shortcut to the docks."
         ],
         [
-          "Missed turn",
-          "Trace a new route around the block. At a dead end, release A to turn around."
+          "Boarding",
+          "Drive into the rings. Watch for KIT ON BOARD and the new address, MUSEUM."
         ]
       ]
     },
     {
-      "title": "Follow the flag",
-      "kicker": "The fare meter",
-      "intro": "Once Kit climbs in, the dashboard changes from a pickup address to a destination.",
-      "image": "assets/captures/lefty-taxi/city-gameplay.png",
-      "caption": "Kit is heading for the garden. The cab still has 81 seconds on the meter.",
+      "title": "Turn for the museum",
+      "kicker": "The first left",
+      "intro": "After Kit boards, release A for the next left. Hold A again as the cab turns north.",
+      "image": "assets/lefty-taxi/manual/turn-31.png",
+      "caption": "RELEASE A LEFT is your cue to lift. In the browser, release Z.",
       "rows": [
         [
           "Drop off",
-          "Drive through the checkered flag. The fare goes on your meter."
+          "Drive straight into the rings at the museum. Each delivery adds time."
         ],
         [
-          "Watch the tip",
-          "The tip shrinks while the rider waits. A direct left-only route brings in more."
-        ],
-        [
-          "Buy time",
-          "Each delivery adds seconds to the shift, up to a full 99."
+          "Missed it?",
+          "Read the next turn below the fare. The directions change as you drive."
         ]
       ]
     },
@@ -73,7 +69,7 @@
         ],
         [
           "Street hazards",
-          "Cones and oil lie along the centerline. Lift early to move into the right lane."
+          "Cones and oil can spill across both lanes. Lift early to slow down."
         ]
       ]
     },
@@ -97,21 +93,17 @@
     {
       "title": "Read your receipt",
       "kicker": "End of shift",
-      "intro": "When the meter reaches zero, dispatch prints your fares, ride count and best take.",
-      "image": "assets/captures/lefty-taxi/fare-receipt.png",
-      "caption": "Seven completed rides brought in $1,219 on this shift.",
+      "intro": "The receipt flips between this shift’s earnings and your five best shifts.",
+      "image": "assets/lefty-taxi/manual/scores-31.png",
+      "caption": "Kit’s $44 fare and a $3 close call put $47 on the board.",
       "rows": [
         [
-          "Raise the take",
-          "Longer left-only trips pay a higher base fare. The remaining tip adds to it."
-        ],
-        [
           "Close call",
-          "Pass close to traffic and clear it for $3. A collision stops the cab and costs a second."
+          "Hold Left or Right to pass by a full cab’s width. A wreck costs you neither rider nor fare."
         ],
         [
           "Clock in again",
-          "Press Start at the receipt to begin a fresh shift."
+          "Press A to replay or B for the garage. In the browser, use Z or X."
         ]
       ]
     }
@@ -119,24 +111,28 @@
   "reference_title": "Cab visor card",
   "reference": [
     [
-      "A held",
-      "Accelerate along the centerline."
+      "Start / Enter",
+      "Drive, pause or resume."
     ],
     [
-      "A released",
-      "Ease right and take the next available left."
+      "Hold A / Z",
+      "Accelerate straight ahead."
     ],
     [
-      "No exit",
-      "Release A for a U-turn at a dead end."
+      "Release A / Z",
+      "Take the next left. Inside the rings, lift to brake."
     ],
     [
-      "Start",
-      "Pause the shift or resume driving."
+      "B / X",
+      "Hold on approach for a marked shortcut."
     ],
     [
-      "Select",
-      "Toggle the radio and sound effects."
+      "Left or Right",
+      "Hold to pass. Release once clear."
+    ],
+    [
+      "Select / P",
+      "Toggle music and effects."
     ]
   ]
 }

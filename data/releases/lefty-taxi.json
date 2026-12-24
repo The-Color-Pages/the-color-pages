@@ -1,5 +1,20 @@
 [
   {
+    "tag": "v1.0.0-beta.3.1",
+    "name": "Lefty Taxi 1.0 Beta 3.1",
+    "date": "2026-12-16",
+    "prerelease": true,
+    "url": "https://github.com/The-Color-Pages/your-lefty-taxi/releases/tag/v1.0.0-beta.3.1",
+    "assets": [
+      "Lefty-Taxi-v1.0.0-beta.3.1.zip",
+      "Lefty-Taxi.gbc",
+      "Lefty-Taxi.html",
+      "Lefty-Taxi.pocket",
+      "SHA256SUMS.txt"
+    ],
+    "notes": "<h3>Lefty Taxi 1.0 Beta 3.1</h3>\n<p><a href=\"https://the-color-pages.github.io/your-lefty-taxi/\">Play in your browser</a> or download <strong>Lefty-Taxi-v1.0.0-beta.3.1.zip</strong>. Extract the ZIP and open <strong>Lefty Taxi.html</strong> to play offline.</p>\n<p>Press <strong>Start</strong> or <strong>Enter</strong> to drive your saved cab. Hold <strong>A</strong> or <strong>Z</strong> to pick up Kit at the diner. Release it for the next left, then hold it again to reach the museum.</p>\n<h4>New since Beta 2</h4>\n<ul>\n<li>The clock waits for your first acceleration. Press <strong>A</strong> at the title for the garage or <strong>B</strong> for the road guide. In the browser, use <strong>Z</strong> and <strong>X</strong>.</li>\n<li>Compare cars, paint, handling and tuning in one garage. The menus have a new pixel font and five display modes.</li>\n<li>Find warp pads, tunnels, elevators, gliders and boat launches. Take the expressways across town or use the bridges to cross the river.</li>\n<li>The cab accelerates faster. Hold <strong>Left</strong> or <strong>Right</strong> until the cab moves its full width to pass. If you wreck, you keep your rider and earnings.</li>\n</ul>\n<h4>Downloads</h4>\n<p>Choose <strong>Lefty-Taxi.gbc</strong> for Game Boy Color or ModRetro Chromatic, <strong>Lefty-Taxi.pocket</strong> for Analogue Pocket, or <strong>Lefty-Taxi.html</strong> for an offline browser game. The ZIP includes all three, a city map, controls and licenses. <strong>SHA256SUMS.txt</strong> covers all four downloads.</p>\n<p>The original game code and content use the <a href=\"https://github.com/The-Color-Pages/your-lefty-taxi/blob/v1.0.0-beta.3.1/LICENSE\">MIT License</a>. <a href=\"https://github.com/The-Color-Pages/your-lefty-taxi/blob/v1.0.0-beta.3.1/THIRD_PARTY_NOTICES.md\">Third-party components</a> retain their own terms.</p>\n<p>Tested in PyBoy and Chrome for Testing. Physical handheld testing is still pending.</p>\n"
+  },
+  {
     "tag": "v.1.0.0-beta.2",
     "name": "v.1.0.0-beta.2",
     "date": "2026-12-10",

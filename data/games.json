@@ -163,7 +163,7 @@
       "section": "Word Pinball",
       "ink": "y",
       "page": "A3",
-      "status": "beta",
+      "status": "released",
       "version": "1.1.0",
       "released": "2026-12-16",
       "repo": "your-honey-tilt",
@@ -420,39 +420,36 @@
       "released": null,
       "repo": "your-lefty-taxi",
       "news": {
-        "tag": "v.1.0.0-beta.2",
+        "tag": "v1.0.0-beta.3.1",
         "plate": {
-          "src": "assets/news/lefty-taxi-beta-2-drive.gif",
-          "width": 320,
-          "height": 288,
-          "alt": "The red cab drives east through the city with the new minimap at the right end of the dashboard. It slips past a car for a close call worth three dollars, then clips another and loses a second.",
-          "caption": "A close call is worth $3. The minimap rides at the right end of the dash.",
-          "credit": "Captured from the Beta 2 cartridge"
+          "src": "assets/lefty-taxi/manual/diner-31.png",
+          "width": 320, "height": 288,
+          "alt": "Kit waves in the green rings outside the diner as the red cab approaches.",
+          "caption": "The first fare starts at the diner. Keep the throttle down past the spiral.",
+          "credit": "Captured from Beta 3.1"
         },
         "figure": {
-          "src": "assets/news/lefty-taxi-beta-2-hand.png",
-          "width": 320,
-          "height": 288,
-          "alt": "A giant hand reaches down from the top of the screen and picks up the red cab. The dashboard reads A helping hand to the main road.",
-          "caption": "The helping hand lifts the cab back to the main road."
+          "src": "assets/lefty-taxi/manual/paid-31.png",
+          "width": 320, "height": 288,
+          "alt": "The dashboard shows one ride, $47 and four extra seconds.",
+          "caption": "Kit paid $44. A close pass made it $47."
         }
       },
       "play": "https://the-color-pages.github.io/your-lefty-taxi/",
-      "release_assets": { "gbc": null, "pocket": null },
-      "development_note": "In the development build, the meter waits for you to pull away. The garage has bigger previews, and the city has new ways across town by glider, boat and elevator. You can pass on either side if you have a whole cab’s width to spare.",
+      "release_assets": { "gbc": "Lefty-Taxi.gbc", "pocket": "Lefty-Taxi.pocket" },
       "headline": "The Cab That Takes the Long Way Around",
-      "deck": "Kit is outside the record shop. You’re at the wheel of a cab with a marked preference for left turns. You have 99 seconds.",
+      "deck": "Kit wants a ride from the diner to the museum. Your cab prefers left turns. The 99-second clock starts when you step on the gas.",
       "copy": [
-        "Sign your initials in the garage, pick a car and a paint job, then give the screwdriver dial a click. The garage remembers how you like things.",
-        "Hold A to drive straight. Lift before a junction and the cab takes the next left. At the glowing rings, lifting puts the brakes on instead. Pick up your passenger and watch the arrow. When it starts to throb, there goes the tip.",
-        "Beta 2 puts a minimap at the right end of the dashboard. Hold a direction on the D-pad to pull out and pass. Each drop-off puts time back on the clock. The board keeps your five best shift totals.",
+        "Press Start once to drive your saved cab. For a change of wheels, press A on the title screen to visit the garage first.",
+        "Hold A to drive straight past the spiral to the diner. Once Kit boards, lift for the next left. Hold A again as you turn toward the museum. In the browser, use Enter for Start and Z for A.",
+        "Hold Left or Right to pass. You need a full cab’s width to clear traffic. A close call earns $3. A wreck costs you the cab, but the replacement comes with your passenger and your earnings.",
         "If you wedge the cab somewhere improbable, pause and press A. An enormous hand will set you back on the boulevard. Your passenger gets to come along."
       ],
       "plate": {
-        "src": "assets/captures/lefty-taxi/city-gameplay.png", "width": 320, "height": 288,
-        "alt": "A red taxi heads north with Kit aboard. The gold arrow at the lower left points toward the garden.",
-        "caption": "Kit rides to the garden. The gold arrow points the way.",
-        "credit": "From the work in progress"
+        "src": "assets/lefty-taxi/manual/museum-31.png", "width": 320, "height": 288,
+        "alt": "The red cab heads north toward the glowing rings at the museum.",
+        "caption": "Drive into the rings to collect Kit’s fare.",
+        "credit": "Captured from Beta 3.1"
       },
       "cover": {
         "src": "assets/lefty-taxi/blue-rx/cover.webp", "width": 960, "height": 640, "smooth": true
@@ -472,7 +469,7 @@
         ]
       },
       "card": {
-        "blurb": "Beta 2 adds a dashboard map, passing and a leaderboard for your five best shifts.",
+        "blurb": "Beta 3.1 starts the clock when you accelerate. Take Kit from the diner to the museum.",
         "art": "<span class=\"mini-fare\"><i>TAXI</i><b>$58</b></span>"
       },
       "index_line": "A cab that prefers left turns",

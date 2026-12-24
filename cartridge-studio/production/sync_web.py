@@ -26,7 +26,7 @@ def website_catalog():
     lefty.update({
         "slug": BLUE_SLUG, "edition": "Blue RX", "box": "lefty-taxi",
         "shell": "#AED8FC", "finish": "Clear sky blue", "opaqueFinish": "Cobalt lacquer",
-        "build": "v.1.0.0-beta.2", "romKiB": 256,
+        "build": "v1.0.0-beta.3.1", "romKiB": 256,
         "modelUrl": "../" + (BLUE_RX / "lefty-taxi.glb").as_posix(), "alternate": original,
     })
     entries.append({

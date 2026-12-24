@@ -304,7 +304,7 @@ def news_art(game, update):
 def update_label(r):
     """"Beta 2", "Version 3.4", "Alpha": a release's version as a reader would say it."""
     tag = r["tag"].lstrip("v.")
-    m = re.match(r"(\d+(?:\.\d+)*)(?:-(alpha|beta)(?:\.(\d+))?)?$", tag)
+    m = re.match(r"(\d+(?:\.\d+)*)(?:-(alpha|beta)(?:\.(\d+(?:\.\d+)*))?)?$", tag)
     if not m:
         return r["tag"]
     num, stage, n = m.groups()
@@ -785,14 +785,19 @@ def repo_url(game):
 
 
 def release_summary(games, repos=False):
-    """Count playable releases, including open betas. Link the titles on the front page."""
-    released = [g for g in games if playable(g)]
-    coming = [g["title"] for g in games if not playable(g)]
+    """Distinguish full releases from public previews and unplayable projects."""
+    released = [g for g in games if status(g) == "released"]
+    previews = [g for g in games if status(g) != "released" and latest_update(g)]
+    coming = [g["title"] for g in games if g not in released and g not in previews]
     coming.extend(story["pitch"]["label"] for story in works_in_progress())
     titles = words(f'<a href="{repo_url(g)}">{attr(g["title"])}</a>'
                    if repos and g.get("repo") else attr(g["title"]) for g in released)
     text = f"The Color Pages has released {number(len(released))} {'game' if len(released) == 1 else 'games'}"
     text += f": {titles}." if titles else "."
+    if previews:
+        names = words(f'<a href="{game_url(g)}">{attr(g["title"])}</a>' if repos else attr(g["title"]) for g in previews)
+        noun = "preview" if len(previews) == 1 else "previews"
+        text += f" <br>Try {number(len(previews))} public {noun}: {names}."
     if coming:
         names = words(attr(title) for title in coming)
         noun, verb = ("title", "is") if len(coming) == 1 else ("titles", "are")
