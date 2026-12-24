@@ -87,7 +87,7 @@ window.cartridgeCatalog = [
     "ramKiB": 32,
     "headerType": "0x1E",
     "features": "Rumble · battery-backed RAM",
-    "build": "v.1.0.0-beta.2",
+    "build": "v1.0.0-beta.3.1",
     "hardwareNote": null,
     "edition": "Blue RX",
     "box": "lefty-taxi",

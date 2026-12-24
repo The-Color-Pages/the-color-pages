@@ -2,7 +2,7 @@
 window.cartridgeStatus = {
   "prism-sudoku": "released",
   "inkspring": "released",
-  "honey-tilt": "beta",
+  "honey-tilt": "released",
   "cypher-grid-zero": "pre-release",
   "excitebird": "pre-release",
   "lefty-taxi-blue-rx": "pre-release",

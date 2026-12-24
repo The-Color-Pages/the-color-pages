@@ -1,6 +1,6 @@
 # The Color Pages
 
-The weekend games section, in full color. Three games released, eight in development and illustrated Weekend Features on games for Game Boy Color and Playdate.
+The weekend games section, in full color. Three releases, three public previews, five games in development and illustrated Weekend Features on games for Game Boy Color and Playdate.
 
 **[Read The Color Pages](https://the-color-pages.github.io/the-color-pages/)**
 
@@ -8,10 +8,10 @@ The weekend games section, in full color. Three games released, eight in develop
 | --- | --- | --- | --- | --- |
 | Prism Sudoku | Released | 3.4 | [In your browser](https://the-color-pages.github.io/your-prism-sudoku/) | [your-prism-sudoku](https://github.com/The-Color-Pages/your-prism-sudoku) |
 | Inkspring | Released | 1.12.0 | [In your browser](https://the-color-pages.github.io/your-inkspring/) | [your-inkspring](https://github.com/The-Color-Pages/your-inkspring) |
-| Honey Tilt | Open beta | 1.1.0 | [In your browser](https://the-color-pages.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/The-Color-Pages/your-honey-tilt) |
+| Honey Tilt | Released | 1.1.0 | [In your browser](https://the-color-pages.github.io/your-honey-tilt/) | [your-honey-tilt](https://github.com/The-Color-Pages/your-honey-tilt) |
 | Cypher Grid Zero | Pre-release | 0.9.0 beta 1 | [Download the HTML player](https://github.com/The-Color-Pages/your-cypher-grid-zero/releases/tag/v0.9.0-beta.1) | [your-cypher-grid-zero](https://github.com/The-Color-Pages/your-cypher-grid-zero) |
 | Excitebird | Pre-release | In development | Not yet | Not public yet |
-| Lefty Taxi | Pre-release | 1.0.0 beta 2 | [Play the beta](https://the-color-pages.github.io/your-lefty-taxi/) | [your-lefty-taxi](https://github.com/The-Color-Pages/your-lefty-taxi) |
+| Lefty Taxi | Pre-release | 1.0.0 beta 3.1 | [Play the beta](https://the-color-pages.github.io/your-lefty-taxi/) | [your-lefty-taxi](https://github.com/The-Color-Pages/your-lefty-taxi) |
 | Air & Fir | Pre-release | 0.1.0 alpha | [Download the cartridge](https://github.com/The-Color-Pages/your-air-and-fir/releases/tag/v0.1.0-alpha) | [your-air-and-fir](https://github.com/The-Color-Pages/your-air-and-fir) |
 
 The Works in Progress section follows [Column Inches](features/column-inches/) and [Out of Sequence](features/out-of-sequence/) for Game Boy Color, and [The Compositor](features/compositor/) and [Stationary](features/one-more-pencil/) for Playdate. These are development stories, with no public builds linked.
